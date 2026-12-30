@@ -1,20 +1,25 @@
-# Requested permissions
+# Permessi
 
-Booming Music requests the following permissions:
+Nessuno in più dell'originale. Ortix Musica non chiede l'accesso a tutti i file, la posizione, il microfono o i contatti.
 
-| Permission                               | Description                                                                                 | Android version |
-|------------------------------------------|---------------------------------------------------------------------------------------------|-----------------|
-| **FOREGROUND\_SERVICE\_MEDIA\_PLAYBACK** | Essential for continuous playback in the background on Android 14 and higher.               | From 14         |
-| **READ\_MEDIA\_AUDIO**                   | Allows access to audio files on the device. Required starting from Android 13.              | From 13         |
-| **POST\_NOTIFICATIONS**                  | Required to show playback notifications on Android 13 or higher.                            | From 13         |
-| **BLUETOOTH\_CONNECT**                   | Replaces `BLUETOOTH` on Android 12+ for detecting and interacting with Bluetooth devices.   | From 12         |
-| **READ\_EXTERNAL\_STORAGE**              | Needed to list music files on devices running Android 12 or lower.                          | Up to 12        |
-| **BLUETOOTH**                            | Used on Android 11 and below to detect Bluetooth devices (e.g., headphones).                | Up to 11        |
-| **WRITE\_EXTERNAL\_STORAGE**             | Required on older versions to fully access external storage.                                | Up to 10        |
-| **FOREGROUND\_SERVICE**                  | Allows the app to run a foreground service, essential for continuous playback.              | All             |
-| **MODIFY\_AUDIO\_SETTINGS**              | Allows the app to manage audio focus and system audio settings for optimal playback.        | All             |
-| **INTERNET**                             | Used to download artist images, artwork, lyrics, and check for updates.                     | All             |
-| **ACCESS\_NETWORK\_STATE**               | Checks internet connection status before downloading content.                               | All             |
-| **WAKE\_LOCK**                           | Prevents the device from sleeping during playback.                                          | All             |
+| Permesso | A che cosa serve | Quando | Android |
+|---|---|---|---|
+| `READ_MEDIA_AUDIO` | Leggere la musica. Senza, l'app non ha niente da suonare | Chiesto al primo avvio | dal 13 |
+| `READ_EXTERNAL_STORAGE` | Lo stesso, sulle versioni precedenti | Chiesto al primo avvio | fino al 12 |
+| `WRITE_EXTERNAL_STORAGE` | Salvare playlist e modifiche ai tag | Chiesto al primo avvio | fino al 10 |
+| `POST_NOTIFICATIONS` | I comandi nella notifica | Chiesto, si può rifiutare | dal 13 |
+| `BLUETOOTH_CONNECT` | Riprendere la musica quando si collegano le cuffie | Chiesto, si può rifiutare | dal 12 |
+| `BLUETOOTH` | Lo stesso, sulle versioni precedenti | Automatico | fino all'11 |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | Suonare con lo schermo spento o da un'altra app | Automatico | tutti, il secondo dal 14 |
+| `WAKE_LOCK` | Non far addormentare il telefono mentre suona | Automatico | tutti |
+| `RECEIVE_BOOT_COMPLETED` | Aggiunto dalla libreria dei widget. L'app non parte da sola all'accensione | Automatico | tutti |
+| `MODIFY_AUDIO_SETTINGS` | Equalizzatore ed effetti | Automatico | tutti |
+| `INTERNET`, `ACCESS_NETWORK_STATE` | Testi, copertine, radio web e podcast, solo se li attivi. Syncthing, solo sul telefono stesso | Automatico | tutti |
 
-If you still have questions about the permissions requested by the app, or if we have missed placing any on this list, feel free to contact us through this email: support@boomingmusic.org
+Android non permette di chiedere `INTERNET` all'utente: l'app tiene spento ogni uso della rete finché non lo scegli.
+
+L'app dichiara anche i nomi dei pacchetti di Syncthing, per sapere se è installato e aprirlo, e di Ortix.
+
+Lo storico degli ascolti non chiede permessi: la cartella la scegli tu con il selettore di Android, o la assegna Ortix con la tua conferma.
+
+Per modificare o eliminare un file musicale, da Android 11 in poi, Android chiede conferma ogni volta, dopo quella dell'app.

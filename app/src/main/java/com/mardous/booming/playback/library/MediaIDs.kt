@@ -13,6 +13,10 @@ object MediaIDs {
     const val RECENT_SONGS = "HISTORY"
     const val FAVORITES = "FAVORITES"
 
+    /** Ortix Musica: la radio dalla cartella e una radio web (STATION:id). */
+    const val RADIO = "RADIO"
+    const val STATION = "STATION"
+
     private const val SEPARATOR = ":"
 
     fun getPathId(parentId: String, mediaId: Long) = getPathId(parentId, mediaId.toString())

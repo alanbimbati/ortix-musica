@@ -878,16 +878,6 @@
     <string name="connected_account_label">Compte associé :</string>
     <string name="login_action">Connexion</string>
     <string name="logout_action">Déconnexion</string>
-    <string name="listenbrainz_token_label">Jeton d\'utilisateur</string>
-    <string name="error_listenbrainz_generic">Une erreur ListenBrainz s\'est produite.</string>
-    <string name="error_listenbrainz_invalid_token">Jeton ListenBrainz non valide.</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
-    <string name="listenbrainz_login_title">Connectez-vous à ListenBrainz</string>
-    <string name="listenbrainz_login_summary">Connectez-vous à l\'aide de votre jeton d\'utilisateur pour activer le scrobbling et les mises à jour sur la lecture en cours. Vous trouverez votre jeton dans les paramètres de votre profil ListenBrainz.</string>
-    <string name="listenbrainz_scrobbling_title">Activer le scrobbling ListenBrainz</string>
-    <string name="listenbrainz_scrobbling_summary">Ajouter automatiquement les titres écoutés à votre historique d\'écoute ListenBrainz.</string>
-    <string name="listenbrainz_now_playing_title">Mettre à jour la lecture en cours sur ListenBrainz</string>
-    <string name="listenbrainz_now_playing_summary">Affichez en temps réel le titre en cours de lecture sur votre profil ListenBrainz.</string>
     <string name="use_lyrically_provider_title">Utiliser le fournisseur Lyrically</string>
     <string name="use_lyrically_provider_summary">API de paroles enrichies avec prise en charge du karaoké et de plusieurs personnes.</string>
     <string name="file_lyrics">Fichier</string>
@@ -986,7 +976,6 @@
     <string name="initial_configuration_note">Vous pourrez toujours modifier ces paramètres ultérieurement.</string>
     <string name="restore_from_backup">Restaurer à partir d\'une sauvegarde</string>
     <string name="network_features_summary">Permet le scrobbling ainsi que le téléchargement des pochettes d\'album et des paroles.</string>
-    <string name="listenbrainz_toggle_token_visibility">Activer/désactiver la visibilité du jeton</string>
     <string name="backup_restore_title">Sauvegarde et restauration</string>
     <string name="backup_restore_summary">Gérer la sauvegarde et la restauration des données de l\'application.</string>
     <string name="no_backup_folder_selected">Aucun dossier de sauvegarde n\'a été sélectionné</string>

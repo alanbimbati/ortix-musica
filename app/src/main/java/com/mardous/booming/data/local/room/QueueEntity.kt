@@ -5,7 +5,8 @@ import androidx.room.PrimaryKey
 
 @Entity
 class QueueEntity(
-    @PrimaryKey
     val id: String,
+    // Ortix Musica: la chiave è la posizione, non il brano, altrimenti un file presente due volte si perde al riavvio.
+    @PrimaryKey
     val order: Int
 )

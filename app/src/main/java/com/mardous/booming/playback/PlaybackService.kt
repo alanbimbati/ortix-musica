@@ -1,5 +1,8 @@
 package com.mardous.booming.playback
 
+import it.ortix.musica.ascolti.Ascolti
+import it.ortix.musica.ascolti.listenTrack
+import it.ortix.musica.radio.OrtixRadio
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
@@ -140,6 +143,7 @@ class PlaybackService :
 
     private val libraryProvider = LibraryProvider(repository)
     private val songPlayCountHelper = SongPlayCountHelper()
+    private val ascolti by lazy { Ascolti.get(this) }
     private val mediaStoreObserver = MediaStoreObserver(uiHandler) {
         WidgetDataSource.invalidate()
         dispatchPlayQueue(player)
@@ -177,6 +181,7 @@ class PlaybackService :
     private var hasSetUnshuffledOrder = false
     private var stopIndex = -1
     private var prefetchGainJob: Job? = null
+    private var radioRefillJob: Job? = null
 
     private var headsetClickCount = 0
     private val headsetClickRunnable = Runnable {
@@ -350,6 +355,7 @@ class PlaybackService :
 
         preferences.registerOnSharedPreferenceChangeListener(this)
         audioOutputObserver.startObserver()
+        ascolti.sync()
 
         prepareEqualizerAndSoundSettings()
         registerReceivers()
@@ -568,6 +574,13 @@ class PlaybackService :
 
             hasSetUnshuffledOrder = false
         }
+        val source = mediaItems.singleOrNull()?.let { MediaIDs.splitPath(it.mediaId).first() }
+        val isRadio = source == MediaIDs.RADIO
+        if (isRadio) {
+            // L'ordine lo decide la radio.
+            player.shuffleModeEnabled = false
+            player.repeatMode = Player.REPEAT_MODE_OFF
+        }
         return serviceScope.future(IO) {
             var resolvedMediaItems: MediaItemsWithStartPosition? = null
             if (mediaItems.size == 1) {
@@ -577,6 +590,11 @@ class PlaybackService :
                     startPositionMs = startPositionMs
                 )
             }
+            if (isRadio || source == MediaIDs.STATION) {
+                // Cartella vuota o stazione rimossa: la coda di prima resta com'è.
+                check(resolvedMediaItems?.mediaItems?.isNotEmpty() == true)
+            }
+            OrtixRadio.active = isRadio
             resolvedMediaItems ?: MediaItemsWithStartPosition(
                 libraryProvider.resolveMediaItems(mediaItems),
                 startIndex,
@@ -709,6 +727,7 @@ class PlaybackService :
 
     override fun onTimelineChanged(timeline: Timeline, reason: Int) {
         if (reason == Player.TIMELINE_CHANGE_REASON_PLAYLIST_CHANGED) {
+            if (timeline.isEmpty) OrtixRadio.active = false
             buildPlayQueue(player) { songs, position ->
                 queueStateHolder.submitQueue(songs, position)
                 persistentStorage.saveState(true)
@@ -732,6 +751,7 @@ class PlaybackService :
         reason: Int
     ) {
         if (reason == Player.DISCONTINUITY_REASON_SEEK) {
+            if (oldPosition.mediaItemIndex == newPosition.mediaItemIndex) ascolti.onSeek(newPosition.positionMs)
             widgets.refreshPosition()
         }
     }
@@ -746,10 +766,16 @@ class PlaybackService :
             }
         }
         songPlayCountHelper.notifyPlayStateChanged(isPlaying)
+        ascolti.onPlaying(isPlaying, currentPositionMs)
         widgets.refresh()
     }
 
     override fun onShuffleModeEnabledChanged(shuffleModeEnabled: Boolean) {
+        if (shuffleModeEnabled && OrtixRadio.active) {
+            // La radio è già a caso: mescolarla ancora romperebbe l'alternanza con i parlati.
+            player.shuffleModeEnabled = false
+            return
+        }
         widgets.refreshModes(shuffleModeEnabled, player.repeatMode)
         refreshMediaButtonCustomLayout()
         persistentStorage.saveState()
@@ -763,28 +789,34 @@ class PlaybackService :
 
     override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
         val isPlaying = player.isPlaying
+        ascolti.onTrack(mediaItem?.listenTrack(), currentPositionMs, reason == Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT)
         if (replayGainProcessor.mode.isOn) submitReplayGain(mediaItem)
+
+        val isWeb = mediaItem?.contentUri?.scheme?.startsWith("http") == true
+        player.exoPlayer.setWakeMode(if (isWeb) C.WAKE_MODE_NETWORK else C.WAKE_MODE_LOCAL)
+        if (OrtixRadio.active) refillRadio()
 
         serviceScope.launch(IO) {
             val newSong = repository.songByMediaItem(mediaItem, ignoreBlacklist = true)
+
+            if (OrtixRadio.active) OrtixRadio.started(newSong)
 
             val previousSong = songPlayCountHelper.song
             val shouldBumpPlayCount = songPlayCountHelper.shouldBumpPlayCount()
             songPlayCountHelper.notifySongChanged(newSong, isPlaying)
 
             val enableHistory = preferences.getBoolean(ENABLE_HISTORY, true)
-            if (enableHistory && newSong != Song.emptySong && !newSong.resolvedFromFile) {
+            if (enableHistory && newSong != Song.emptySong && !newSong.resolvedFromFile &&
+                !OrtixRadio.isSpeech(newSong)) {
                 if (preferences.getBoolean(ENABLE_HISTORY, true)) {
                     repository.upsertSongInHistory(newSong)
                 }
                 if (NetworkFeature.Lastfm.NowPlaying.isAvailable) {
                     launch { repository.updateNowPlaying(ScrobblingService.Lastfm, newSong) }
                 }
-                if (NetworkFeature.ListenBrainz.NowPlaying.isAvailable) {
-                    launch { repository.updateNowPlaying(ScrobblingService.ListenBrainz, newSong) }
-                }
             }
-            if (enableHistory && previousSong != Song.emptySong && !previousSong.resolvedFromFile) {
+            if (enableHistory && previousSong != Song.emptySong && !previousSong.resolvedFromFile &&
+                !OrtixRadio.isSpeech(previousSong)) {
                 val timestampMillis = System.currentTimeMillis()
                 val timestampSeconds = (timestampMillis / 1000)
                 if (shouldBumpPlayCount) {
@@ -794,9 +826,6 @@ class PlaybackService :
                     )
                     if (NetworkFeature.Lastfm.Scrobbling.isAvailable) {
                         launch { repository.scrobble(ScrobblingService.Lastfm, previousSong, timestampSeconds) }
-                    }
-                    if (NetworkFeature.ListenBrainz.Scrobbling.isAvailable) {
-                        launch { repository.scrobble(ScrobblingService.ListenBrainz, previousSong, timestampSeconds) }
                     }
                 } else if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK) {
                     repository.insertOrIncrementSkipCount(previousSong)
@@ -812,8 +841,22 @@ class PlaybackService :
         widgets.refresh()
     }
 
+    /** Tiene la coda della radio piena davanti e corta dietro. */
+    private fun refillRadio() {
+        if (radioRefillJob?.isActive == true) return
+        if (player.mediaItemCount - player.currentMediaItemIndex > RADIO_AHEAD) return
+        radioRefillJob = serviceScope.launch {
+            val items = withContext(IO) { OrtixRadio.more().map { buildPlayableMediaItem(it) } }
+            if (items.isEmpty() || !OrtixRadio.active || player.mediaItemCount == 0) return@launch
+            player.addMediaItems(items)
+            val old = player.currentMediaItemIndex - RADIO_BEHIND
+            if (old > 0) player.removeMediaItems(0, old)
+        }
+    }
+
     private fun submitReplayGain(currentItem: MediaItem? = player.currentMediaItem) {
         val uri = currentItem?.contentUri ?: return
+        if (uri.scheme?.startsWith("http") == true) return
         serviceScope.launch(IO) {
             replayGainProcessor.submitGain(uri, ReplayGainTagExtractor.getReplayGain(uri))
         }
@@ -825,6 +868,7 @@ class PlaybackService :
         val nextIndex = player.nextMediaItemIndex
         if (nextIndex == C.INDEX_UNSET) return
         val uri = player.getMediaItemAt(nextIndex).contentUri ?: return
+        if (uri.scheme?.startsWith("http") == true) return
         if (ReplayGainTagExtractor.peek(uri) != null) return
 
         prefetchGainJob?.cancel()
@@ -1274,6 +1318,8 @@ class PlaybackService :
 
     companion object {
         private const val NOTIFICATION_ID = 1
+        private const val RADIO_AHEAD = 6
+        private const val RADIO_BEHIND = 30
         private const val CHANNEL_ID = "playing_notification"
 
         private const val MAX_RETRY_COUNT_AFTER_ERROR = 3

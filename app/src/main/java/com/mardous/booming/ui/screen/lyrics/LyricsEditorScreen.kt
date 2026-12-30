@@ -18,6 +18,7 @@
 @file:SuppressLint("LocalContextGetResourceValueCall")
 package com.mardous.booming.ui.screen.lyrics
 
+import it.ortix.musica.FileWarning
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
@@ -358,7 +359,11 @@ fun LyricsEditorScreen(
     }
 
     fun saveContent() {
-        viewModel.saveLyrics(song, editedContent)
+        // Solo i testi «incorporati» finiscono dentro il file audio.
+        val embedded = LyricsSource.Embedded
+        val changed = editedContent[embedded]?.let { it != visibleLyrics?.getLyricsContent(embedded) } == true
+        if (changed) FileWarning.confirmWrite(context, listOf(song.uri)) { viewModel.saveLyrics(song, editedContent) }
+        else viewModel.saveLyrics(song, editedContent)
     }
 
     fun downloadLyrics() {

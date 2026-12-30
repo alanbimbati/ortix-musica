@@ -498,7 +498,6 @@
     <string name="lastfm_login_username">Кулланучының исеме</string>
     <string name="lastfm_login_password">Пароль</string>
     <string name="lastfm_login_toggle_password_visibility">Парольнең күренүен яңадан тоташтырырга</string>
-    <string name="listenbrainz_token_label">Кулланучының токен</string>
     <string name="error_lastfm_auth">Сессия дөрес булмаган хисап мәгълүматлары белән тәмамланган яки күрсәтелгән. Зинһар өчен, керүне яңадан башкарыгыз.</string>
     <string name="error_lastfm_credentials">Сезнең исәпкә алу күрсәткечләре дөрес түгел. Зинһар өчен, аларны тикшерегез һәм омтылышны кабатлагыз.</string>
     <string name="error_lastfm_params">Корректлы булмаган параметрлар. Бәлки, бу безнең яктан ялгыш китереп чыгаргандыр.</string>
@@ -506,8 +505,6 @@
     <string name="error_lastfm_rate_limit">Бик күп сораулар. Тыңлау турында мәгълүматлар җибәрү алдыннан бераз сабыр итегез.</string>
     <string name="error_lastfm_generic">Last.fm эшендә көтелмәгән ялгыш булды. Зинһар өчен, тагын бер тапкыр сынап карагыз.</string>
     <string name="error_network_timeout">Кушылманы көтү вакыты җитте. Интернетка тоташуны тикшерегез һәм омтылышны кабатлагыз.</string>
-    <string name="error_listenbrainz_generic">ListenBrainz ялгыш булды.</string>
-    <string name="error_listenbrainz_invalid_token">ListenBrainz дөрес түгел.</string>
     <string name="action_sleep_timer">Йокы таймер</string>
     <string name="sleep_timer_waiting_pending_quit">Агымдагы трекның тәмамлануын көтү</string>
     <string name="sleep_timer_cancel_current_timer">Билгелеп кую</string>

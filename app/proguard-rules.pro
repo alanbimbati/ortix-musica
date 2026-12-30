@@ -78,7 +78,6 @@
 -keep class com.mardous.booming.data.local.backup.** { *; }
 -keep class com.mardous.booming.data.remote.deezer.model.** { *; }
 -keep class com.mardous.booming.data.remote.lastfm.model.** { *; }
--keep class com.mardous.booming.data.remote.listenbrainz.model.** { *; }
 -keep class com.mardous.booming.data.remote.lyrics.model.** { *; }
 -keep class com.mardous.booming.data.local.search.** { *; }
 -keep class com.mardous.booming.data.model.search.** { *; }
@@ -90,3 +89,14 @@
 
 # Prevent R8 from merging widget classes and mixing their IDs.
 -keepnames class com.mardous.booming.core.appwidgets.widget.**
+
+# Podcast: il codice di AntennaPod scrive indirizzi (anche privati) nei registri. Nelle release si tolgono
+# tutte le sue chiamate di log, fino al livello ASSERT.
+-maximumremovedandroidloglevel 7 class de.danoeh.antennapod.** { <methods>; }
+# EventBus trova i destinatari per riflessione.
+-keepclassmembers class it.ortix.musica.podcast.Podcasts { @org.greenrobot.eventbus.Subscribe <methods>; }
+-keep,allowobfuscation class de.danoeh.antennapod.event.** { *; }
+-keepnames class de.danoeh.antennapod.event.**
+
+# jsoup (lettura dei feed) usa re2j solo se presente.
+-dontwarn com.google.re2j.**

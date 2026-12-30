@@ -17,6 +17,7 @@
 
 package com.mardous.booming
 
+import it.ortix.musica.ui.SyncWatch
 import androidx.preference.PreferenceManager
 import androidx.room.Room
 import com.mardous.booming.coil.CustomArtistImageManager
@@ -33,7 +34,6 @@ import com.mardous.booming.data.remote.deezer.DeezerService
 import com.mardous.booming.data.remote.github.GitHubService
 import com.mardous.booming.data.remote.jsonHttpClient
 import com.mardous.booming.data.remote.lastfm.LastFmService
-import com.mardous.booming.data.remote.listenbrainz.ListenBrainzService
 import com.mardous.booming.data.remote.lyrics.LyricsDownloadService
 import com.mardous.booming.data.remote.musicbrainz.MusicBrainzService
 import com.mardous.booming.data.remote.provideOkHttp
@@ -96,7 +96,6 @@ val networkModule = module {
     single { GitHubService(context = androidContext(), client = get()) }
     single { DeezerService(client = get()) }
     single { LastFmService(client = get()) }
-    single { ListenBrainzService(client = get()) }
     single { MusicBrainzService(client = get()) }
     single { LyricsDownloadService(client = get()) }
     single { QueueStateHolder() }
@@ -148,6 +147,8 @@ private val mainModule = module {
     single {
         MediaEventBus()
     }
+    single { SyncWatch.archive(androidContext()) }
+    single { SyncWatch.monitor(androidContext(), get()) }
     factory {
         BackupManager(
             context = androidContext(),
@@ -283,7 +284,6 @@ private val dataModule = module {
             context = androidContext(),
             preferences = get(),
             lastFmService = get(),
-            listenBrainzService = get(),
             deezerService = get(),
             musicBrainzService = get()
         )

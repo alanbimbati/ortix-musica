@@ -410,7 +410,6 @@
     <string name="logout_action">ออกจากระบบ</string>
     <string name="lastfm_login_username">ชื่อผู้ใช้</string>
     <string name="lastfm_login_password">รหัสผ่าน</string>
-    <string name="listenbrainz_token_label">โทเค็นผู้ใช้</string>
     <string name="action_sleep_timer">ตัวตั้งเวลาปิด</string>
     <string name="sleep_timer_cancel_current_timer">ยกเลิก</string>
     <string name="sleep_timer_set_action">ตั้งค่า</string>
@@ -558,9 +557,7 @@
     <string name="sync_autoeq_database">ซิงค์ฐานข้อมูล AutoEq</string>
     <string name="library_categories_title">หมวดหมู่ไลบรารี</string>
     <string name="font_imported_successfully">นำเข้าแบบอักษรสำเร็จแล้ว</string>
-    <string name="listenbrainz_scrobbling_title">เปิดใช้งานการส่งข้อมูลผ่าน ListenBrainz</string>
     <string name="skip_silence_description">ตรวจจับและตัดส่วนที่เงียบโดยอัตโนมัติ เหมาะสำหรับพอดแคสต์และการบันทึกเสียง</string>
-    <string name="listenbrainz_login_title">เข้าสู่ระบบ ListenBrainz</string>
     <string name="profiles_exported_successfully">ส่งออกโปรไฟล์สำเร็จแล้ว</string>
     <string name="eq_expander_ratio">อัตราส่วนของ Expander</string>
     <string name="lyrics_import_custom_font_title">นำเข้าแบบอักศรที่กำหนดเอง</string>
@@ -576,9 +573,7 @@
     <string name="lastfm_now_playing_title">อัปเดตเพลงที่กำลังเล่นบน Last.fm</string>
     <string name="exclusion_header">รายการยกเว้น</string>
     <string name="reset_balance">รีเซ็ตบาลานซ์</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
     <string name="preferred_image_size_title">ขนาดรูปภาพที่ต้องการ</string>
-    <string name="listenbrainz_now_playing_summary">แสดงการเล่นที่กำลังเล่นอยู่ติดตามเพลงได้แบบเรียลไทม์บนโปรไฟล์ ListenBrainz ของคุณ</string>
     <string name="cannot_download_lyrics">Booming Music ไม่พบเนื้อเพลงสำหรับเพลงนี้ คุณต้องการค้นหาด้วยตนเองหรือไม่?</string>
     <string name="remove_from_whitelist">คุณต้องการลบโฟลเดอร์นี้ออกจากรายการที่อนุญาตหรือไม่?</string>
     <string name="grant_access_action">ให้สิทธิ์การเข้าถึง</string>
@@ -632,7 +627,6 @@
     <string name="reorder_action">Reorder</string>
     <string name="connected_account_label">บัญชีที่เชื่อมโยง:</string>
     <string name="stop_when_closed_from_recents_summary">การเล่นจะหยุดลงหากปิดแอปจากรายการแอปที่ใช้งานล่าสุด</string>
-    <string name="listenbrainz_now_playing_title">อัปเดตเพลงที่กำลังเล่นบน ListenBrainz</string>
     <string name="on_song_click_play_only_this_song_summary">คิวเพลงปัจจุบันจะถูกเคลียร์และแทนที่ด้วยเพลงที่เลือกไว้</string>
     <string name="playing_notification_description">การแจ้งเตือนการเล่นมีฟังก์ชันสำหรับเล่น/หยุดชั่วคราวเป็นต้น</string>
     <string name="add_tracks_sequentially">เพิ่มแทร็กตามลำดับ</string>
@@ -655,7 +649,6 @@
     <string name="backup_file_name">ชื่อไฟล์ (ทางเลือก)</string>
     <string name="eq_noise_gate">Noise gate</string>
     <string name="initial_configuration_title">การกำหนดค่าเริ่มต้น</string>
-    <string name="listenbrainz_scrobbling_summary">บันทึกเพลงที่เล่นแล้วลงในประวัติการฟัง ListenBrainz ของคุณโดยอัตโนมัติ</string>
     <string name="checking_please_wait">กำลังตรวจสอบ โปรดรอสักครู่…</string>
     <string name="show_total_duration">แสดงระยะเวลา</string>
     <string name="help_with_translations_summary">คุณสามารถมีส่วนร่วมในโปรเจคนี้ได้โดยการช่วยแปล Booming Music เป็นภาษาอื่นๆ</string>

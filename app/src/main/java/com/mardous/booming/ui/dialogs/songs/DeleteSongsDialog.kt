@@ -17,6 +17,7 @@
 
 package com.mardous.booming.ui.dialogs.songs
 
+import it.ortix.musica.FileWarning
 import android.app.Activity
 import android.app.Dialog
 import android.app.PendingIntent
@@ -103,28 +104,35 @@ class DeleteSongsDialog : DialogFragment(), KoinComponent, StorageAccessDialog.L
                     }
                 }
 
-            try {
-                val pendingIntent = createDeleteRequest(songs.map { it.uri })
-                deleteResultLauncher.launch(
-                    IntentSenderRequest.Builder(pendingIntent.intentSender).build()
-                )
-                return MaterialAlertDialogBuilder(requireContext())
-                    .setView(R.layout.dialog_deleting_songs)
-                    .create()
-            } catch (t: Throwable) {
-                return MaterialAlertDialogBuilder(requireContext())
-                    .setMessage("Failed to delete songs: ${t.localizedMessage}")
-                    .create()
-            }
+            // Ortix Musica: prima la spiegazione dell'app, poi la richiesta di Android.
+            return MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.files_delete_title)
+                .setMessage(FileWarning.delete(requireContext(), songs, Preferences.trashMusicFiles))
+                .setPositiveButton(R.string.continue_, null)
+                .setNegativeButton(android.R.string.cancel, null)
+                .create { dialog ->
+                    val button = dialog.getButton(DialogInterface.BUTTON_POSITIVE)
+                    button.setOnClickListener {
+                        button.isEnabled = false
+                        try {
+                            deleteResultLauncher.launch(
+                                IntentSenderRequest.Builder(createDeleteRequest(songs.map { it.uri }).intentSender).build()
+                            )
+                        } catch (t: Throwable) {
+                            Log.e("DeleteSongsDialog", "Delete request failed", t)
+                            dialog.setMessage(getString(R.string.files_delete_failed))
+                        }
+                    }
+                }
         } else {
             val titleRes: Int
             val message: CharSequence
             if (songs.size == 1) {
                 titleRes = R.string.delete_song_title
-                message = getString(R.string.delete_the_song_x, songs[0].title)
+                message = FileWarning.delete(requireContext(), songs, false)
             } else {
                 titleRes = R.string.delete_songs_title
-                message = getString(R.string.delete_x_songs, songs.size)
+                message = FileWarning.delete(requireContext(), songs, false)
             }
             return MaterialAlertDialogBuilder(requireContext())
                 .setTitle(titleRes).also {

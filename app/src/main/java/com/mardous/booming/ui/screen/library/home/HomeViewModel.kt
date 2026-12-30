@@ -52,7 +52,8 @@ class HomeViewModel(
     }
 
     fun loadSuggestions() = viewModelScope.launch {
-        _uiState.value = HomeUiState.Loading
+        // Mentre arrivano brani la libreria cambia spesso: ciò che si vede resta finché non c'è il nuovo elenco.
+        if (_uiState.value !is HomeUiState.Success) _uiState.value = HomeUiState.Loading
         val suggestions = withContext(Dispatchers.IO) {
             runCatching { repository.homeSuggestions() }.getOrDefault(emptyList())
         }

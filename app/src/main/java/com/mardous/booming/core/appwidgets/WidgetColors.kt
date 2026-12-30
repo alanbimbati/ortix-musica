@@ -1,5 +1,8 @@
 package com.mardous.booming.core.appwidgets
 
+import com.mardous.booming.util.Preferences
+import com.mardous.booming.ui.theme.darkScheme
+import com.mardous.booming.ui.theme.lightScheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -33,20 +36,35 @@ fun PlaybackState.widgetColors(useAlbumPalette: Boolean): WidgetColors {
     return if (seed != null) albumColors(seed) else systemColors()
 }
 
+/** Colori Ortix; quelli presi dallo sfondo solo se l'utente li ha accesi per tutta l'app. */
 @Composable
 private fun systemColors(): WidgetColors {
-    val colors = GlanceTheme.colors
+    if (Preferences.isMaterialYouTheme) {
+        val colors = GlanceTheme.colors
+        return WidgetColors(
+            surface = colors.widgetBackground,
+            onSurface = colors.onSurface,
+            artist = colors.onSurfaceVariant,
+            accent = colors.primary,
+            onAccent = colors.onPrimary,
+            control = colors.tertiary,
+            onControl = colors.onTertiary,
+            trackRemaining = colors.outline
+        )
+    }
     return WidgetColors(
-        surface = colors.widgetBackground,
-        onSurface = colors.onSurface,
-        artist = colors.onSurfaceVariant,
-        accent = colors.primary,
-        onAccent = colors.onPrimary,
-        control = colors.tertiary,
-        onControl = colors.onTertiary,
-        trackRemaining = colors.outline
+        surface = ortixSchemes.pair { surface },
+        onSurface = ortixSchemes.pair { onSurface },
+        artist = ortixSchemes.pair { onSurfaceVariant },
+        accent = ortixSchemes.pair { primary },
+        onAccent = ortixSchemes.pair { onPrimary },
+        control = ortixSchemes.pair { secondary },
+        onControl = ortixSchemes.pair { onSecondary },
+        trackRemaining = ortixSchemes.pair { outline }
     )
 }
+
+private val ortixSchemes = ColorSchemes(lightScheme, darkScheme)
 
 /** Generated from the current track */
 @Composable

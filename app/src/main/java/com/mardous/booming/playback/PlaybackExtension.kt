@@ -1,5 +1,7 @@
 package com.mardous.booming.playback
 
+import it.ortix.musica.radio.OrtixRadio
+import it.ortix.musica.radio.Stations.isWebAddress
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
@@ -30,6 +32,9 @@ private const val TAG = "PlaybackExtension"
  * opened from an external app.
  */
 const val RESOLVED_FROM_FILE = "resolved_from_file"
+
+/** La chiave standard dei metadati di Android per gli annunci; non è fra le costanti pubbliche della piattaforma. */
+private const val ADVERTISEMENT = "android.media.metadata.ADVERTISEMENT"
 
 @OptIn(UnstableApi::class)
 internal fun MediaSession.isRemoteController(controller: MediaSession.ControllerInfo): Boolean {
@@ -166,7 +171,15 @@ fun buildPlayableMediaItem(id: String): MediaItem {
         .build()
 }
 
+/**
+ * Ortix Musica: i parlati della radio e le radio web escono senza artista, e i parlati con il segnale «annuncio» di
+ * Android. Chi registra gli ascolti (come Ortix Scrobbler) così non li conta come brani.
+ * Vuoto e non null: con null ExoPlayer riprende l'artista dalle etichette del file.
+ */
 fun buildPlayableMediaItem(song: Song, id: String = song.id.toString()): MediaItem {
+    val speech = OrtixRadio.isSpeech(song)
+    val web = song.data.isWebAddress
+    val plain = speech || web
     return MediaItem.Builder()
         .setUri(song.uri)
         .setMediaId(id)
@@ -174,18 +187,21 @@ fun buildPlayableMediaItem(song: Song, id: String = song.id.toString()): MediaIt
             MediaMetadata.Builder()
                 .setIsPlayable(true)
                 .setIsBrowsable(false)
-                .setArtworkUri(getImageUri(CoverProvider.SONG_COVER_PATH, song.id))
+                .setArtworkUri(if (web) null else getImageUri(CoverProvider.SONG_COVER_PATH, song.id))
                 .setTitle(song.title)
-                .setSubtitle(song.songInfo())
-                .setAlbumTitle(song.albumName)
-                .setArtist(song.artistName)
-                .setAlbumArtist(song.albumArtistName)
+                .setSubtitle(if (plain) "" else song.songInfo())
+                .setAlbumTitle(if (speech) "" else song.albumName)
+                .setArtist(if (plain) "" else song.artistName)
+                .setAlbumArtist(if (plain) "" else song.albumArtistName)
                 .setGenre(song.genreName)
                 .setTrackNumber(song.trackNumber)
                 .setReleaseYear(song.year)
-                .setDurationMs(song.duration.coerceAtLeast(0))
+                .setDurationMs(if (web) null else song.duration.coerceAtLeast(0))
                 .setExtras(
-                    Bundle().apply { putBoolean(RESOLVED_FROM_FILE, song.resolvedFromFile) }
+                    Bundle().apply {
+                        putBoolean(RESOLVED_FROM_FILE, song.resolvedFromFile)
+                        if (speech) putLong(ADVERTISEMENT, 1L)
+                    }
                 )
                 .build()
         )

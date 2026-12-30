@@ -17,6 +17,7 @@
 
 package com.mardous.booming.ui.adapters
 
+import it.ortix.musica.ui.SyncBadges
 import android.annotation.SuppressLint
 import android.view.*
 import androidx.annotation.LayoutRes
@@ -65,6 +66,7 @@ class YearAdapter(
         holder.menu?.isGone = isChecked
         holder.title?.text = year.name
         holder.text?.text = year.songCount.asNumberOfSongs(holder.itemView.context)
+        SyncBadges.songs(holder.text, holder.itemView) { year.songs }
 
         holder.loadPaletteImage(year, DEFAULT_YEAR_IMAGE)
     }

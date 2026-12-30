@@ -17,6 +17,8 @@
 
 package com.mardous.booming.ui.adapters
 
+import com.mardous.booming.data.mapper.toSongs
+import it.ortix.musica.ui.SyncBadges
 import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.View
@@ -74,6 +76,7 @@ class PlaylistAdapter(
         holder.title?.text = playlist.playlistEntity.playlistName
         if (holder.text != null) {
             holder.text.text = playlist.songCount.asNumberOfSongs(holder.itemView.context)
+            SyncBadges.songs(holder.text, holder.itemView) { playlist.songs.toSongs() }
         }
         if (holder.imageContainer != null) {
             holder.imageContainer.transitionName = playlist.playlistEntity.playlistName

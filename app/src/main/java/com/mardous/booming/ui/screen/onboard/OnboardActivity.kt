@@ -57,7 +57,7 @@ class OnboardActivity : AbsBaseActivity() {
             val prefs = remember { PreferenceManager.getDefaultSharedPreferences(this) }
 
             val generalTheme by prefs.observeKeyAsState(GENERAL_THEME, GeneralTheme.AUTO)
-            val materialYou by prefs.observeKeyAsState(MATERIAL_YOU, hasS())
+            val materialYou by prefs.observeKeyAsState(MATERIAL_YOU, false)
 
             val steps = remember {
                 buildList {

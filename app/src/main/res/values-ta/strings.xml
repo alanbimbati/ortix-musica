@@ -504,7 +504,6 @@
     <string name="lastfm_login_username">பயனர் பெயர்</string>
     <string name="lastfm_login_password">கடவுச்சொல்</string>
     <string name="lastfm_login_toggle_password_visibility">கடவுச்சொல் தெரிவுநிலையை நிலைமாற்று</string>
-    <string name="listenbrainz_token_label">பயனர் கிள்ளாக்கு</string>
     <string name="error_lastfm_auth">அமர்வு காலாவதியானது அல்லது தவறான சான்றுகள். மீண்டும் உள்நுழையவும்.</string>
     <string name="error_lastfm_credentials">உங்கள் சான்றுகள் செல்லாது. சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
     <string name="error_lastfm_params">தவறான அளவுருக்கள். இது நமது தவறு காரணமாக இருக்கலாம்.</string>
@@ -512,8 +511,6 @@
     <string name="error_lastfm_rate_limit">பல கோரிக்கைகள். மீண்டும் ச்க்ரோப்ளிங் செய்வதற்கு முன் சிறிது நேரம் காத்திருக்கவும்.</string>
     <string name="error_lastfm_generic">Last.fm இல் எதிர்பாராத பிழை ஏற்பட்டது. மீண்டும் முயற்சிக்கவும்.</string>
     <string name="error_network_timeout">இணைப்பு நேரம் முடிந்தது. உங்கள் இணையத்தைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
-    <string name="error_listenbrainz_generic">ListenBrainz பிழை ஏற்பட்டது.</string>
-    <string name="error_listenbrainz_invalid_token">தவறான ListenBrainz கிள்ளாக்கு.</string>
     <string name="action_sleep_timer">ச்லீப் நேரங்குறிகருவி</string>
     <string name="sleep_timer_waiting_pending_quit">தற்போதைய பாதை முடிவடையும் வரை காத்திருக்கிறது</string>
     <string name="sleep_timer_cancel_current_timer">ரத்துசெய்</string>
@@ -785,13 +782,6 @@
     <string name="lastfm_now_playing_summary">உங்கள் Last.fm சுயவிவரத்தில் தற்போது இயங்கும் டிராக்கை உண்மையான நேரத்தில் காட்டுங்கள்.</string>
     <string name="lastfm_biography_title">கலைஞர் மற்றும் ஆல்பத்தின் சுயசரிதைகளைப் பதிவிறக்கவும்</string>
     <string name="lastfm_biography_summary">Last.fm இலிருந்து கலைஞர் மற்றும் ஆல்பத்தின் சுயசரிதைகளைப் பெறவும்.</string>
-    <string name="listenbrainz_title">கேட்கும்மூளைகள்</string>
-    <string name="listenbrainz_login_title">ListenBrainz இல் உள்நுழையவும்</string>
-    <string name="listenbrainz_login_summary">ச்க்ரோபிளிங் மற்றும் இப்போது புதுப்பிப்புகளை இயக்க உங்கள் பயனர் கிள்ளாக்கு மூலம் அங்கீகரிக்கவும். உங்கள் ListenBrainz சுயவிவர அமைப்புகளில் உங்கள் டோக்கனைக் காணலாம்.</string>
-    <string name="listenbrainz_scrobbling_title">ListenBrainz ச்க்ரோபிளிங்கை இயக்கு</string>
-    <string name="listenbrainz_scrobbling_summary">உங்கள் ListenBrainz கேட்கும் வரலாற்றில் பிளே டிராக்குகளை தானாகவே சமர்ப்பிக்கவும்.</string>
-    <string name="listenbrainz_now_playing_title">ListenBrainz இல் இப்போது புதுப்பிக்கவும்</string>
-    <string name="listenbrainz_now_playing_summary">உங்கள் ListenBrainz சுயவிவரத்தில் தற்போது இயங்கும் டிராக்கை உண்மையான நேரத்தில் காட்டுங்கள்.</string>
     <string name="use_lrclib_provider_title">LRCLib வழங்குநரைப் பயன்படுத்தவும்</string>
     <string name="use_lrclib_provider_summary">சமூகம் சார்ந்த பாடல் வரிகள் தரவுத்தளம்.</string>
     <string name="use_betterlyrics_provider_title">BetterLyrics வழங்குநரைப் பயன்படுத்தவும்</string>

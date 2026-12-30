@@ -854,12 +854,9 @@
     <string name="connected_account_label">Compte connectat:</string>
     <string name="login_action">Inicia la sessió</string>
     <string name="logout_action">Tanca la sessió</string>
-    <string name="listenbrainz_token_label">Clau d\'usuari</string>
     <string name="error_lastfm_rate_limit">Massa sol·licituds. Espereu un moment abans de tornar a fer scrobbling.</string>
     <string name="error_lastfm_generic">Hi ha hagut un error inesperat amb Last.fm. Torneu-ho a intentar.</string>
     <string name="error_network_timeout">S\'ha exhaurit el temps de connexió. Comproveu el vostre internet i torneu-hi.</string>
-    <string name="error_listenbrainz_generic">Hi ha hagut un error amb ListenBrainz.</string>
-    <string name="error_listenbrainz_invalid_token">Clau de ListenBrainz invàlida.</string>
     <string name="sleep_timer_x_secs">%d segons</string>
     <string name="telegram_community_summary">Uniu-vos a la nostra comunitat de Telegram per estar al dia d\'actualitzacions i notícies.</string>
     <string name="support_my_work">Dona\'m suport</string>
@@ -878,13 +875,6 @@
     <string name="lastfm_now_playing_summary">Mostra al vostre perfil de Last.fm la pista que es reprodueix en temps real.</string>
     <string name="lastfm_biography_title">Descarrega les biografies d\'artistes i àlbums</string>
     <string name="lastfm_biography_summary">Recupera informació d\'artistes i àlbums des de Last.fm.</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
-    <string name="listenbrainz_login_title">Accedeix a ListenBrainz</string>
-    <string name="listenbrainz_login_summary">Inicieu la sessió amb la vostra clau per activar l\'scrobbling i les actualitzacions d\'ara sona. Teniu la vostra clau a la configuració del perfil de ListenBrainz.</string>
-    <string name="listenbrainz_scrobbling_title">Activa l\'scrobbling de ListenBrainz</string>
-    <string name="listenbrainz_scrobbling_summary">Envia automàticament les pistes reproduïdes al vostre historial d\'escolta de ListenBrainz.</string>
-    <string name="listenbrainz_now_playing_title">Actualitza l\'ara sona a ListenBrainz</string>
-    <string name="listenbrainz_now_playing_summary">Mostra al vostre perfil de ListenBrainz la pista que es reprodueix en temps real.</string>
     <string name="use_lrclib_provider_summary">Base de dades de lletres impulsada per la comunitat.</string>
     <string name="use_betterlyrics_provider_summary">Lletra sincronitzada paraula per paraula.</string>
     <string name="auto_theme_name">Auto</string>

@@ -94,7 +94,6 @@ import com.mardous.booming.util.IGNORE_MEDIA_STORE
 import com.mardous.booming.util.LANGUAGE_NAME
 import com.mardous.booming.util.LASTFM_LOGIN
 import com.mardous.booming.util.LIBRARY_CATEGORIES
-import com.mardous.booming.util.LISTENBRAINZ_LOGIN
 import com.mardous.booming.util.MATERIAL_YOU
 import com.mardous.booming.util.MUSIC_FOLDERS
 import com.mardous.booming.util.NOW_PLAYING_EXTRA_INFO
@@ -152,11 +151,6 @@ class NetworkPreferencesFragment : PreferenceScreenFragment() {
 class AdvancedPreferencesFragment : PreferenceScreenFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(R.xml.preferences_screen_advanced)
-        findPreference<ListPreference>(LANGUAGE_NAME)?.let { preference ->
-            preference.entries = requireContext().languageEntries()
-                .map { it.title }
-                .toTypedArray()
-        }
     }
 }
 
@@ -203,6 +197,11 @@ open class PreferenceScreenFragment : PreferenceFragmentCompat(),
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(R.xml.preferences)
+        findPreference<ListPreference>(LANGUAGE_NAME)?.let { preference ->
+            preference.entries = requireContext().languageEntries()
+                .map { it.title }
+                .toTypedArray()
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -214,6 +213,11 @@ open class PreferenceScreenFragment : PreferenceFragmentCompat(),
         setDivider(Color.TRANSPARENT.toDrawable())
         materialSharedAxis(view)
         preparePreferences()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Può essere stato installato o tolto nel frattempo
     }
 
     fun preparePreferences() {
@@ -400,7 +404,6 @@ open class PreferenceScreenFragment : PreferenceFragmentCompat(),
                 COVER_LEFT_DOUBLE_TAP_ACTION,
                 COVER_RIGHT_DOUBLE_TAP_ACTION -> ActionOnCoverPreferenceDialog.newInstance(preference.key)
                 LASTFM_LOGIN -> ScrobblingServiceLoginFragment.create(ScrobblingService.Lastfm)
-                LISTENBRAINZ_LOGIN -> ScrobblingServiceLoginFragment.create(ScrobblingService.ListenBrainz)
                 else -> null
             }
             if (dialogFragment != null) {
@@ -416,6 +419,18 @@ open class PreferenceScreenFragment : PreferenceFragmentCompat(),
         return when {
             settingsScreen != null -> {
                 findNavController().navigate(settingsScreen.navAction)
+                true
+            }
+            preference.key == "syncthing" -> {
+                findActivityNavController(R.id.fragment_container).navigate(R.id.nav_syncthing)
+                true
+            }
+            preference.key == "podcast" -> {
+                findActivityNavController(R.id.fragment_container).navigate(R.id.nav_podcast_settings)
+                true
+            }
+            preference.key == "ascolti" -> {
+                findActivityNavController(R.id.fragment_container).navigate(R.id.nav_ascolti)
                 true
             }
             preference.key == "about" -> {

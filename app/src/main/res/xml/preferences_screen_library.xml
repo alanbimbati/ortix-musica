@@ -76,24 +76,6 @@
         app:title="@string/exclusion_header"
         app:layout="@layout/preference_category_title">
 
-        <com.mardous.booming.ui.component.preferences.SwitchWithButtonPreference
-            app:icon="@drawable/ic_whitelist_24dp"
-            app:title="@string/whitelist_title"
-            app:summary="@string/whitelist_summary"
-            app:defaultValue="true"
-            app:layout="@layout/list_item_view_with_button"
-            app:widgetLayout="@layout/preference_switch"
-            app:key="whitelist_enabled"/>
-
-        <com.mardous.booming.ui.component.preferences.SwitchWithButtonPreference
-            app:icon="@drawable/ic_blacklist_24dp"
-            app:title="@string/blacklist_title"
-            app:summary="@string/blacklist_summary"
-            app:defaultValue="true"
-            app:layout="@layout/list_item_view_with_button"
-            app:widgetLayout="@layout/preference_switch"
-            app:key="blacklist_enabled"/>
-
         <SeekBarPreference
             app:iconSpaceReserved="true"
             app:title="@string/min_song_duration_title"
@@ -153,14 +135,6 @@
             app:layout="@layout/list_item_view"
             app:widgetLayout="@layout/preference_switch"
             app:key="use_folder_art"/>
-
-        <Preference
-            app:icon="@drawable/ic_folder_24dp"
-            app:title="@string/music_folders_title"
-            app:summary="@string/music_folders_summary"
-            app:persistent="false"
-            app:layout="@layout/list_item_view"
-            app:key="music_folders"/>
 
     </PreferenceCategory>
 

@@ -868,14 +868,11 @@
     <string name="lastfm_login_username">Nazwa użytkownika</string>
     <string name="lastfm_login_password">Hasło</string>
     <string name="lastfm_login_toggle_password_visibility">Widoczność hasła</string>
-    <string name="listenbrainz_token_label">Token użytkownika</string>
     <string name="error_lastfm_auth">Sesja wygasła lub dane logowania są nieprawidłowe. Zaloguj się ponownie.</string>
     <string name="error_lastfm_credentials">Twoje dane logowania są nieprawidłowe. Spróbuj ponownie.</string>
     <string name="error_lastfm_service">Last.fm jest obecnie niedostępny lub w trakcie konserwacji. Spróbuj ponownie później.</string>
     <string name="error_lastfm_generic">Wystąpił nieoczekiwany błąd z Last.fm. Spróbuj ponownie.</string>
     <string name="error_network_timeout">Przekroczono limit czasu. Sprawdź połączenie i spróbuj ponownie.</string>
-    <string name="error_listenbrainz_generic">Wystąpił błąd w ListenBrainz.</string>
-    <string name="error_listenbrainz_invalid_token">Błędny token ListenBrainz.</string>
     <string name="sleep_timer_x_secs">%d sekund</string>
     <string name="app_version_x">Wersja %s</string>
     <string name="app_description">Świeży design. Czysty dźwięk. Po twojemu.</string>
@@ -909,8 +906,6 @@
     <string name="search_playlists">Szukaj w playlistach</string>
     <string name="reorder_action">Zmień kolejność</string>
     <string name="lastfm_login_title">Zaloguj się do Last.fm</string>
-    <string name="listenbrainz_login_title">Zaloguj się do ListenBrainz</string>
-    <string name="listenbrainz_scrobbling_title">Włącz scrobblowanie ListenBrainz</string>
     <string name="arranger">Aranżer</string>
     <string name="app_widget_circle">Talerz</string>
     <string name="app_widget_circle_desc">Okrągły odtwarzacz z krążącymi wokół przyciskami</string>
@@ -977,11 +972,6 @@
     <string name="lastfm_now_playing_summary">Wyświetla obecnie odtwarzany utwór na profilu Last.fm na żywo.</string>
     <string name="lastfm_biography_title">Pobieraj biografie wykonawców i albumów</string>
     <string name="lastfm_biography_summary">Pobiera biografie wykonawców i albumów z Last.fm.</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
-    <string name="listenbrainz_login_summary">Zaloguj się za pomocą tokena użytkownika, aby włączyć scrobblowanie i wysyłanie informacji o aktualnie odtwarzanym utworze. Token znajdziesz w ustawieniach profilu ListenBrainz.</string>
-    <string name="listenbrainz_scrobbling_summary">Automatycznie przesyła odtworzone utwory do historii słuchania na ListenBrainz.</string>
-    <string name="listenbrainz_now_playing_title">Status odtwarzania na ListenBrainz</string>
-    <string name="listenbrainz_now_playing_summary">Pokazuje odtwarzany utwór na Twoim profilu ListenBrainz w czasie rzeczywistym.</string>
     <string name="use_lrclib_provider_title">Używaj LRCLib</string>
     <string name="use_lrclib_provider_summary">Otwarta baza tekstów utworów tworzona przez użytkowników.</string>
     <string name="use_betterlyrics_provider_title">Używaj BetterLyrics</string>
@@ -995,7 +985,6 @@
     <string name="initial_configuration_note">Wszystkie te ustawienia możesz zmienić później.</string>
     <string name="restore_from_backup">Przywróć z kopii zapasowej</string>
     <string name="network_features_summary">Włącza scrobblowanie oraz pobieranie okładek albumów i tekstów utworów.</string>
-    <string name="listenbrainz_toggle_token_visibility">Przełącz widoczność tokenu</string>
     <string name="home_for_you_title">Dla Ciebie</string>
     <string name="home_for_you_subtitle_2">Perełki wybrane specjalnie dla Ciebie</string>
     <string name="home_for_you_subtitle_3">Codzienna dawka inspiracji</string>

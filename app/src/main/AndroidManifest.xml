@@ -45,6 +45,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Booming.FollowSystem"
+        android:usesCleartextTraffic="true"
         tools:ignore="UnusedAttribute">
 
         <activity
@@ -193,6 +194,19 @@
 
         <!-- Begin: App Widgets -->
         <receiver
+            android:name=".core.appwidgets.SyncWidgetReceiver"
+            android:label="@string/sync_widget"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_sync_info"/>
+        </receiver>
+
+        <receiver
             android:name=".core.appwidgets.CardWidgetReceiver"
             android:label="@string/app_widget_card"
             android:exported="false">
@@ -285,7 +299,7 @@
         <!-- Android Auto -->
         <meta-data
             android:name="androidx.car.app.TintableAttributionIcon"
-            android:resource="@drawable/ic_booming_music_24dp" />
+            android:resource="@drawable/ortix_logo" />
         <meta-data
             android:name="com.google.android.gms.car.application"
             android:resource="@xml/automotive_app_desc"/>
@@ -305,9 +319,22 @@
                 android:name="autoStoreLocales"
                 android:value="true"/>
         </service>
+        <!-- Riproduzione dei podcast. Senza filtro apposta: il tasto multimediale di Media3 ammette un solo
+             servizio dichiarato, ed è quello della musica. -->
+        <service
+            android:name="it.ortix.musica.podcast.PodcastService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback"/>
+
     </application>
 
     <queries>
+        <!-- Solo per aprire Syncthing, se c'è -->
+        <package android:name="com.github.catfriend1.syncthingfork"/>
+        <package android:name="com.github.catfriend1.syncthingandroid"/>
+        <package android:name="com.nutomic.syncthingandroid"/>
+        <!-- Il centro di Syncthing: la firma è controllata prima di ogni richiesta. -->
+        <package android:name="it.ortix.file"/>
         <intent>
             <action android:name="android.media.action.DISPLAY_AUDIO_EFFECT_CONTROL_PANEL" />
         </intent>

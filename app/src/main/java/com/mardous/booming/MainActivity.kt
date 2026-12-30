@@ -17,6 +17,7 @@
 
 package com.mardous.booming
 
+import it.ortix.musica.ui.SyncWatch
 import android.app.SearchManager
 import android.content.Intent
 import android.content.pm.ShortcutManager
@@ -80,6 +81,7 @@ class MainActivity : AbsSlidingMusicPanelActivity(), MediaController.Listener {
         shortcutManager?.removeDynamicShortcuts(OLD_SHORTCUT_IDS)
 
         prepareUpdateViewModel()
+        SyncWatch.start(this)
     }
 
     override fun onConnected(controller: MediaController) {
@@ -161,6 +163,7 @@ class MainActivity : AbsSlidingMusicPanelActivity(), MediaController.Listener {
 
         navController.graph = navGraph
         navigationView.setupWithNavController(navController)
+        openPodcasts(intent)
         // Scroll Fragment to top
         navigationView.setOnItemReselectedListener {
             currentFragment(R.id.fragment_container).apply {
@@ -184,6 +187,7 @@ class MainActivity : AbsSlidingMusicPanelActivity(), MediaController.Listener {
                 R.id.nav_artists,
                 R.id.nav_folders,
                 R.id.nav_playlists,
+                R.id.nav_podcast,
                 R.id.nav_genres,
                 R.id.nav_years -> {
                     // Save the last tab
@@ -212,8 +216,16 @@ class MainActivity : AbsSlidingMusicPanelActivity(), MediaController.Listener {
         }
     }
 
+    private fun openPodcasts(intent: Intent) {
+        if (!intent.getBooleanExtra(it.ortix.musica.podcast.PodcastService.OPEN, false)) return
+        intent.removeExtra(it.ortix.musica.podcast.PodcastService.OPEN)
+        val navController = whichFragment<NavHostFragment>(R.id.fragment_container).navController
+        if (navController.currentDestination?.id != R.id.nav_podcast) navController.navigate(R.id.nav_podcast)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        openPodcasts(intent)
         handlePlaybackIntent(intent, false)
     }
 
@@ -225,6 +237,11 @@ class MainActivity : AbsSlidingMusicPanelActivity(), MediaController.Listener {
                     whichFragment<NavHostFragment>(R.id.fragment_container).navController
                         .navigate(R.id.nav_detail_list, detailArgs(type))
                 }
+                setIntent(Intent())
+            }
+
+            SyncWatch.ACTION_SHOW -> {
+                whichFragment<NavHostFragment>(R.id.fragment_container).navController.navigate(R.id.nav_syncthing)
                 setIntent(Intent())
             }
 

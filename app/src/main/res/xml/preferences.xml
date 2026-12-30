@@ -1,60 +1,175 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Principale: si usa spesso, o serve al primo avvio. Il resto sta in Avanzate. -->
 <androidx.preference.PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <Preference
-        app:layout="@layout/list_item_view"
+    <PreferenceCategory
+        app:title="@string/music_folders_title"
+        app:layout="@layout/preference_category_title">
+
+        <com.mardous.booming.ui.component.preferences.SwitchWithButtonPreference
+            app:icon="@drawable/ic_whitelist_24dp"
+            app:title="@string/whitelist_title"
+            app:summary="@string/whitelist_summary"
+            app:defaultValue="true"
+            app:layout="@layout/list_item_view_with_button"
+            app:widgetLayout="@layout/preference_switch"
+            app:key="whitelist_enabled"/>
+
+        <com.mardous.booming.ui.component.preferences.SwitchWithButtonPreference
+            app:icon="@drawable/ic_blacklist_24dp"
+            app:title="@string/blacklist_title"
+            app:summary="@string/blacklist_summary"
+            app:defaultValue="true"
+            app:layout="@layout/list_item_view_with_button"
+            app:widgetLayout="@layout/preference_switch"
+            app:key="blacklist_enabled"/>
+
+        <Preference
+            app:icon="@drawable/ic_folder_24dp"
+            app:title="@string/music_folders_title"
+            app:summary="@string/music_folders_summary"
+            app:persistent="false"
+            app:layout="@layout/list_item_view"
+            app:key="music_folders"/>
+
+        <Preference
+            app:layout="@layout/list_item_view"
+            app:title="@string/st_screen"
+            app:summary="@string/st_screen_summary"
+            app:icon="@drawable/ic_sync_24dp"
+            app:key="syncthing"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
         app:title="@string/appearance_title"
-        app:summary="@string/appearance_summary"
-        app:icon="@drawable/ic_palette_24dp"
-        app:key="appearance"/>
+        app:layout="@layout/preference_category_title">
 
-    <Preference
-        app:layout="@layout/list_item_view"
-        app:title="@string/now_playing_title"
-        app:summary="@string/now_playing_summary"
-        app:icon="@drawable/ic_play_circle_24dp"
-        app:key="nowplaying"/>
+        <com.mardous.booming.ui.component.preferences.ThemePreference
+            app:icon="@drawable/ic_contrast_24dp"
+            app:title="@string/general_theme_title"
+            app:persistent="false"
+            app:layout="@layout/list_item_view_bottom_widget"
+            app:widgetLayout="@layout/preference_general_theme"
+            app:key="general_theme"/>
 
-    <Preference
-        app:layout="@layout/list_item_view"
-        app:title="@string/lyrics_preferences_title"
-        app:summary="@string/lyrics_preferences_summary"
-        app:icon="@drawable/ic_lyrics_outline_24dp"
-        app:key="lyrics"/>
+        <SwitchPreferenceCompat
+            app:iconSpaceReserved="true"
+            app:title="@string/pure_black_theme_title"
+            app:defaultValue="false"
+            app:layout="@layout/list_item_view"
+            app:widgetLayout="@layout/preference_switch"
+            app:key="black_theme"/>
 
-    <Preference
-        app:layout="@layout/list_item_view"
-        app:title="@string/playback_title"
-        app:summary="@string/playback_summary"
-        app:icon="@drawable/ic_volume_up_24dp"
-        app:key="playback"/>
+        <SwitchPreferenceCompat
+            app:iconSpaceReserved="true"
+            app:title="@string/material_you_title"
+            app:defaultValue="@bool/md3_supported"
+            app:layout="@layout/list_item_view"
+            app:widgetLayout="@layout/preference_switch"
+            app:key="material_you"/>
 
-    <Preference
-        app:layout="@layout/list_item_view"
-        app:title="@string/library_title"
-        app:summary="@string/library_summary"
-        app:icon="@drawable/ic_library_music_24dp"
-        app:key="library"/>
+        <ListPreference
+            app:icon="@drawable/ic_language_24dp"
+            app:title="@string/app_language_title"
+            app:entryValues="@array/pref_language_codes"
+            app:negativeButtonText="@null"
+            app:positiveButtonText="@null"
+            app:useSimpleSummaryProvider="true"
+            app:defaultValue="auto"
+            app:layout="@layout/list_item_view"
+            app:key="language_name"/>
 
-    <Preference
-        app:layout="@layout/list_item_view"
-        app:title="@string/network_title"
-        app:summary="@string/network_summary"
-        app:icon="@drawable/ic_cloud_24dp"
-        app:key="network"/>
+    </PreferenceCategory>
 
-    <Preference
-        app:layout="@layout/list_item_view"
-        app:title="@string/advanced_title"
-        app:summary="@string/advanced_summary"
-        app:icon="@drawable/ic_settings_applications_24dp"
-        app:key="advanced"/>
+    <PreferenceCategory
+        app:title="@string/headphones_header"
+        app:layout="@layout/preference_category_title">
 
-    <Preference
-        app:layout="@layout/list_item_view"
-        app:title="@string/about_title"
-        app:icon="@drawable/ic_info_24dp"
-        app:key="about"/>
+        <SwitchPreferenceCompat
+            app:icon="@drawable/ic_headphones_24dp"
+            app:title="@string/resume_on_connect_title"
+            app:summary="@string/resume_on_connect_summary"
+            app:defaultValue="false"
+            app:layout="@layout/list_item_view"
+            app:widgetLayout="@layout/preference_switch"
+            app:key="resume_on_connect"/>
+
+        <SwitchPreferenceCompat
+            app:iconSpaceReserved="true"
+            app:title="@string/pause_on_disconnect_title"
+            app:summary="@string/pause_on_disconnect_summary"
+            app:defaultValue="true"
+            app:layout="@layout/list_item_view"
+            app:widgetLayout="@layout/preference_switch"
+            app:key="pause_on_disconnect"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:title="@string/bluetooth_header"
+        app:layout="@layout/preference_category_title">
+
+        <SwitchPreferenceCompat
+            app:icon="@drawable/ic_media_bluetooth_on_24dp"
+            app:title="@string/resume_on_bluetooth_connect_title"
+            app:summary="@string/resume_on_bluetooth_connect_summary"
+            app:defaultValue="false"
+            app:layout="@layout/list_item_view"
+            app:widgetLayout="@layout/preference_switch"
+            app:key="resume_on_bluetooth_connect"/>
+
+        <SwitchPreferenceCompat
+            app:iconSpaceReserved="true"
+            app:title="@string/pause_on_bluetooth_disconnect_title"
+            app:summary="@string/pause_on_bluetooth_disconnect_summary"
+            app:defaultValue="true"
+            app:layout="@layout/list_item_view"
+            app:widgetLayout="@layout/preference_switch"
+            app:key="pause_on_bluetooth_disconnect"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:title="@string/ox_more_settings"
+        app:layout="@layout/preference_category_title">
+
+        <Preference
+            app:layout="@layout/list_item_view"
+            app:title="@string/lyrics_preferences_title"
+            app:summary="@string/lyrics_preferences_summary"
+            app:icon="@drawable/ic_lyrics_outline_24dp"
+            app:key="lyrics"/>
+
+        <Preference
+            app:layout="@layout/list_item_view"
+            app:title="@string/pc_title"
+            app:summary="@string/ox_podcast_summary"
+            app:icon="@drawable/icon_podcast"
+            app:key="podcast"/>
+
+        <Preference
+            app:layout="@layout/list_item_view"
+            app:title="@string/as_title"
+            app:summary="@string/as_summary"
+            app:icon="@drawable/ic_history_24dp"
+            app:key="ascolti"/>
+
+        <Preference
+            app:layout="@layout/list_item_view"
+            app:title="@string/advanced_title"
+            app:summary="@string/ox_advanced_summary"
+            app:icon="@drawable/ic_settings_applications_24dp"
+            app:key="advanced"/>
+
+        <Preference
+            app:layout="@layout/list_item_view"
+            app:title="@string/about_title"
+            app:icon="@drawable/ic_info_24dp"
+            app:key="about"/>
+
+    </PreferenceCategory>
 
 </androidx.preference.PreferenceScreen>

@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
 import androidx.core.content.edit
-import com.mardous.booming.BuildConfig
 import com.mardous.booming.R
 import com.mardous.booming.data.model.Song
 import com.mardous.booming.data.model.network.LoginParams
@@ -24,11 +23,6 @@ import com.mardous.booming.data.remote.lastfm.model.LastFmSessionResponse
 import com.mardous.booming.data.remote.lastfm.model.LastFmUser
 import com.mardous.booming.data.remote.lastfm.model.NowPlayingResponse
 import com.mardous.booming.data.remote.lastfm.model.ScrobbleResponse
-import com.mardous.booming.data.remote.listenbrainz.ListenBrainzService
-import com.mardous.booming.data.remote.listenbrainz.model.ListenBrainzListen
-import com.mardous.booming.data.remote.listenbrainz.model.ListenBrainzSubmission
-import com.mardous.booming.data.remote.listenbrainz.model.ListenBrainzTrackAdditionalInfo
-import com.mardous.booming.data.remote.listenbrainz.model.ListenBrainzTrackMetadata
 import com.mardous.booming.data.remote.musicbrainz.MusicBrainzService
 import com.mardous.booming.data.remote.musicbrainz.model.MusicBrainzRecording
 import com.mardous.booming.data.remote.musicbrainz.model.MusicBrainzSearchResponse
@@ -64,18 +58,12 @@ class NetworkRepositoryImpl(
     private val context: Context,
     private val preferences: SharedPreferences,
     private val lastFmService: LastFmService,
-    private val listenBrainzService: ListenBrainzService,
     private val deezerService: DeezerService,
     private val musicBrainzService: MusicBrainzService
 ) : NetworkRepository {
 
     private val lastFmLoginStateFlow = MutableStateFlow<LoginState>(LoginState.Empty)
     private val lastFmLoginState get() = lastFmLoginStateFlow.value
-
-    private val listenBrainzLoginStateFlow = MutableStateFlow<LoginState>(LoginState.Empty)
-    private val listenBrainzLoginState get() = listenBrainzLoginStateFlow.value
-
-    private val appName = context.getString(R.string.app_name)
 
     init {
         val lastFmSessionInfo = getLastFmSessionInfo()
@@ -85,20 +73,11 @@ class NetworkRepositoryImpl(
                 url = lastFmSessionInfo.user.url
             )
         }
-
-        val listenBrainzSessionInfo = getListenBrainzSessionInfo()
-        if (listenBrainzSessionInfo != null) {
-            listenBrainzLoginStateFlow.value = LoginState.LoggedIn(
-                username = listenBrainzSessionInfo.user,
-                url = listenBrainzSessionInfo.url
-            )
-        }
     }
 
     override fun getLoginState(service: ScrobblingService): Flow<LoginState> {
         return when (service) {
             ScrobblingService.Lastfm -> lastFmLoginStateFlow
-            ScrobblingService.ListenBrainz -> listenBrainzLoginStateFlow
         }
     }
 
@@ -108,16 +87,12 @@ class NetworkRepositoryImpl(
                 params["username"].orEmpty(),
                 params["password"].orEmpty()
             )
-            ScrobblingService.ListenBrainz -> loginToListenBrainz(
-                params["token"].orEmpty()
-            )
         }
     }
 
     override suspend fun logoutFromService(service: ScrobblingService) {
         when (service) {
             ScrobblingService.Lastfm -> logoutFromLastFm()
-            ScrobblingService.ListenBrainz -> logoutFromListenBrainz()
         }
     }
 
@@ -128,7 +103,6 @@ class NetworkRepositoryImpl(
     ): ScrobblingResult {
         return when (service) {
             ScrobblingService.Lastfm -> scrobbleToLastfm(song, timestamp)
-            ScrobblingService.ListenBrainz -> scrobbleToListenBrainz(song, timestamp)
         }
     }
 
@@ -138,7 +112,6 @@ class NetworkRepositoryImpl(
     ): ScrobblingResult {
         return when (service) {
             ScrobblingService.Lastfm -> updateNowPlayingOnLastfm(song)
-            ScrobblingService.ListenBrainz -> updateNowPlayingOnListenBrainz(song)
         }
     }
 
@@ -415,148 +388,6 @@ class NetworkRepositoryImpl(
         return null
     }
 
-    private suspend fun loginToListenBrainz(token: String) {
-        if (listenBrainzLoginState is LoginState.LoggingIn) return
-        listenBrainzLoginStateFlow.value = LoginState.LoggingIn
-        try {
-            val response = listenBrainzService.validateToken(token)
-            if (response.valid && response.userName != null) {
-                if (setListenBrainzToken(token, response.userName)) {
-                    listenBrainzLoginStateFlow.value = LoginState.LoggedIn(
-                        username = response.userName,
-                        url = "https://listenbrainz.org/user/${response.userName}/"
-                    )
-                } else {
-                    listenBrainzLoginStateFlow.value = LoginState.Failure(
-                        context.getString(R.string.error_listenbrainz_generic)
-                    )
-                }
-            } else {
-                listenBrainzLoginStateFlow.value = LoginState.Failure(
-                    context.getString(R.string.error_listenbrainz_invalid_token)
-                )
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "ListenBrainz: login error", e)
-            listenBrainzLoginStateFlow.value = LoginState.Failure(
-                context.getString(R.string.error_listenbrainz_invalid_token)
-            )
-        }
-    }
-
-    private fun logoutFromListenBrainz() {
-        try {
-            preferences.edit(commit = true) {
-                remove(LISTEN_BRAINZ_SESSION_INFO)
-            }
-            listenBrainzLoginStateFlow.value = LoginState.Empty
-        } catch (e: Exception) {
-            Log.e(TAG, "ListenBrainz: logout error", e)
-        }
-    }
-
-    private suspend fun scrobbleToListenBrainz(song: Song, timestamp: Long): ScrobblingResult {
-        val sessionInfo = getListenBrainzSessionInfo()
-            ?: return ScrobblingResult.Failure()
-        try {
-            val additionalInfo = if (!BuildConfig.DEBUG) {
-                ListenBrainzTrackAdditionalInfo(
-                    player = appName,
-                    playerVersion = BuildConfig.VERSION_NAME
-                )
-            } else null
-
-            val submission = ListenBrainzSubmission(
-                listenType = "single",
-                payload = listOf(
-                    ListenBrainzListen(
-                        listenedAt = timestamp,
-                        trackMetadata = ListenBrainzTrackMetadata(
-                            artistName = song.displayArtistName(),
-                            trackName = song.title,
-                            releaseName = song.albumName,
-                            additionalInfo = additionalInfo
-                        )
-                    )
-                )
-            )
-            val response = listenBrainzService.submitListen(sessionInfo.token, submission)
-            return if (response.status == "ok") {
-                ScrobblingResult.Success(song.id)
-            } else {
-                ScrobblingResult.Failure(response.error)
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "ListenBrainz: scrobble call failed!", e)
-            return ScrobblingResult.Failure(context.getString(R.string.error_listenbrainz_generic))
-        }
-    }
-
-    private suspend fun updateNowPlayingOnListenBrainz(song: Song): ScrobblingResult {
-        val sessionInfo = getListenBrainzSessionInfo()
-            ?: return ScrobblingResult.Failure()
-        try {
-            val additionalInfo = if (!BuildConfig.DEBUG) {
-                ListenBrainzTrackAdditionalInfo(
-                    player = appName,
-                    playerVersion = BuildConfig.VERSION_NAME
-                )
-            } else null
-
-            val submission = ListenBrainzSubmission(
-                listenType = "playing_now",
-                payload = listOf(
-                    ListenBrainzListen(
-                        trackMetadata = ListenBrainzTrackMetadata(
-                            artistName = song.displayArtistName(),
-                            trackName = song.title,
-                            releaseName = song.albumName,
-                            additionalInfo = additionalInfo
-                        )
-                    )
-                )
-            )
-            val response = listenBrainzService.submitListen(sessionInfo.token, submission)
-            return if (response.status == "ok") {
-                ScrobblingResult.Success(song.id)
-            } else {
-                ScrobblingResult.Failure(response.error)
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "ListenBrainz: updateNowPlaying call failed!", e)
-            return ScrobblingResult.Failure(context.getString(R.string.error_listenbrainz_generic))
-        }
-    }
-
-    private fun setListenBrainzToken(token: String, userName: String): Boolean {
-        return try {
-            val encryptedToken = CryptoUtil.encrypt(token)
-            val sessionInfo = Json.encodeToString(ListenBrainzSessionInfo(userName, encryptedToken))
-            val encodedValue = Base64.encode(sessionInfo.toByteArray())
-            preferences.edit(commit = true) {
-                putString(LISTEN_BRAINZ_SESSION_INFO, encodedValue)
-            }
-            true
-        } catch (e: Exception) {
-            Log.e(TAG, "Couldn't save ListenBrainz token.", e)
-            false
-        }
-    }
-
-    private fun getListenBrainzSessionInfo(): ListenBrainzSessionInfo? {
-        val encodedValue = preferences.getString(LISTEN_BRAINZ_SESSION_INFO, null)
-        if (!encodedValue.isNullOrBlank()) {
-            try {
-                val decodedValue = Base64.decode(encodedValue)
-                val sessionInfo = Json.decodeFromString<ListenBrainzSessionInfo>(String(decodedValue))
-                return sessionInfo.copy(token = CryptoUtil.decrypt(sessionInfo.token))
-            } catch (e: Exception) {
-                Log.e(TAG, "Couldn't decrypt ListenBrainz session info. Removing...", e)
-            }
-        }
-        return null
-    }
-
     @Serializable
     private data class LastFmSessionInfo(
         @SerialName("user")
@@ -565,19 +396,9 @@ class NetworkRepositoryImpl(
         val key: String
     )
 
-    @Serializable
-    private data class ListenBrainzSessionInfo(
-        @SerialName("user_name")
-        val user: String,
-        val token: String
-    ) {
-        val url = "https://listenbrainz.org/user/$user/"
-    }
-
     companion object {
         private const val TAG = "NetworkRepository"
 
         private const val LAST_FM_SESSION_INFO = "lastfm_session"
-        private const val LISTEN_BRAINZ_SESSION_INFO = "listenbrainz_session"
     }
 }

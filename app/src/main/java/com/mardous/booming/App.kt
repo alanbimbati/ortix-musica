@@ -62,6 +62,7 @@ import com.mardous.booming.util.AUTO_LANGUAGE
 import com.mardous.booming.util.EXPERIMENTAL_UPDATES
 import com.mardous.booming.util.LANGUAGE_NAME
 import com.mardous.booming.util.Preferences.getDayNightMode
+import it.ortix.musica.OldData
 import org.koin.android.ext.android.get
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
@@ -91,9 +92,12 @@ class App : Application(), SingletonImageLoader.Factory {
         if (BuildConfig.DEBUG) enableStrictMode()
 
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+        OldData.useOrtixColors(prefs)
         // we cannot call setDefaultValues for multiple fragment based XML preference
         // files with readAgain flag set to false, so always check KEY_HAS_SET_DEFAULT_VALUES
         if (!prefs.getBoolean(PreferenceManager.KEY_HAS_SET_DEFAULT_VALUES, false)) {
+            // Anche la pagina principale contiene voci con un valore di partenza.
+            PreferenceManager.setDefaultValues(this, R.xml.preferences, true)
             for (screen in SettingsScreen.entries) {
                 PreferenceManager.setDefaultValues(this, screen.layoutRes, true)
             }
@@ -102,6 +106,8 @@ class App : Application(), SingletonImageLoader.Factory {
             }
         }
 
+        OldData.clean(prefs)
+        it.ortix.musica.podcast.Podcasts.init(this)
         migrateLanguageTag(prefs)
 
         // setting Error activity
@@ -224,10 +230,6 @@ class App : Application(), SingletonImageLoader.Factory {
     }
 
     companion object {
-        fun isFDroidBuild() = BuildConfig.FLAVOR.equals("fdroid", ignoreCase = true)
-
-        fun isPlayStoreBuild() = BuildConfig.FLAVOR.equals("playstore", ignoreCase = true)
-
         fun isExperimentalBuild(): Boolean =
             BuildConfig.VERSION_NAME.contains("(alpha|beta|rc)".toRegex(RegexOption.IGNORE_CASE))
 

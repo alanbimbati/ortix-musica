@@ -866,16 +866,6 @@
     <string name="connected_account_label">Anslutet konto:</string>
     <string name="login_action">Logga in</string>
     <string name="logout_action">Logga ut</string>
-    <string name="listenbrainz_token_label">Användartoken</string>
-    <string name="error_listenbrainz_generic">ListenBrainz fel inträffade.</string>
-    <string name="error_listenbrainz_invalid_token">Ogiltigt ListenBrainz-token.</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
-    <string name="listenbrainz_login_title">Logga in på ListenBrainz</string>
-    <string name="listenbrainz_login_summary">Autentisera dig med din användartoken för att aktivera scrobbling och uppdateringar om vad som spelas just nu. Du hittar din token i inställningarna för din ListenBrainz-profil.</string>
-    <string name="listenbrainz_scrobbling_title">Aktivera ListenBrainz-scrobbling</string>
-    <string name="listenbrainz_scrobbling_summary">Skicka automatiskt uppspelade låtar till din lyssningshistorik på ListenBrainz.</string>
-    <string name="listenbrainz_now_playing_title">Uppdatera vad som spelas just nu på ListenBrainz</string>
-    <string name="listenbrainz_now_playing_summary">Visa den låt som spelas just nu på din ListenBrainz-profil i realtid.</string>
     <string name="auto_theme_name">Automatisk</string>
     <string name="use_lyrically_provider_title">Använd Lyrically leverantör</string>
     <string name="use_lyrically_provider_summary">Rikt sångtext-API med karaoke och stöd för flera personer.</string>
@@ -975,7 +965,6 @@
     <string name="widget_page_previous">Föregående låtar</string>
     <string name="widget_page_next">Nästkommande låtar</string>
     <string name="network_features_summary">Aktiverar scrobbling samt nedladdning av skivomslag och låttexter.</string>
-    <string name="listenbrainz_toggle_token_visibility">Växla tokensynlighet</string>
     <string name="action_play_x">Spela %s</string>
     <string name="invalid_search_params">Sökparametrarna kunde inte bearbetas.</string>
     <string name="permissions_needed">Behörigheter som krävs</string>

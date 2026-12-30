@@ -17,11 +17,8 @@
 
 package com.mardous.booming.ui.screen.about
 
-import android.content.Intent
 import android.content.pm.PackageManager
 import androidx.annotation.StringRes
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -34,14 +31,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -79,33 +73,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import coil3.compose.AsyncImage
-import com.mardous.booming.App
 import com.mardous.booming.BuildConfig
 import com.mardous.booming.R
 import com.mardous.booming.core.model.about.AboutItemData
 import com.mardous.booming.core.model.about.loadTranslators
-import com.mardous.booming.extensions.MIME_TYPE_PLAIN_TEXT
 import com.mardous.booming.extensions.languageFlagEmoji
 import com.mardous.booming.extensions.languageNameInEnglish
 import com.mardous.booming.extensions.openUrl
-import com.mardous.booming.extensions.toChooser
-import com.mardous.booming.extensions.tryStartActivity
 import com.mardous.booming.ui.component.compose.CollapsibleAppBarScaffold
 import com.mardous.booming.ui.component.compose.ShapedText
 import com.mardous.booming.util.Constants.APP_GITHUB_URL
 import com.mardous.booming.util.Constants.AUTHOR_GITHUB_URL
-import com.mardous.booming.util.Constants.CHANGELOG_LINK
 import com.mardous.booming.util.Constants.COMMUNITY_LINK
-import com.mardous.booming.util.Constants.DONATION_LINK
-import com.mardous.booming.util.Constants.DOWNLOAD_URL
-import com.mardous.booming.util.Constants.FAQ_LINK
-import com.mardous.booming.util.Constants.ISSUE_TRACKER_LINK
-import com.mardous.booming.util.Constants.PRIVACY_POLICY_LINK
-import com.mardous.booming.util.Constants.SUPPORT_EMAIL
-import com.mardous.booming.util.Constants.TELEGRAM_LINK
-import com.mardous.booming.util.Constants.TERMS_OF_SERVICE_LINK
-import com.mardous.booming.util.Constants.TRANSLATIONS_LINK
-import com.mardous.booming.util.Constants.WEBSITE_LINK
+import com.mardous.booming.util.Constants.LICENSE_LINK
 import com.mardous.booming.util.Preferences
 import com.mikepenz.aboutlibraries.ui.compose.android.produceLibraries
 import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
@@ -121,10 +101,7 @@ fun AboutScreen(
     val appVersion = try {
         val packageManager = context.packageManager
         val packageInfo = packageManager.getPackageInfo(context.packageName, 0)
-        val versionName = packageInfo.versionName
-        if (BuildConfig.FLAVOR == "fdroid") {
-            "$versionName (F-Droid)"
-        } else versionName ?: "Unknown"
+        packageInfo.versionName ?: "Unknown"
     } catch (_: PackageManager.NameNotFoundException) {
         "Unknown"
     }
@@ -197,27 +174,11 @@ fun AboutScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
         ) {
-            item { BoomingMusicHeader(version = appVersion) }
+            item { OrtixMusicaHeader(version = appVersion) }
 
-            item { AboutSectionTitle(stringResource(R.string.author)) }
+            item { AboutSectionTitle(stringResource(R.string.about_original)) }
 
-            item {
-                AuthorSection(
-                    onGitHubClick = { context.openUrl(AUTHOR_GITHUB_URL) },
-                    onEmailClick = {
-                        context.tryStartActivity(
-                            Intent(Intent.ACTION_SENDTO)
-                                .setData("mailto:".toUri())
-                                .putExtra(Intent.EXTRA_EMAIL, arrayOf(SUPPORT_EMAIL))
-                                .putExtra(
-                                    Intent.EXTRA_SUBJECT,
-                                    "Booming Music - Support & questions"
-                                )
-                        )
-                    },
-                    onDonateClick = { context.openUrl(DONATION_LINK) }
-                )
-            }
+            item { AuthorSection(onGitHubClick = { context.openUrl(AUTHOR_GITHUB_URL) }) }
 
             for (section in sections) {
                 item { AboutSectionTitle(section.first) }
@@ -234,8 +195,7 @@ fun AboutScreen(
 }
 
 @Composable
-private fun BoomingMusicHeader(version: String) {
-    val context = LocalContext.current
+private fun OrtixMusicaHeader(version: String) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxWidth()
@@ -245,10 +205,12 @@ private fun BoomingMusicHeader(version: String) {
             color = LocalContentColor.current.copy(alpha = 0.1f)
         ) {
             Icon(
-                painter = painterResource(R.drawable.boomingmusic_logo_monochrome),
+                painter = painterResource(R.drawable.ortix_logo),
                 tint = LocalContentColor.current,
                 contentDescription = null,
-                modifier = Modifier.size(88.dp)
+                modifier = Modifier
+                    .padding(20.dp)
+                    .size(56.dp)
             )
         }
         Spacer(Modifier.height(16.dp))
@@ -269,66 +231,25 @@ private fun BoomingMusicHeader(version: String) {
             style = MaterialTheme.typography.bodySmall,
             shape = CircleShape
         )
-        if (BuildConfig.IS_CI_BUILD) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(top = 8.dp)
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_construction_24dp),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.secondary,
-                    modifier = Modifier.size(16.dp)
-                )
-                Text(
-                    text = "CI Build",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.secondary
-                )
-            }
-        }
         Spacer(Modifier.height(16.dp))
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
-            modifier = Modifier.clip(RoundedCornerShape(16.dp))
-        ) {
-            AboutHeaderButton(
-                icon = R.drawable.ic_history_24dp,
-                label = stringResource(R.string.changelog),
-                modifier = Modifier.weight(1f),
-                onClick = { context.openUrl(CHANGELOG_LINK) }
-            )
-
-            AboutHeaderButton(
-                icon = R.drawable.ic_github_circle_24dp,
-                label = stringResource(R.string.github),
-                modifier = Modifier.weight(1f),
-                onClick = { context.openUrl(APP_GITHUB_URL) }
-            )
-
-            AboutHeaderButton(
-                icon = R.drawable.ic_help_24dp,
-                label = stringResource(R.string.faq),
-                modifier = Modifier.weight(1f),
-                onClick = { context.openUrl(FAQ_LINK) }
-            )
-
-            AboutHeaderButton(
-                icon = R.drawable.ic_language_24dp,
-                label = stringResource(R.string.website),
-                modifier = Modifier.weight(1f),
-                onClick = { context.openUrl(WEBSITE_LINK) }
-            )
-        }
+        Text(
+            text = stringResource(R.string.about_fork, BuildConfig.ORIGINAL_VERSION),
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center
+        )
+        Text(
+            text = stringResource(R.string.about_changed),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 8.dp)
+        )
     }
 }
 
 @Composable
 private fun AuthorSection(
-    onGitHubClick: () -> Unit = {},
-    onEmailClick: () -> Unit = {},
-    onDonateClick: () -> Unit = {}
+    onGitHubClick: () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -361,7 +282,7 @@ private fun AuthorSection(
                 )
 
                 Text(
-                    text = stringResource(R.string.mardous_summary),
+                    text = stringResource(R.string.about_original_author),
                     style = MaterialTheme.typography.bodyLarge
                 )
             }
@@ -372,37 +293,13 @@ private fun AuthorSection(
                     .align(Alignment.CenterHorizontally)
                     .wrapContentSize()
             ) {
-                if (!App.isPlayStoreBuild()) {
-                    Button(
-                        onClick = onDonateClick,
-                        modifier = Modifier.wrapContentSize()
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_volunteer_activism_24dp),
-                            contentDescription = null
-                        )
-                        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                        Text(stringResource(R.string.support_my_work))
-                    }
-                }
-
                 IconButton(
                     onClick = onGitHubClick,
                     modifier = Modifier.wrapContentSize()
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_github_circle_24dp),
-                        contentDescription = "GitHub profile"
-                    )
-                }
-
-                IconButton(
-                    onClick = onEmailClick,
-                    modifier = Modifier.wrapContentSize()
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_email_24dp),
-                        contentDescription = "Write an email"
+                        contentDescription = "GitHub"
                     )
                 }
             }
@@ -482,36 +379,6 @@ private fun AboutContributorImage(
     )
 }
 
-@Composable
-private fun AboutHeaderButton(
-    icon: Int,
-    label: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = modifier
-            .clip(RoundedCornerShape(4.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .clickable(onClick = onClick)
-            .padding(vertical = 12.dp, horizontal = 4.dp)
-    ) {
-        Icon(
-            painter = painterResource(icon),
-            contentDescription = null
-        )
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodySmall,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center
-        )
-    }
-}
-
 /** Table of all contributors */
 private enum class Contributor(
     @StringRes val title: Int,
@@ -532,9 +399,6 @@ private fun getAboutSections(
     onLicensesClick: () -> Unit
 ): List<Pair<String, List<AboutItemData>>> {
     val context = LocalContext.current
-
-    val sendInvitationTitle = stringResource(R.string.send_invitation_message)
-    val invitationMessage = stringResource(R.string.invitation_message_content, DOWNLOAD_URL)
 
     fun openGithubProfile(username: String) {
         context.openUrl("https://github.com/$username")
@@ -567,54 +431,29 @@ private fun getAboutSections(
                 onClick = { context.openUrl(COMMUNITY_LINK) }
             )
         ),
-        stringResource(R.string.support_development) to listOf(
-            AboutItemData(
-                icon = { AboutItemIcon(painterResource(R.drawable.ic_bug_report_24dp)) },
-                title = stringResource(R.string.report_bugs),
-                summary = stringResource(R.string.report_bugs_summary),
-                onClick = { context.openUrl(ISSUE_TRACKER_LINK) }
-            ),
-            AboutItemData(
-                icon = { AboutItemIcon(painterResource(R.drawable.ic_language_24dp)) },
-                title = stringResource(R.string.help_with_translations),
-                summary = stringResource(R.string.help_with_translations_summary),
-                onClick = { context.openUrl(TRANSLATIONS_LINK) }
-            ),
-            AboutItemData(
-                icon = { AboutItemIcon(painterResource(R.drawable.ic_telegram_24dp)) },
-                title = stringResource(R.string.telegram_community),
-                summary = stringResource(R.string.telegram_community_summary),
-                onClick = { context.openUrl(TELEGRAM_LINK) }
-            ),
-            AboutItemData(
-                icon = { AboutItemIcon(painterResource(R.drawable.ic_share_24dp)) },
-                title = stringResource(R.string.share_app),
-                summary = stringResource(R.string.share_app_summary),
-                onClick = {
-                    context.tryStartActivity(
-                        Intent(Intent.ACTION_SEND)
-                            .putExtra(Intent.EXTRA_TEXT, invitationMessage)
-                            .setType(MIME_TYPE_PLAIN_TEXT)
-                            .toChooser(sendInvitationTitle)
-                    )
-                }
-            )
-        ),
         stringResource(R.string.legal) to listOf(
+            AboutItemData(
+                icon = { AboutItemIcon(painterResource(R.drawable.ic_github_circle_24dp)) },
+                title = stringResource(R.string.about_original),
+                summary = APP_GITHUB_URL,
+                onClick = { context.openUrl(APP_GITHUB_URL) }
+            ),
+            AboutItemData(
+                icon = { AboutItemIcon(painterResource(R.drawable.ic_description_24dp)) },
+                title = stringResource(R.string.about_license),
+                summary = stringResource(R.string.about_license_text),
+                onClick = { context.openUrl(LICENSE_LINK) }
+            ),
             AboutItemData(
                 icon = { AboutItemIcon(painterResource(R.drawable.ic_description_24dp)) },
                 title = stringResource(R.string.licenses),
                 onClick = onLicensesClick
             ),
             AboutItemData(
-                icon = { AboutItemIcon(painterResource(R.drawable.ic_description_24dp)) },
-                title = stringResource(R.string.terms_of_service),
-                onClick = { context.openUrl(TERMS_OF_SERVICE_LINK) }
-            ),
-            AboutItemData(
-                icon = { AboutItemIcon(painterResource(R.drawable.ic_description_24dp)) },
-                title = stringResource(R.string.privacy_policy),
-                onClick = { context.openUrl(PRIVACY_POLICY_LINK) }
+                icon = { AboutItemIcon(painterResource(R.drawable.ic_info_24dp)) },
+                title = stringResource(R.string.about_privacy),
+                summary = stringResource(R.string.about_privacy_text),
+                onClick = {}
             )
         )
     )

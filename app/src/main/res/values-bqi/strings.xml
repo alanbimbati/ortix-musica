@@ -492,7 +492,6 @@
     <string name="lastfm_login_username">نوم منتوری</string>
     <string name="lastfm_login_password">رزم</string>
     <string name="lastfm_login_toggle_password_visibility">قابلیت نیشتن رزم ن آلشت کۊنین</string>
-    <string name="listenbrainz_token_label">توکن منتور</string>
     <string name="sleep_timer_stop_after_x">واڌاشتن بئڌ ز %s</string>
     <string name="sleep_timer_stop_after_x_canceled">واڌاشتن بئڌ ز %s: لقو وابی</string>
     <string name="app_shortcut_shuffle_all_short">پشک تساڌۊفی</string>

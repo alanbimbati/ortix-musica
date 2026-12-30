@@ -35,4 +35,7 @@
         android:id="@+id/action_delete_from_device"
         android:title="@string/action_delete_from_device"
         app:showAsAction="never"/>
+    <item
+        android:id="@+id/action_sync_state"
+        android:title="@string/sy_title"/>
 </menu>

@@ -900,7 +900,6 @@
     <string name="lastfm_login_username">اسم المستخدم</string>
     <string name="lastfm_login_password">كلمة المرور</string>
     <string name="lastfm_login_toggle_password_visibility">إظهار كلمة المرور أو إخفاؤها</string>
-    <string name="listenbrainz_token_label">رمز المستخدم</string>
     <string name="error_lastfm_auth">انتهت صلاحية الجلسة أو بيانات الاعتماد غير صحيحة. يُرجى تسجيل الدخول مجددًا.</string>
     <string name="error_lastfm_credentials">بيانات اعتمادك غير صحيحة. يُرجى التحقق منها وإعادة المحاولة.</string>
     <string name="error_lastfm_params">معطيات غير صالحة. قد يكون هذا بسبب خطأ من جانبنا.</string>
@@ -908,8 +907,6 @@
     <string name="error_lastfm_rate_limit">عدد كبير جدًا من الطلبات. يُرجى الانتظار لحظة قبل إعادة تسجيل التشغيل.</string>
     <string name="error_lastfm_generic">حدث خطأ غير متوقع مع Last.fm. يُرجى إعادة المحاولة.</string>
     <string name="error_network_timeout">انتهت مهلة الاتصال. تحقق من اتصالك بالإنترنت وأعد المحاولة.</string>
-    <string name="error_listenbrainz_generic">حدث خطأ في ListenBrainz.</string>
-    <string name="error_listenbrainz_invalid_token">رمز ListenBrainz غير صالح.</string>
     <string name="sleep_timer_x_secs">%d ثانية</string>
     <string name="app_version_x">الإصدار %s</string>
     <string name="app_description">تصميم عصري. صوت نقي. تطبيقك بالكامل.</string>
@@ -963,13 +960,6 @@
     <string name="lastfm_now_playing_summary">إظهار المقطع قيد التشغيل حاليًا على ملفك الشخصي في Last.fm لحظيًا.</string>
     <string name="lastfm_biography_title">تنزيل سِيَر الفنانين والألبومات</string>
     <string name="lastfm_biography_summary">جلب سِيَر الفنانين والألبومات من Last.fm.</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
-    <string name="listenbrainz_login_title">تسجيل الدخول إلى ListenBrainz</string>
-    <string name="listenbrainz_login_summary">وثِّق حسابك برمز المستخدم الخاص بك لتفعيل تسجيل التشغيل وتحديثات \"قيد التشغيل الآن\". يمكنك إيجاد رمزك في إعدادات ملفك الشخصي على ListenBrainz.</string>
-    <string name="listenbrainz_scrobbling_title">تفعيل تسجيل التشغيل على ListenBrainz</string>
-    <string name="listenbrainz_scrobbling_summary">إرسال المقاطع المشغَّلة تلقائيًا إلى سجل استماعك على ListenBrainz.</string>
-    <string name="listenbrainz_now_playing_title">تحديث \"قيد التشغيل الآن\" على ListenBrainz</string>
-    <string name="listenbrainz_now_playing_summary">إظهار المقطع قيد التشغيل حاليًا على ملفك الشخصي في ListenBrainz لحظيًا.</string>
     <string name="use_lrclib_provider_title">استخدام مزوّد LRCLib</string>
     <string name="use_lrclib_provider_summary">قاعدة بيانات كلمات أغانٍ يديرها المجتمع.</string>
     <string name="use_betterlyrics_provider_title">استخدام مزوّد BetterLyrics</string>

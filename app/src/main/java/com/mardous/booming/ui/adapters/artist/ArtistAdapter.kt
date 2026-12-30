@@ -17,6 +17,7 @@
 
 package com.mardous.booming.ui.adapters.artist
 
+import it.ortix.musica.ui.SyncBadges
 import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.View
@@ -71,6 +72,7 @@ class ArtistAdapter constructor(
         holder.menu?.isGone = isChecked
         holder.title?.text = getArtistTitle(artist)
         holder.text?.text = getArtistText(holder, artist)
+        SyncBadges.songs(holder.text, holder.itemView) { artist.songs }
         val transitionName = if (albumArtistsOnly) artist.name else artist.id.toString()
         if (holder.imageContainer != null) {
             holder.imageContainer.transitionName = transitionName

@@ -805,7 +805,6 @@
     <string name="channel_quadraphonic">四聲道</string>
     <string name="auto_theme_name">自動</string>
     <string name="logout_action">登出</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
     <string name="file_lyrics">檔案</string>
     <string name="ttml_file_lyrics">TTML</string>
     <string name="lrc_file_lyrics">LRC</string>
@@ -856,7 +855,6 @@
     <string name="sign_in_to_x_title">登入 %s</string>
     <string name="connected_account_label">已連結帳號：</string>
     <string name="lastfm_login_toggle_password_visibility">切換密碼顯示狀態</string>
-    <string name="listenbrainz_token_label">使用者 Token</string>
     <string name="error_lastfm_auth">登入狀態已過期，或登入資訊無效。請重新登入。</string>
     <string name="error_lastfm_credentials">登入資訊無效。請確認後再試一次。</string>
     <string name="error_lastfm_params">參數無效。這可能是本應用程式端發生錯誤。</string>
@@ -864,8 +862,6 @@
     <string name="error_lastfm_rate_limit">請求次數過多。請稍候再同步聆聽紀錄。</string>
     <string name="error_lastfm_generic">Last.fm 發生未預期的錯誤。請再試一次。</string>
     <string name="error_network_timeout">連線逾時。請檢查網路連線後再試一次。</string>
-    <string name="error_listenbrainz_generic">ListenBrainz 發生錯誤。</string>
-    <string name="error_listenbrainz_invalid_token">ListenBrainz Token 無效。</string>
     <string name="app_version_x">版本 %s</string>
     <string name="app_description">現代設計 · 純粹聲音 · 由你掌握</string>
     <string name="more_contributors_title">更多貢獻者</string>
@@ -906,12 +902,6 @@
     <string name="lastfm_now_playing_summary">在你的 Last.fm 個人檔案中即時顯示目前播放的曲目。</string>
     <string name="lastfm_biography_title">下載藝人與專輯介紹</string>
     <string name="lastfm_biography_summary">從 Last.fm 擷取藝人與專輯介紹。</string>
-    <string name="listenbrainz_login_title">登入 ListenBrainz</string>
-    <string name="listenbrainz_login_summary">透過使用者 Token 進行驗證，以啟用聽歌紀錄同步與「正在播放」狀態更新。你可以在 ListenBrainz 的個人檔案設定中找到你的 Token。</string>
-    <string name="listenbrainz_scrobbling_title">啟用 ListenBrainz 聽歌紀錄同步</string>
-    <string name="listenbrainz_scrobbling_summary">自動將已播放曲目送出至 ListenBrainz 聆聽紀錄。</string>
-    <string name="listenbrainz_now_playing_title">更新 ListenBrainz 「正在播放」狀態</string>
-    <string name="listenbrainz_now_playing_summary">在你的 ListenBrainz 個人檔案中即時顯示目前播放的曲目。</string>
     <string name="use_lrclib_provider_title">使用 LRCLib 歌詞來源</string>
     <string name="use_lrclib_provider_summary">社群維護的歌詞資料庫。</string>
     <string name="use_betterlyrics_provider_title">使用 BetterLyrics 歌詞來源</string>
@@ -968,7 +958,6 @@
     <string name="initial_configuration_note">你隨時可以變更這些設定。</string>
     <string name="restore_from_backup">從備份還原</string>
     <string name="network_features_summary">啟用聽歌紀錄同步與專輯封面和歌詞下載。</string>
-    <string name="listenbrainz_toggle_token_visibility">顯示/隱藏 Token</string>
     <string name="invalid_search_params">無法處理搜尋參數。</string>
     <string name="allow_lyrics_download_from">啟用的下載來源：</string>
     <string name="backup_restore_title">備份與還原</string>

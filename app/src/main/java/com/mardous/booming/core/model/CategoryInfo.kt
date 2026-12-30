@@ -42,12 +42,13 @@ class CategoryInfo(val category: Category, var visible: Boolean) : Parcelable {
         Albums(R.id.nav_albums, R.string.albums_label, R.drawable.icon_album),
         Artists(R.id.nav_artists, R.string.artists_label, R.drawable.icon_artist),
         Playlists(R.id.nav_playlists, R.string.playlists_label, R.drawable.icon_playlist),
+        Podcasts(R.id.nav_podcast, R.string.pc_title, R.drawable.icon_podcast),
         Genres(R.id.nav_genres, R.string.genres_label, R.drawable.icon_genre),
         Years(R.id.nav_years, R.string.release_years_label, R.drawable.icon_year),
         Folders(R.id.nav_folders, R.string.folders_label, R.drawable.icon_folder)
     }
 
     companion object {
-        const val MAX_VISIBLE_CATEGORIES = 5
+        const val MAX_VISIBLE_CATEGORIES = 6
     }
 }

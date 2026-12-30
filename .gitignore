@@ -80,3 +80,7 @@ local.properties
 /.kotlin/
 
 get_weblate_translators.*
+# Ortix Musica
+/consegna/*.apk
+__pycache__/
+/docs/schermate/tmp.png

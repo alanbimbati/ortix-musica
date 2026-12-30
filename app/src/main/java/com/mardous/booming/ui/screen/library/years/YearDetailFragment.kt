@@ -157,6 +157,11 @@ class YearDetailFragment : AbsMainActivityFragment(R.layout.fragment_detail_list
         }
     }
 
+    override fun onMediaContentChanged() {
+        super.onMediaContentChanged()
+        detailViewModel.loadDetail()
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

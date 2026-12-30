@@ -17,6 +17,7 @@
 
 package com.mardous.booming.ui.adapters.album
 
+import it.ortix.musica.ui.SyncBadges
 import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.View
@@ -77,6 +78,7 @@ open class AlbumAdapter(
         holder.menu?.isGone = isChecked
         holder.title?.text = getAlbumTitle(album)
         holder.text?.text = getAlbumText(holder, album)
+        SyncBadges.songs(holder.text, holder.itemView) { album.songs }
         // Check if imageContainer exists, so we can have a smooth transition without
         // CardView clipping, if it doesn't exist in current layout set transition name to image instead.
         if (holder.imageContainer != null) {

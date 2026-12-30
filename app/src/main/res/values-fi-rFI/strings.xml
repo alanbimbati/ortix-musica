@@ -883,12 +883,6 @@
     <string name="connected_account_label">Yhdistetty Tili:</string>
     <string name="login_action">Kirjaudu sisään</string>
     <string name="logout_action">Kirjaudu ulos</string>
-    <string name="listenbrainz_token_label">Käyttäjä Tokeni</string>
-    <string name="error_listenbrainz_generic">ListenBrainz virhe.</string>
-    <string name="error_listenbrainz_invalid_token">Virheellinen ListenBrainz tokeni.</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
-    <string name="listenbrainz_scrobbling_title">Laita päälle ListenBrainz scrobblaus</string>
-    <string name="listenbrainz_now_playing_title">Päivitä nyt soi ListenBrainz:ssa</string>
     <string name="use_lyrically_provider_title">Käytä Lyrically tarjoajaa</string>
     <string name="use_lyrically_provider_summary">Rikkaiden sanoitusten API, jossa karaoke ja monikäyttäjien tuki.</string>
     <string name="file_lyrics">Tiedosto</string>

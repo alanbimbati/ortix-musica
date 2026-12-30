@@ -157,6 +157,11 @@ class FolderDetailFragment : AbsMainActivityFragment(R.layout.fragment_detail_li
         }
     }
 
+    override fun onMediaContentChanged() {
+        super.onMediaContentChanged()
+        detailViewModel.loadDetail()
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

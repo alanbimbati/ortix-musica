@@ -832,13 +832,6 @@
     <string name="use_betterlyrics_provider_title">Use o provedor BetterLyrics</string>
     <string name="use_lrclib_provider_summary">Banco de dados de letras de música dirigido pela comunidade.</string>
     <string name="use_lrclib_provider_title">Use o provedor LRCLib</string>
-    <string name="listenbrainz_now_playing_summary">Exibir a música atual no seu perfil ListenBrainz em tempo real.</string>
-    <string name="listenbrainz_now_playing_title">Atualize \"escutando agora\" em ListenBrainz</string>
-    <string name="listenbrainz_scrobbling_summary">Envie automaticamente faixas tocadas para o seu histórico de escuta ListenBrainz.</string>
-    <string name="listenbrainz_scrobbling_title">Habilite ListenBrainz scrobbling</string>
-    <string name="listenbrainz_login_summary">Autentique-se com seu token de usuário para habilitar scrobbling e atualizações de qual música está sendo ouvida. Você pode encontrar seu token nas configurações de perfil ListenBrainz.</string>
-    <string name="listenbrainz_login_title">Entre com sua conta ListenBrainz</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
     <string name="lastfm_biography_summary">Baixe informações de biografia de artistas e álbuns de Last.fm.</string>
     <string name="lastfm_biography_title">Baixe biografias de artista e álbuns</string>
     <string name="lastfm_now_playing_summary">Mostre a música atual em seu perfil em Last.fm em tempo real.</string>
@@ -863,8 +856,6 @@
     <string name="telegram_community">Comunidade no Telegram</string>
     <string name="github">GitHub</string>
     <string name="sleep_timer_x_secs">%d segundos</string>
-    <string name="error_listenbrainz_invalid_token">Token ListenBrainz inválido.</string>
-    <string name="error_listenbrainz_generic">Ocorreu um erro com ListenBrainz.</string>
     <string name="error_network_timeout">A conexão esgotou o tempo limite. Verifique sua internet e tente novamente.</string>
     <string name="error_lastfm_generic">Um erro inesperado ocorreu com Last.fm. Por favor, tente novamente.</string>
     <string name="error_lastfm_rate_limit">Estão sendo feitas requisições demais. Por favor, espere um momento antes de tentar novamente.</string>
@@ -872,7 +863,6 @@
     <string name="error_lastfm_params">Parâmetros inválidos. Isso pode ser devido a um erro da nossa parte.</string>
     <string name="error_lastfm_credentials">As suas credenciais não são válidas. Verifique-as e tente novamente.</string>
     <string name="error_lastfm_auth">A sessão expirou ou as credencias são inválidas. Faça login novamente.</string>
-    <string name="listenbrainz_token_label">Token de usuário</string>
     <string name="lastfm_login_toggle_password_visibility">Alterne a visibilidade da senha</string>
     <string name="lastfm_login_password">Senha</string>
     <string name="lastfm_login_username">Nome de usuário</string>

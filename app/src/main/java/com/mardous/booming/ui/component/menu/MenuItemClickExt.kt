@@ -17,6 +17,7 @@
 
 package com.mardous.booming.ui.component.menu
 
+import it.ortix.musica.ui.SyncDetails
 import android.content.Intent
 import android.view.MenuItem
 import androidx.fragment.app.Fragment
@@ -112,6 +113,11 @@ fun Song.onSongMenu(
             true
         }
 
+        R.id.action_sync_state -> {
+            SyncDetails.show(fragment.requireContext(), fragment, listOf(this))
+            true
+        }
+
         R.id.action_details -> {
             fragment.findActivityNavController(R.id.fragment_container)
                 .navigate(R.id.nav_song_details, songDetailArgs(this))
@@ -140,6 +146,11 @@ fun List<Song>.onSongsMenu(fragment: Fragment, menuItem: MenuItem): Boolean {
         return false
     }
     return when (menuItem.itemId) {
+        R.id.action_sync_state -> {
+            SyncDetails.show(fragment.requireContext(), fragment, this)
+            true
+        }
+
         R.id.action_play -> {
             val playerViewModel = fragment.getActivityViewModel<PlayerViewModel>()
             playerViewModel.openQueue(this, shuffleMode = OpenShuffleMode.Off)

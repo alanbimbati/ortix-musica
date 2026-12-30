@@ -36,6 +36,8 @@ class AudioCoverFetcher(
     private val contentResolver get() = options.context.contentResolver
 
     override suspend fun fetch(): FetchResult? {
+        // Una radio web non ha copertina, e cercarla uscirebbe in rete.
+        if (cover.uri.scheme?.startsWith("http") == true) return null
         val stream = try {
             if (cover.isIgnoreMediaStore) {
                 AudioCoverUtils.fallback(storageAccessManager, cover.path, cover.isUseFolderArt)

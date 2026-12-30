@@ -110,7 +110,6 @@ class ScrobblingServiceLoginFragment : BottomSheetDialogFragment() {
 
         val serviceName = when (service) {
             ScrobblingService.Lastfm -> stringResource(R.string.lastfm_title)
-            ScrobblingService.ListenBrainz -> stringResource(R.string.listenbrainz_title)
         }
 
         DisposableEffect(Unit) {
@@ -133,15 +132,6 @@ class ScrobblingServiceLoginFragment : BottomSheetDialogFragment() {
                         when (service) {
                             ScrobblingService.Lastfm -> {
                                 LastFmForm(
-                                    loginState = loginState,
-                                    onLoginClick = { params ->
-                                        viewModel.logInToService(service, params)
-                                    }
-                                )
-                            }
-
-                            ScrobblingService.ListenBrainz -> {
-                                ListenBrainzForm(
                                     loginState = loginState,
                                     onLoginClick = { params ->
                                         viewModel.logInToService(service, params)
@@ -278,98 +268,6 @@ class ScrobblingServiceLoginFragment : BottomSheetDialogFragment() {
                     containerColor = MaterialTheme.colorScheme.primary
                 ),
                 enabled = username.isNotBlank() && password.isNotBlank() && loginState.canLogIn,
-            ) {
-                Text(
-                    text = stringResource(R.string.login_action),
-                    style = MaterialTheme.typography.labelLarge
-                )
-            }
-        }
-    }
-
-    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-    @Composable
-    private fun ListenBrainzForm(
-        loginState: LoginState,
-        onLoginClick: (LoginParams) -> Unit,
-        modifier: Modifier = Modifier
-    ) {
-        var token by remember { mutableStateOf("") }
-        var tokenVisible by remember { mutableStateOf(false) }
-
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp)
-                .padding(top = 8.dp, bottom = 24.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.listenbrainz_login_summary),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 8.dp)
-            )
-
-            OutlinedTextField(
-                value = token,
-                onValueChange = { token = it },
-                label = { Text(stringResource(R.string.listenbrainz_token_label)) },
-                leadingIcon = {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_lock_24dp),
-                        contentDescription = null
-                    )
-                },
-                trailingIcon = {
-                    val icon = if (tokenVisible) {
-                        painterResource(R.drawable.ic_visibility_off_24dp)
-                    } else {
-                        painterResource(R.drawable.ic_visibility_24dp)
-                    }
-                    IconButton(onClick = { tokenVisible = !tokenVisible }) {
-                        Icon(
-                            painter = icon,
-                            contentDescription = stringResource(R.string.listenbrainz_toggle_token_visibility)
-                        )
-                    }
-                },
-                visualTransformation = if (tokenVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                singleLine = true,
-                enabled = loginState.canLogIn,
-                shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            AnimatedVisibility(
-                visible = loginState.isLoading
-            ) {
-                LinearWavyProgressIndicator(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 16.dp)
-                )
-            }
-
-            ErrorMessage(loginState, R.string.error_listenbrainz_generic)
-
-            Button(
-                onClick = {
-                    onLoginClick(LoginParams.ListenBrainz(token))
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp),
-                shape = MaterialTheme.shapes.extraLarge,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary
-                ),
-                enabled = token.isNotBlank() && loginState.canLogIn,
             ) {
                 Text(
                     text = stringResource(R.string.login_action),

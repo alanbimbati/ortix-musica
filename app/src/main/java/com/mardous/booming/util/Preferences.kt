@@ -104,7 +104,7 @@ object Preferences : KoinComponent {
         get() = preferences.getBoolean(BLACK_THEME, false)
 
     val isMaterialYouTheme: Boolean
-        get() = preferences.getBoolean(MATERIAL_YOU, hasS())
+        get() = preferences.getBoolean(MATERIAL_YOU, false)
 
     val isCustomFont: Boolean
         get() = preferences.getBoolean(USE_CUSTOM_FONT, true)
@@ -119,7 +119,13 @@ object Preferences : KoinComponent {
     var libraryCategories: List<CategoryInfo>
         get() = preferences.nullString(LIBRARY_CATEGORIES).deserialize(
             getDefaultLibraryCategoryInfos()
-        )
+        ).let { saved ->
+            // Chi aveva già scelto le schede trova i Podcast in fondo, se c'è ancora posto.
+            if (saved.any { it.category == CategoryInfo.Category.Podcasts }) saved
+            else saved + CategoryInfo(
+                CategoryInfo.Category.Podcasts, saved.count { it.visible } < CategoryInfo.MAX_VISIBLE_CATEGORIES
+            )
+        }
         set(categories) = preferences.edit { putString(LIBRARY_CATEGORIES, categories.serialize()) }
 
     fun getDefaultLibraryCategoryInfos() =
@@ -131,8 +137,9 @@ object Preferences : KoinComponent {
         get() = preferences.getBoolean(REMEMBER_LAST_PAGE, true)
 
     var lastPage: Int
-        get() = preferences.getInt(LAST_PAGE, 0)
-        set(value) = preferences.edit { putInt(LAST_PAGE, value) }
+        // Per nome: il numero di risorsa salvato da BoomingMusic cambia a ogni versione e apriva una pagina a caso dopo un aggiornamento.
+        get() = preferences.getString(LAST_PAGE, null).let { name -> CategoryInfo.Category.entries.find { it.name == name }?.id ?: 0 }
+        set(value) = preferences.edit { putString(LAST_PAGE, CategoryInfo.Category.entries.find { it.id == value }?.name) }
 
     @LabelVisibility
     val bottomTitlesMode: Int
@@ -347,7 +354,8 @@ object Preferences : KoinComponent {
     }
 
     var onlyAlbumArtists: Boolean
-        get() = preferences.getBoolean(ONLY_ALBUM_ARTISTS, true)
+        // Ortix Musica: spento all'inizio. Molti file non hanno l'artista dell'album e la sezione resterebbe vuota.
+        get() = preferences.getBoolean(ONLY_ALBUM_ARTISTS, false)
         set(value) = preferences.edit { putBoolean(ONLY_ALBUM_ARTISTS, value) }
 
     val trashMusicFiles: Boolean
@@ -546,7 +554,7 @@ const val REMEMBER_LAST_PAGE = "remember_last_page"
 const val TAB_TITLES_MODE = "tab_titles_mode"
 const val HOLD_TAB_TO_SEARCH = "hold_tab_to_search"
 const val IGNORE_ARTICLES_WHEN_SORTING = "ignore_articles_when_sorting"
-const val LAST_PAGE = "last_page"
+const val LAST_PAGE = "ortix_last_page"
 const val LARGER_HEADER_IMAGE = "larger_header_image"
 const val HORIZONTAL_ARTIST_ALBUMS = "horizontal_artist_albums"
 const val COMPACT_ALBUM_SONG_VIEW = "compact_album_song_view"
@@ -631,6 +639,5 @@ const val DISPLAY_NEXT_SONG = "display_next_song"
 const val LOCKED_QUEUE = "locked_queue"
 const val LOCKED_PLAYLISTS = "locked_playlists"
 const val LASTFM_LOGIN = "lastfm_login"
-const val LISTENBRAINZ_LOGIN = "listenbrainz_login"
 const val MARK_INSTRUMENTAL_TRACKS_BY_TITLE = "mark_instrumental_tracks_by_title"
 const val ONBOARD_SHOWN = "onboard_shown"

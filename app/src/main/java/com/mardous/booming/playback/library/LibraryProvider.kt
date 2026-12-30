@@ -1,5 +1,6 @@
 package com.mardous.booming.playback.library
 
+import it.ortix.musica.radio.OrtixRadio
 import android.content.Context
 import android.os.Bundle
 import android.provider.MediaStore
@@ -94,6 +95,17 @@ class LibraryProvider(private val repository: Repository) {
             }
             val path = MediaIDs.splitPath(mediaItem.mediaId)
             return when (path.firstOrNull()) {
+                MediaIDs.RADIO -> MediaItemsWithStartPosition(
+                    OrtixRadio.start().map { buildPlayableMediaItem(it) }, 0, C.TIME_UNSET
+                )
+
+                MediaIDs.STATION -> {
+                    val id = path.getOrNull(1)?.toLongOrNull() ?: return null
+                    MediaItemsWithStartPosition(
+                        listOfNotNull(OrtixRadio.song(id)).map { buildPlayableMediaItem(it) }, 0, C.TIME_UNSET
+                    )
+                }
+
                 MediaIDs.SONGS -> {
                     val id = path.getOrNull(1)?.toLongOrNull() ?: return null
                     val allSongs = repository.allSongs()
@@ -393,6 +405,23 @@ class LibraryProvider(private val repository: Repository) {
                 subtitle = repository.playCountSongs().songCountStr(context)
             )
         )
+
+        // Ortix Musica: si offre solo se c'è una cartella scelta sul telefono.
+        if (OrtixRadio.folder != null) {
+            mediaItems.add(
+                MediaItem.Builder()
+                    .setMediaId(MediaIDs.RADIO)
+                    .setMediaMetadata(
+                        MediaMetadata.Builder()
+                            .setMediaType(MediaMetadata.MEDIA_TYPE_RADIO_STATION)
+                            .setIsBrowsable(false)
+                            .setIsPlayable(true)
+                            .setTitle(resources.getString(R.string.radio_title))
+                            .build()
+                    )
+                    .build()
+            )
+        }
 
         return mediaItems
     }

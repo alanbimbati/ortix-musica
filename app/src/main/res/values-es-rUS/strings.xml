@@ -878,16 +878,6 @@
     <string name="connected_account_label">Cuenta conectada:</string>
     <string name="login_action">Iniciar sesión</string>
     <string name="logout_action">Cerrar sesión</string>
-    <string name="listenbrainz_token_label">Token de usuario</string>
-    <string name="error_listenbrainz_generic">Ocurrió un error en ListenBrainz.</string>
-    <string name="error_listenbrainz_invalid_token">El token de ListenBrainz es inválido.</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
-    <string name="listenbrainz_login_title">Iniciar sesión en ListenBrainz</string>
-    <string name="listenbrainz_login_summary">Accede con tu token de usuario para habilitar el scrobbling y la actualización de escuchando ahora. Puedes encontrar tu token en los ajustes de tu perfil en ListenBrainz.</string>
-    <string name="listenbrainz_scrobbling_title">Habilitar el scrobbling en ListenBrainz</string>
-    <string name="listenbrainz_scrobbling_summary">Enviar de forma automática las pistas reproducidas a tu historial de ListenBrainz.</string>
-    <string name="listenbrainz_now_playing_title">Actualizar escuchando ahora en ListenBrainz</string>
-    <string name="listenbrainz_now_playing_summary">Muestra la pista que estás escuchando en tu perfil de ListenBrainz en tiempo real.</string>
     <string name="use_lyrically_provider_title">Usar el proveedor Lyrically</string>
     <string name="use_lyrically_provider_summary">Letras enriquecidas con soporte para karaoke y múltiples intérpretes.</string>
     <string name="file_lyrics">Archivo</string>
@@ -987,7 +977,6 @@
     <string name="restart_app_message">La app se reiniciará para completar el proceso.</string>
     <string name="network_features_summary">Habilita el scrobbling y la descarga de carátulas y letras.</string>
     <string name="invalid_search_params">No se pudieron procesar los parámetros de la búsqueda.</string>
-    <string name="listenbrainz_toggle_token_visibility">Alternar visibilidad del token</string>
     <string name="backup_restore_title">Copia de seguridad y restauración</string>
     <string name="backup_restore_summary">Gestiona copias de seguridad y restauración de datos de la app.</string>
     <string name="no_backup_folder_selected">Sin carpeta de copias de seguridad seleccionada</string>

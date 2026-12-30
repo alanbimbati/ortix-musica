@@ -27,7 +27,6 @@ import android.os.Parcelable
 import android.util.Log
 import androidx.core.content.edit
 import androidx.core.net.toUri
-import com.mardous.booming.BuildConfig
 import com.mardous.booming.R
 import com.mardous.booming.extensions.files.asReadableFileSize
 import com.mardous.booming.extensions.packageInfo
@@ -167,7 +166,7 @@ class GitHubRelease(
     ) : Parcelable {
 
         val isApk: Boolean
-            get() = contentType == APK_MIME_TYPE && name.contains(BuildConfig.FLAVOR)
+            get() = contentType == APK_MIME_TYPE 
 
         val abi: String?
             get() {

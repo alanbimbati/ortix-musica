@@ -791,9 +791,6 @@
     <string name="connected_account_label">Ühendatud kasutajakonto:</string>
     <string name="login_action">Logi sisse</string>
     <string name="logout_action">Logi välja</string>
-    <string name="listenbrainz_token_label">Kasutaja tunnusluba</string>
-    <string name="error_listenbrainz_generic">ListenBrainzi teenuses tekkis viga.</string>
-    <string name="error_listenbrainz_invalid_token">Vale ListenBrainzi tunnusluba.</string>
     <string name="sleep_timer_x_secs">%d sekundit</string>
     <string name="lyrics_effects_note">Täiustatud efektid parandavad visuaalset elamust, kuid võivad nõuda rohkem süsteemiressursse ja suurendada energiatarvet.</string>
     <string name="lyrics_background_effect_title">Taustaefekt</string>
@@ -805,14 +802,7 @@
     <string name="lyrics_progressive_coloring_summary">Kohese värvimise asemel animeeri esitamisel laulusõnade ridu järkjärgulise värviüleminekuga.</string>
     <string name="lyrics_bold_unsynced_title">Tavaliste laulusõnade paks kiri</string>
     <string name="lyrics_bold_unsynced_summary">Kasuta sünkroonimata laulusõnade jaoks paksu kirjatüüpi.</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
-    <string name="listenbrainz_login_title">Logi sisse ListenBrainzi teenusesse</string>
-    <string name="listenbrainz_scrobbling_title">Lülita ListenBrainzi teenuses kraasimine sisse</string>
-    <string name="listenbrainz_scrobbling_summary">Edasta esitatud lugude teave automaatselt ListenBrainzi kuulamiste ajaloole.</string>
-    <string name="listenbrainz_now_playing_title">Uuenda hetkel esitamisel lugu ListenBrainzi teenuses</string>
-    <string name="listenbrainz_now_playing_summary">Näita reaalajas hetkel esitamisel lugu sinu ListenBrainzi profiili vaates.</string>
     <string name="auto_theme_name">Automaatne kujundus</string>
-    <string name="listenbrainz_login_summary">Kraasimise kasutamiseks ja hetkel esitamisel loo kuvamiseks autendi rakendus oma kasutajakohase tunnusloaga, mille leiad oma ListenBrainzi profiili seadistustest.</string>
     <string name="listening_on">Kuulamisel on</string>
     <string name="casting_to">Kuvaedastus seadmesse</string>
     <string name="enable_audio_float_output_description">Tagamaks suurima võimaliku täpsuse, lülitab sisse 32-bitise ujukomaväljundi. Eeldab rakenduse uuesti käivitamist.</string>
@@ -955,7 +945,6 @@
     <string name="initial_configuration_note">Sa võid neid seadistusei alati muuta.</string>
     <string name="widget_show_navigation_title">Näita menüüriba</string>
     <string name="widget_show_navigation_summary">Näita menüüriba, mille abil saad loendi läbi lapata.</string>
-    <string name="listenbrainz_toggle_token_visibility">Lülita tunnusloa nähtavus sisse/välja</string>
     <string name="backup_restore_title">Varundus ja taastamine</string>
     <string name="backup_restore_summary">Halda rakenduse varundust ja taastamist.</string>
     <string name="no_backup_folder_selected">Sa pole valinud kausta varundamiseks</string>

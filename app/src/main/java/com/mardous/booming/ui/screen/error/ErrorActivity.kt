@@ -11,10 +11,8 @@ import com.mardous.booming.databinding.ActivityErrorBinding
 import com.mardous.booming.extensions.applyWindowInsets
 import com.mardous.booming.extensions.files.asFormattedFileTime
 import com.mardous.booming.extensions.files.getFileProviderUri
-import com.mardous.booming.extensions.openUrl
 import com.mardous.booming.extensions.showToast
 import com.mardous.booming.ui.component.base.AbsThemeActivity
-import com.mardous.booming.util.Constants.ISSUE_TRACKER_LINK
 import java.io.File
 
 /**
@@ -59,7 +57,6 @@ class ErrorActivity : AbsThemeActivity() {
         val clipboardManager = getSystemService<ClipboardManager>()
         val clipData = ClipData.newPlainText(getString(R.string.uncaught_error_report), report)
         clipboardManager?.setPrimaryClip(clipData)
-        openUrl(CREATE_ISSUE_URL)
         showToast(R.string.uncaught_error_report_copied)
     }
 
@@ -78,9 +75,5 @@ class ErrorActivity : AbsThemeActivity() {
     override fun onDestroy() {
         super.onDestroy()
         _binding = null
-    }
-
-    companion object {
-        private const val CREATE_ISSUE_URL = "${ISSUE_TRACKER_LINK}/new?template=bug_report.yaml"
     }
 }

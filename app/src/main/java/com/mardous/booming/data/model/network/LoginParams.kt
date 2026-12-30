@@ -26,8 +26,4 @@ sealed class LoginParams(
         val username: String,
         val password: String
     ) : LoginParams(mapOf("username" to username, "password" to password))
-
-    data class ListenBrainz(
-        val token: String
-    ) : LoginParams(mapOf("token" to token))
 }

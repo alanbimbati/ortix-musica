@@ -17,6 +17,7 @@
 
 package com.mardous.booming.ui.screen.queue
 
+import it.ortix.musica.ui.SyncDetails
 import android.app.Dialog
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -69,6 +70,9 @@ class QueueFragment : BottomSheetDialogFragment() {
                         onDeleteSongClick = { song ->
                             DeleteSongsDialog.create(song)
                                 .show(childFragmentManager, "DELETE_SONGS")
+                        },
+                        onSyncClick = { song ->
+                            SyncDetails.show(requireContext(), this@QueueFragment, listOf(song))
                         },
                         onShareClick = { song ->
                             startActivity(

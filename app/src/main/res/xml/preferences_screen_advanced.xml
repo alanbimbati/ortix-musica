@@ -1,16 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <ListPreference
-        app:icon="@drawable/ic_language_24dp"
-        app:title="@string/app_language_title"
-        app:entryValues="@array/pref_language_codes"
-        app:negativeButtonText="@null"
-        app:positiveButtonText="@null"
-        app:useSimpleSummaryProvider="true"
-        app:defaultValue="auto"
+    <Preference
         app:layout="@layout/list_item_view"
-        app:key="language_name"/>
+        app:title="@string/now_playing_title"
+        app:summary="@string/ox_now_playing_summary"
+        app:icon="@drawable/ic_play_circle_24dp"
+        app:key="nowplaying"/>
+
+    <Preference
+        app:layout="@layout/list_item_view"
+        app:title="@string/playback_title"
+        app:summary="@string/ox_playback_summary"
+        app:icon="@drawable/ic_volume_up_24dp"
+        app:key="playback"/>
+
+    <Preference
+        app:layout="@layout/list_item_view"
+        app:title="@string/library_title"
+        app:summary="@string/ox_library_summary"
+        app:icon="@drawable/ic_library_music_24dp"
+        app:key="library"/>
+
+    <Preference
+        app:layout="@layout/list_item_view"
+        app:title="@string/ox_look_title"
+        app:summary="@string/ox_look_summary"
+        app:icon="@drawable/ic_palette_24dp"
+        app:key="appearance"/>
+
+    <Preference
+        app:layout="@layout/list_item_view"
+        app:title="@string/network_title"
+        app:summary="@string/network_summary"
+        app:icon="@drawable/ic_cloud_24dp"
+        app:key="network"/>
 
     <Preference
         app:title="@string/backup_restore_title"

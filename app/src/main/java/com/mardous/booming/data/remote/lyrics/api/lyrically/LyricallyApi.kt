@@ -17,7 +17,6 @@
 
 package com.mardous.booming.data.remote.lyrics.api.lyrically
 
-import com.mardous.booming.BuildConfig
 import com.mardous.booming.data.model.Song
 import com.mardous.booming.data.model.lyrics.RawLyrics
 import com.mardous.booming.data.remote.lyrics.api.LyricsApi
@@ -206,7 +205,7 @@ class LyricallyApi(private val client: HttpClient) : LyricsApi {
     }
 
     companion object {
-        private const val LYRICALLY_API_URL = BuildConfig.LYRICALLY_API_URL
+        private const val LYRICALLY_API_URL = ""
         private val JW_SIMILARITY = JaroWinklerSimilarity()
     }
 }

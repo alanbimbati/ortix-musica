@@ -82,6 +82,17 @@ private fun offlineCacheInterceptor(): Interceptor {
     }
 }
 
+/**
+ * Ortix Musica: con l'interruttore generale spento nessuna richiesta esce da qui, neanche quelle fatte
+ * a mano da tag, testi o equalizzatore. Le radio web non passano da questo client.
+ */
+private fun consentInterceptor(): Interceptor = Interceptor { chain ->
+    if (!com.mardous.booming.data.model.network.NetworkFeature.isAllowed()) {
+        throw java.io.IOException("Funzioni di rete spente")
+    }
+    chain.proceed(chain.request())
+}
+
 private fun headerInterceptor(context: Context): Interceptor {
     return Interceptor {
         val original = it.request()
@@ -96,6 +107,7 @@ private fun headerInterceptor(context: Context): Interceptor {
 
 fun provideOkHttp(context: Context): OkHttpClient {
     return OkHttpClient.Builder()
+        .addInterceptor(consentInterceptor())
         .addInterceptor(headerInterceptor(context))
         .addInterceptor(offlineCacheInterceptor())
         .addNetworkInterceptor(cacheInterceptor())

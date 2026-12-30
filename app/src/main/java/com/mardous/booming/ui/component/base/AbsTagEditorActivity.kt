@@ -1,5 +1,6 @@
 package com.mardous.booming.ui.component.base
 
+import it.ortix.musica.FileWarning
 import android.annotation.SuppressLint
 import android.app.Dialog
 import android.content.DialogInterface
@@ -188,6 +189,10 @@ abstract class AbsTagEditorActivity : AbsBaseActivity(),
 
     protected open fun save() {
         hideSoftKeyboard()
+        FileWarning.confirmWrite(this, viewModel.uris) { requestWrite() }
+    }
+
+    private fun requestWrite() {
         if (hasR()) {
             val pendingIntent = MediaStore.createWriteRequest(contentResolver, viewModel.uris)
             writeRequestLauncher.launch(IntentSenderRequest.Builder(pendingIntent).build())

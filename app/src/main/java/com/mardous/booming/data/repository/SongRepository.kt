@@ -61,6 +61,12 @@ interface SongRepository {
     suspend fun songByMediaItem(mediaItem: MediaItem?, ignoreLibrarySettings: Boolean): Song
     fun songByFilePath(filePath: String, ignoreLibrarySettings: Boolean = false): Song
     suspend fun initializeBlacklist()
+
+    /** Ortix Musica: tutti i file di [folder] e delle sue sottocartelle, anche brevi o esclusi dalla libreria. */
+    fun songsUnder(folder: String): List<Song>
+
+    /** Ortix Musica: un elemento che non sta in MediaStore, come una radio web. */
+    fun register(song: UnindexedSong)
 }
 
 @SuppressLint("InlinedApi")
@@ -69,7 +75,18 @@ class RealSongRepository(
     private val inclExclDao: InclExclDao
 ) : SongRepository {
 
-    private val nonIndexedFiles = mutableMapOf<String, UnindexedSong>()
+    private val nonIndexedFiles = java.util.concurrent.ConcurrentHashMap<String, UnindexedSong>()
+
+    override fun songsUnder(folder: String): List<Song> {
+        val prefix = folder.trimEnd('/') + "/"
+        // In LIKE i caratteri % e _ sono jolly: il confronto vero lo fa startsWith.
+        return songs(makeSongCursor("${AudioColumns.DATA} LIKE ?", arrayOf("$prefix%"), ignoreLibrarySettings = true))
+            .filter { it.data.startsWith(prefix) }
+    }
+
+    override fun register(song: UnindexedSong) {
+        nonIndexedFiles[song.id.toString()] = song
+    }
 
     override fun song(songId: Long): Song {
         return resolveSongById(songId, false)
@@ -443,7 +460,10 @@ class RealSongRepository(
     companion object {
         private val TAG = RealSongRepository::class.java.simpleName
 
-        const val BASE_SELECTION = "${AudioColumns.TITLE} != '' AND ${AudioColumns.IS_MUSIC} = 1"
+        /** Ortix Musica: versioni vecchie e file in arrivo di Syncthing non sono brani. */
+        private const val NOT_SYNCTHING = "${AudioColumns.DATA} NOT LIKE '%/.stversions/%' AND " +
+                "${AudioColumns.DATA} NOT LIKE '%/.syncthing.%' AND ${AudioColumns.DATA} NOT LIKE '%/~syncthing~%'"
+        const val BASE_SELECTION = "${AudioColumns.TITLE} != '' AND ${AudioColumns.IS_MUSIC} = 1 AND $NOT_SYNCTHING"
         const val SEARCH_SELECTION = "(${AudioColumns.TITLE} LIKE ? OR ${AudioColumns.ARTIST} LIKE ? OR ${AudioColumns.ALBUM} LIKE ?)"
 
         @SuppressLint("InlinedApi")

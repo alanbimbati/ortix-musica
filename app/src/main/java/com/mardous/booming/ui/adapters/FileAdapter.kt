@@ -17,6 +17,7 @@
 
 package com.mardous.booming.ui.adapters
 
+import it.ortix.musica.ui.SyncBadges
 import android.annotation.SuppressLint
 import android.graphics.drawable.Drawable
 import android.view.LayoutInflater
@@ -83,6 +84,11 @@ class FileAdapter(
         holder.menu?.isGone = isChecked || getItemViewType(position) == VIEW_TYPE_OTHER
         holder.title?.text = getFileTitle(file)
         holder.text?.text = getFileText(holder, file)
+        when (file) {
+            is Song -> SyncBadges.song(holder.text, holder.itemView, file)
+            is Folder -> SyncBadges.folder(holder.text, holder.itemView, file.filePath)
+            else -> SyncBadges.clear(holder.text, holder.itemView)
+        }
         if (getItemViewType(position) == VIEW_TYPE_SONG) {
             holder.image?.load(file) {
                 placeholderDrawableRes(holder.itemView.context, DEFAULT_SONG_IMAGE)

@@ -860,16 +860,6 @@
     <string name="login_action">登录</string>
     <string name="logout_action">退出登录</string>
     <string name="sign_in_to_x_title">登录 %s</string>
-    <string name="error_listenbrainz_generic">ListenBrainz 发生了错误。</string>
-    <string name="error_listenbrainz_invalid_token">ListenBrainz Token 无效。</string>
-    <string name="listenbrainz_token_label">用户 Token</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
-    <string name="listenbrainz_login_title">登录 ListenBrainz</string>
-    <string name="listenbrainz_login_summary">使用用户 Token 进行验证，以启用播放记录同步与“正在播放”状态更新。你可以在 ListenBrainz 的个人资料设置中找到你的 Token。</string>
-    <string name="listenbrainz_scrobbling_title">启用 ListenBrainz 播放记录同步</string>
-    <string name="listenbrainz_scrobbling_summary">自动将已播放曲目提交至 ListenBrainz 听歌记录。</string>
-    <string name="listenbrainz_now_playing_title">更新 ListenBrainz “正在播放”状态</string>
-    <string name="listenbrainz_now_playing_summary">在你的 ListenBrainz 个人资料中实时显示正在播放的曲目。</string>
     <string name="use_lyrically_provider_title">使用 Lyrically 服务</string>
     <string name="use_lyrically_provider_summary">功能丰富的歌词 API，支持卡拉 OK 和多人声部。</string>
     <string name="file_lyrics">文件</string>
@@ -968,7 +958,6 @@
     <string name="initial_configuration_note">你随时可以更改这些设置。</string>
     <string name="restore_from_backup">从备份还原</string>
     <string name="network_features_summary">启用播放记录同步与专辑封面和歌词下载。</string>
-    <string name="listenbrainz_toggle_token_visibility">显示/隐藏 Token</string>
     <string name="invalid_search_params">无法处理搜索参数。</string>
     <string name="allow_lyrics_download_from">启用的下载源：</string>
     <string name="backup_restore_title">备份与还原</string>

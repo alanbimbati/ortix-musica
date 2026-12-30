@@ -17,6 +17,10 @@
 
 package com.mardous.booming.ui.screen.library.home
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Column
+import it.ortix.musica.ui.OrtixSuggestion
+import it.ortix.musica.ui.SyncIndicator
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -89,6 +93,9 @@ fun HomeScreen(
     onOpenSuggestion: (Suggestion) -> Unit,
     onSearchClick: () -> Unit,
     onSettingsClick: () -> Unit,
+    onRadioClick: () -> Unit,
+    onSyncClick: () -> Unit,
+    onListensClick: () -> Unit,
     scrollToTopTrigger: Boolean = false,
     onScrollToTopDone: () -> Unit = {},
     homeViewModel: HomeViewModel = koinViewModel(),
@@ -129,14 +136,14 @@ fun HomeScreen(
                         text = buildAnnotatedString {
                             withStyle(
                                 style = SpanStyle(color = MaterialTheme.colorScheme.onSurface)
-                            ) { append("Booming") }
+                            ) { append("Ortix") }
                             append(" ")
                             withStyle(
                                 style = SpanStyle(
                                     color = MaterialTheme.colorScheme.primary,
                                     fontWeight = FontWeight.SemiBold
                                 )
-                            ) { append("Music") }
+                            ) { append("Musica") }
                         }
                     )
                 },
@@ -147,6 +154,11 @@ fun HomeScreen(
                                 icon = painterResource(R.drawable.ic_search_24dp),
                                 text = stringResource(R.string.search_label),
                                 onClick = onSearchClick
+                            ),
+                            MenuItem.Button.Action(
+                                icon = painterResource(R.drawable.ic_history_24dp),
+                                text = stringResource(R.string.as_title),
+                                onClick = onListensClick
                             ),
                             MenuItem.Button.Action(
                                 icon = painterResource(R.drawable.ic_settings_24dp),
@@ -171,7 +183,11 @@ fun HomeScreen(
             .fillMaxSize()
             .nestedScroll(scrollingBehavior.nestedScrollConnection)
     ) { innerPadding ->
-        Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+        Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+        // Fuori dall'elenco: resta visibile anche scorrendo.
+        SyncIndicator(onClick = onSyncClick)
+        OrtixSuggestion()
+        Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
             when(val currentState = uiState) {
                 is HomeUiState.Loading -> {
                     CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
@@ -184,6 +200,8 @@ fun HomeScreen(
                         subtitle = stringResource(R.string.home_empty_subtitle),
                         modifier = Modifier.align(Alignment.Center)
                     )
+                    // Senza ascolti la pagina è vuota, ma la radio deve restare raggiungibile.
+                    HomeTopActions(onActionClick = onActionClick, onRadioClick = onRadioClick)
                 }
 
                 is HomeUiState.Success -> {
@@ -192,7 +210,7 @@ fun HomeScreen(
                         modifier = Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(bottom = bottomContentPadding)
                     ) {
-                        item { HomeTopActions(onActionClick = onActionClick) }
+                        item { HomeTopActions(onActionClick = onActionClick, onRadioClick = onRadioClick) }
                         items(currentState.suggestions) { suggestion ->
                             SuggestionSection(
                                 suggestion = suggestion,
@@ -206,6 +224,7 @@ fun HomeScreen(
                     }
                 }
             }
+        }
         }
     }
 }

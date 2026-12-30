@@ -454,7 +454,6 @@
     <string name="lastfm_login_username">نام کاربری</string>
     <string name="lastfm_login_password">رمز عبور</string>
     <string name="lastfm_login_toggle_password_visibility">قابلیت مشاهده رمز عبور را تغییر دهید</string>
-    <string name="listenbrainz_token_label">توکن کاربر</string>
     <string name="error_lastfm_auth">جلسه منقضی شده یا اعتبارنامه نامعتبر است. لطفا دوباره وارد شوید.</string>
     <string name="error_lastfm_credentials">مدارک شما معتبر نیست. لطفاً تأیید کنید و دوباره امتحان کنید.</string>
     <string name="error_lastfm_params">پارامترهای نامعتبر این ممکن است به دلیل خطای ما باشد.</string>
@@ -462,8 +461,6 @@
     <string name="error_lastfm_rate_limit">درخواست های خیلی زیاد لطفاً یک لحظه صبر کنید تا دوباره دستکاری کنید.</string>
     <string name="error_lastfm_generic">یک خطای غیرمنتظره با Last.fm روی داد. لطفا دوباره امتحان کنید.</string>
     <string name="error_network_timeout">زمان اتصال تمام شد. اینترنت خود را بررسی کنید و دوباره امتحان کنید.</string>
-    <string name="error_listenbrainz_generic">خطای ListenBrainz رخ داد.</string>
-    <string name="error_listenbrainz_invalid_token">توکن ListenBrainz نامعتبر است.</string>
     <string name="action_sleep_timer">تایمر خواب</string>
     <string name="sleep_timer_waiting_pending_quit">در حال انتظار برای پایان آهنگ فعلی</string>
     <string name="sleep_timer_cancel_current_timer">لغو</string>
@@ -731,13 +728,6 @@
     <string name="lastfm_now_playing_summary">آهنگ در حال پخش را در نمایه Last.fm خود به صورت بلادرنگ نشان دهید.</string>
     <string name="lastfm_biography_title">دانلود بیوگرافی هنرمند و آلبوم</string>
     <string name="lastfm_biography_summary">بیوگرافی هنرمند و آلبوم را از Last.fm واکشی کنید.</string>
-    <string name="listenbrainz_title">لیسن‌برینز</string>
-    <string name="listenbrainz_login_title">وارد ListenBrainz شوید</string>
-    <string name="listenbrainz_login_summary">با رمز کاربری خود احراز هویت کنید تا اسکروبینگ و اکنون پخش به‌روزرسانی‌ها فعال شود. می توانید توکن خود را در تنظیمات پروفایل ListenBrainz خود پیدا کنید.</string>
-    <string name="listenbrainz_scrobbling_title">ListenBrainz scrobbling را فعال کنید</string>
-    <string name="listenbrainz_scrobbling_summary">آهنگ های پخش شده را به صورت خودکار به سابقه گوش دادن ListenBrainz خود ارسال کنید.</string>
-    <string name="listenbrainz_now_playing_title">به روز رسانی در حال پخش در ListenBrainz</string>
-    <string name="listenbrainz_now_playing_summary">آهنگ در حال پخش را در نمایه ListenBrainz خود در زمان واقعی نشان دهید.</string>
     <string name="use_lrclib_provider_title">از ارائه دهنده LRClib استفاده کنید</string>
     <string name="use_lrclib_provider_summary">پایگاه داده اشعار جامعه محور.</string>
     <string name="use_betterlyrics_provider_title">از ارائه دهنده BetterLyrics استفاده کنید</string>
@@ -940,7 +930,6 @@
     <string name="rg_with_tag">دارای برچسب</string>
     <string name="rg_without_tag">بدون برچسب</string>
     <string name="allow_lyrics_download_from">اجازهٔ دانلود از:</string>
-    <string name="listenbrainz_toggle_token_visibility">تغییر وضعیت نمایش توکن</string>
     <string name="app_version_x">نسخهٔ %s</string>
     <string name="app_description">طراحی مدرن. صدای ناب. کاملاً برای شما.</string>
     <string name="website">وب‌سایت</string>

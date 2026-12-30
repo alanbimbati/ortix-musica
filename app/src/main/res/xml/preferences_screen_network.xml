@@ -4,7 +4,8 @@
     <SwitchPreferenceCompat
         app:icon="@drawable/ic_language_24dp"
         app:title="@string/network_features_title"
-        app:defaultValue="@bool/network_features_enabled_by_default"
+        app:summary="@string/net_master"
+            app:defaultValue="@bool/network_features_enabled_by_default"
         app:layout="@layout/list_item_view"
         app:widgetLayout="@layout/preference_switch"
         app:key="network_features"/>
@@ -27,7 +28,8 @@
         <SwitchPreferenceCompat
             app:icon="@drawable/ic_artist_24dp"
             app:title="@string/online_artist_images_title"
-            app:defaultValue="true"
+            app:summary="@string/net_artist_images"
+            app:defaultValue="false"
             app:layout="@layout/list_item_view"
             app:widgetLayout="@layout/preference_switch"
             app:key="allow_online_artist_images"/>
@@ -35,7 +37,7 @@
         <SwitchPreferenceCompat
             app:icon="@drawable/ic_album_24dp"
             app:title="@string/online_album_covers_title"
-            app:summary="@string/online_album_covers_summary"
+            app:summary="@string/net_album_covers"
             app:defaultValue="false"
             app:layout="@layout/list_item_view"
             app:widgetLayout="@layout/preference_switch"
@@ -90,44 +92,10 @@
             app:iconSpaceReserved="true"
             app:title="@string/lastfm_biography_title"
             app:summary="@string/lastfm_biography_summary"
-            app:defaultValue="true"
+            app:defaultValue="false"
             app:layout="@layout/list_item_view"
             app:widgetLayout="@layout/preference_switch"
             app:key="lastfm_info_enabled"/>
-
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        app:title="@string/listenbrainz_title"
-        app:layout="@layout/preference_category_title"
-        app:dependency="network_features">
-
-        <com.mardous.booming.ui.component.preferences.CustomDialogPreference
-            app:icon="@drawable/ic_person_24dp"
-            app:title="@string/listenbrainz_login_title"
-            app:summary="@string/listenbrainz_login_summary"
-            app:layout="@layout/list_item_view"
-            app:key="listenbrainz_login"/>
-
-        <SwitchPreferenceCompat
-            app:iconSpaceReserved="true"
-            app:title="@string/listenbrainz_scrobbling_title"
-            app:summary="@string/listenbrainz_scrobbling_summary"
-            app:defaultValue="false"
-            app:layout="@layout/list_item_view"
-            app:widgetLayout="@layout/preference_switch"
-            app:dependency="listenbrainz_login"
-            app:key="listenbrainz_scrobbling_enabled"/>
-
-        <SwitchPreferenceCompat
-            app:iconSpaceReserved="true"
-            app:title="@string/listenbrainz_now_playing_title"
-            app:summary="@string/listenbrainz_now_playing_summary"
-            app:defaultValue="false"
-            app:layout="@layout/list_item_view"
-            app:widgetLayout="@layout/preference_switch"
-            app:dependency="listenbrainz_login"
-            app:key="listenbrainz_now_playing_enabled"/>
 
     </PreferenceCategory>
 
@@ -139,8 +107,8 @@
         <SwitchPreferenceCompat
             app:iconSpaceReserved="true"
             app:title="@string/use_lrclib_provider_title"
-            app:summary="@string/use_lrclib_provider_summary"
-            app:defaultValue="true"
+            app:summary="@string/net_lrclib"
+            app:defaultValue="false"
             app:layout="@layout/list_item_view"
             app:widgetLayout="@layout/preference_switch"
             app:key="lrclib_enabled"/>
@@ -148,7 +116,7 @@
         <SwitchPreferenceCompat
             app:iconSpaceReserved="true"
             app:title="@string/use_betterlyrics_provider_title"
-            app:summary="@string/use_betterlyrics_provider_summary"
+            app:summary="@string/net_betterlyrics"
             app:defaultValue="false"
             app:layout="@layout/list_item_view"
             app:widgetLayout="@layout/preference_switch"
@@ -206,5 +174,12 @@
             app:key="search_for_update"/>
 
     </PreferenceCategory>
+
+    <Preference
+        app:icon="@drawable/ic_info_24dp"
+        app:summary="@string/net_other"
+        app:selectable="false"
+        app:layout="@layout/list_item_view"
+        app:key="network_other"/>
 
 </androidx.preference.PreferenceScreen>

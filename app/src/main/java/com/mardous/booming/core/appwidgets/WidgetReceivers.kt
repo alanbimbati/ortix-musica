@@ -1,5 +1,6 @@
 package com.mardous.booming.core.appwidgets
 
+import it.ortix.musica.widget.SyncWidget
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import androidx.glance.appwidget.GlanceAppWidget
@@ -42,12 +43,15 @@ class GridWidgetReceiver : BoomingWidgetReceiver()
 
 class LibraryWidgetReceiver : BoomingWidgetReceiver()
 
+class SyncWidgetReceiver : BoomingWidgetReceiver()
+
 internal val widgetsByReceiver: Map<String, BoomingWidget> = mapOf(
     CardWidgetReceiver::class.java.name to CardWidget(),
     CircleWidgetReceiver::class.java.name to CircleWidget(),
     CookieWidgetReceiver::class.java.name to CookieWidget(),
     GridWidgetReceiver::class.java.name to GridWidget(),
-    LibraryWidgetReceiver::class.java.name to LibraryWidget()
+    LibraryWidgetReceiver::class.java.name to LibraryWidget(),
+    SyncWidgetReceiver::class.java.name to SyncWidget()
 )
 
 internal fun widgetFor(receiver: BoomingWidgetReceiver): GlanceAppWidget =

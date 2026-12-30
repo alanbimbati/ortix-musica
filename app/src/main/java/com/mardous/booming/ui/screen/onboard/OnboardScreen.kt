@@ -336,7 +336,7 @@ private fun WelcomeAppContent(
                 modifier = Modifier.fillMaxSize()
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_booming_music_24dp),
+                    painter = painterResource(R.drawable.ortix_logo),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.size(54.dp)
@@ -670,7 +670,7 @@ private fun ConfigurationStepContent(
     val preferences = remember { PreferenceManager.getDefaultSharedPreferences(context) }
 
     val selectedTheme by preferences.observeKeyAsState(GENERAL_THEME, GeneralTheme.AUTO)
-    val materialYou by preferences.observeKeyAsState(MATERIAL_YOU, hasS())
+    val materialYou by preferences.observeKeyAsState(MATERIAL_YOU, false)
 
     val networkEnabledByDefault = booleanResource(R.bool.network_features_enabled_by_default)
     val networkEnabled by preferences.observeKeyAsState(NetworkFeature.NETWORK_FEATURES_KEY, networkEnabledByDefault)
@@ -790,7 +790,7 @@ private fun ConfigurationStepContent(
                 },
                 leadingIcon = painterResource(R.drawable.ic_language_24dp),
                 title = stringResource(R.string.network_features_title),
-                summary = stringResource(R.string.network_features_summary),
+                summary = stringResource(R.string.net_master),
                 shapes = ListItemDefaults.segmentedShapes(2, 3)
             )
         }

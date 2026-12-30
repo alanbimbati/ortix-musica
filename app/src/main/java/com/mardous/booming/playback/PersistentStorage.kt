@@ -1,5 +1,6 @@
 package com.mardous.booming.playback
 
+import it.ortix.musica.radio.OrtixRadio
 import android.content.Context
 import android.os.Bundle
 import android.util.Log
@@ -127,7 +128,7 @@ class PersistentStorage(
                 }
 
                 // Resolve valid items from repository
-                val restoredMediaItems = repository.songsByMediaItems(savedMediaItems, ignoreBlacklist = false)
+                val restoredMediaItems = repository.songsByMediaItems(savedMediaItems, ignoreBlacklist = OrtixRadio.active)
                     .let { (songs, _) -> songs.map { buildPlayableMediaItem(it) } }
 
                 // Build session state object

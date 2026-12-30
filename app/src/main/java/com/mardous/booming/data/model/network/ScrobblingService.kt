@@ -18,5 +18,5 @@
 package com.mardous.booming.data.model.network
 
 enum class ScrobblingService {
-    Lastfm, ListenBrainz
+    Lastfm
 }

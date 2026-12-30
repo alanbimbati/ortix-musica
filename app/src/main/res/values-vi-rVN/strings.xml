@@ -850,12 +850,9 @@
     <string name="lyrics_by_x">Lời bài hát bởi %s</string>
     <string name="lyrics_karaoke_style_summary">Kích hoạt hiệu ứng kiểu Karaoke cho lời bài hát đồng bộ từng từ. Lưu ý rằng đây là một tính năng thử nghiệm.</string>
     <string name="lyrics_bold_synced_summary">Hiển thị lời bài hát đồng bộ với font chữ in đậm</string>
-    <string name="listenbrainz_login_title">Đăng nhập vào ListenBrainz</string>
     <string name="sleep_timer_x_secs">%d giây</string>
     <string name="sign_in_to_x_title">Đăng nhập vào %s</string>
-    <string name="error_listenbrainz_invalid_token">Token ListenBrainz không hợp lệ.</string>
     <string name="connected_account_label">Tài khoản đã kết nối:</string>
-    <string name="listenbrainz_token_label">Token người dùng</string>
     <string name="auto_theme_name">Tự động</string>
     <string name="eq_pro_mode">Chế độ chuyên gia</string>
     <string name="app_widget_nothing_playing">Không có gì đang phát</string>

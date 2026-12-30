@@ -122,7 +122,7 @@ fun BoomingMusicTopAppBar(
     modifier: Modifier = Modifier,
     navigationButton: @Composable () -> Unit = {},
     headerMode: AppHeaderMode = LocalHeaderMode.current,
-    colors: TopAppBarColors = TopAppBarDefaults.topAppBarColors(),
+    colors: TopAppBarColors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
     scrollBehavior: TopAppBarScrollBehavior? = rememberTopAppBarScrollBehavior(headerMode),
     contentPadding: PaddingValues = TopAppBarDefaults.ContentPadding
 ) {

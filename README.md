@@ -1,163 +1,97 @@
-<div align="center">
+# Ortix Musica
 
-<img src="metadata/en-US/images/icon.png" width="160" height="160" alt="Booming Music icon">
+Lettore di musica per Android: album, artisti, cartelle, playlist, equalizzatore, testi, widget. In più una **radio** fatta con una
+cartella tua, e lo stato di **Syncthing**. Senza servizi Google, senza tracciamento, e senza rete finché non la scegli tu.
 
-# Booming Music
+*(English below)*
 
-### Modern design. Pure sound. Fully yours.
+## Da dove viene
 
-[![Latest Release](https://img.shields.io/github/v/release/mardous/BoomingMusic?style=for-the-badge&label=Release&logo=github)](https://github.com/mardous/BoomingMusic/releases/latest)
-[![F-Droid version](https://img.shields.io/f-droid/v/com.mardous.booming?style=for-the-badge&label=F-Droid&logo=fdroid)](https://f-droid.org/packages/com.mardous.booming/)
-[![Downloads](https://img.shields.io/github/downloads/mardous/BoomingMusic/total?style=for-the-badge&logo=github&label=Downloads)](https://github.com/mardous/BoomingMusic/releases)
-[![License: GPL v3](https://img.shields.io/github/license/mardous/BoomingMusic?style=for-the-badge&color=orange&label=License&logo=gnu)](LICENSE.txt)
-[![Contributor Covenant](https://img.shields.io/badge/Contributor_Covenant-2.1-4baaaa.svg?style=for-the-badge&logo=contributorcovenant)](CODE_OF_CONDUCT.md)
-[![Telegram Channel](https://img.shields.io/badge/Telegram-Join_Chat-blue?style=for-the-badge&logo=telegram)](https://t.me/mardousdev)
+Ortix Musica è un fork di **[BoomingMusic](https://github.com/mardous/BoomingMusic)**, versione 1.4.3, di
+**Christians Martínez Alvarado ([mardous](https://github.com/mardous))**. Quasi tutto quello che vedi è lavoro suo e di chi ha
+contribuito. BoomingMusic si basa a sua volta su [Retro Music Player](https://github.com/RetroMusicPlayer/RetroMusicPlayer).
 
-<a href="https://play.google.com/store/apps/details?id=com.mardous.booming"><img src="assets/badge-playstore.png" height="60" alt="Play Store"></a>
-<a href="https://f-droid.org/packages/com.mardous.booming/"><img src="assets/badge-fdroid.png" height="60" alt="F-Droid"></a>
-<a href="https://apt.izzysoft.de/packages/com.mardous.booming/"><img src="assets/badge-izzyondroid.png" height="60" alt="IzzyOnDroid"></a>
-<a href="https://github.com/mardous/BoomingMusic/releases"><img src="assets/badge-github.png" height="60" alt="GitHub Release"></a>
-<a href="https://www.openapk.net/boomingmusic/com.mardous.booming/"><img src="assets/badge-openapk.png" height="60" alt="OpenAPK"></a>
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/mardous/BoomingMusic/"><img src="assets/badge-obtainium.png" height="60" alt="Obtainium"></a>
+Non è la versione ufficiale e l'autore originale non la segue: i problemi di Ortix Musica non vanno segnalati a lui. Per sostenere il suo
+lavoro: [ko-fi.com/christiaam](https://ko-fi.com/christiaam). Nome e logo di BoomingMusic non sono usati.
 
-</div>
+## Che cosa cambia
 
-> [!IMPORTANT]
-> For your safety, we recommend downloading Booming Music only from the sources listed here.
+**Nuovo**
+- **Storico degli ascolti** (0.4.0), al posto di un'app a parte: recenti, classifiche per periodo, preferiti, correzioni, importazione ed
+  esportazione. Funziona senza rete. Con una cartella sincronizzata (quella che Ortix assegna alla musica, o una scelta da te) lo storico è
+  uguale sugli altri dispositivi, nello stesso [formato](docs/ascolti-formato.md) di Ortix Scrobbler. Registra solo ciò che suona questa app.
+- **Radio**: scegli una cartella e l'app la suona a caso, senza ripetere un brano finché non sono passati tutti. Alterna brani e parlati,
+  se li riconosce, e i parlati non contano come ascolti.
+- **Radio web**: aggiungi a mano l'indirizzo di un flusso. L'app dice a quale server si collega prima di salvarlo.
+- **Syncthing**: un indicatore sempre visibile nella schermata principale e un'icona accanto a ogni brano, album, artista, cartella e playlist. Con la
+  chiave, facoltativa, dice su quali dispositivi c'è ogni brano; senza, dice solo che non si può verificare. Si controlla solo ad app aperta.
+- **Podcast** (dalla 0.5.0): iscrizioni, episodi, coda, preferiti, scaricati, ripresa, velocità e timer; importazione OPML e
+  dal database di [AntennaPod](https://github.com/AntennaPod/AntennaPod); sincronizzazione e backup giornaliero nella cartella
+  Ortix, senza account. Il motore è quello di AntennaPod 3.13.0 (GPL-3.0), dei suoi contributori: `antennapod/`, con
+  `LICENSE` e `CONTRIBUTORS.md`. Non è una versione ufficiale di AntennaPod. Vedi [docs/podcast.md](docs/podcast.md).
+- **Widget** di riproduzione con l'ultimo stato di Syncthing e la sua ora.
+- **Cartelle**: la musica in `Music` compare da sola, e si possono aggiungere altre cartelle. Ognuna si condivide, o no, per conto suo. Se manca
+  Ortix, che ha Syncthing dentro, l'app lo suggerisce.
+- **Playlist m3u** con percorsi relativi, salvate nella cartella sincronizzata: funzionano anche sugli altri dispositivi.
+- **Conferma** prima di modificare o eliminare un file musicale, con avviso se la cartella è sincronizzata.
 
-## 🗂️ Table of Contents
+**Tolto**
+- Last.fm: usava una chiave dell'autore originale.
+- Invio degli ascolti a un servizio online (dalla 0.1.1). Gli ascolti si tengono sul telefono: vedi lo storico.
+- Lyrically: chiedeva i testi di Apple Music passando da un intermediario.
+- Controllo degli aggiornamenti: avrebbe proposto l'app originale.
+- Varianti `github` e `playstore`, e nell'APK le lingue diverse da italiano e inglese.
 
-- [✨ Key Features](#-key-features)
-- [📸 Screenshots](#-screenshots)
-- [🧩 Roadmap](#-roadmap)
-- [🤝 Contributing](#-contributing)
-- [💖 Support Development](#-support-development)
-- [🔗 Useful Links](#-useful-links)
-- [🙌 Credits](#-credits)
-- [⚖️ License](#-license)
+I motivi di ogni scelta sono in [docs/progetto.md](docs/progetto.md).
 
-## ✨ Key Features
+## La cartella della radio
 
-- 🎼 **Automatic Lyrics Download & Editing** – Automatically fetch, sync, and edit lyrics with ease.
-- 💬 **Word-by-Word Synced Lyrics** – Enjoy immersive real-time lyric playback with word-level timing.
-- 🌍 **Translated Lyrics Support** – Display dual-language lyrics via TTML or LRC with translations.
-- 🔊 **Built-in Equalizer** – Powerful EQ with up to 15 fully configurable bands and customizable profiles.
-- 🎧 **AutoEq Support** – Import professionally tuned headphone correction profiles for the most accurate sound possible.
-- 🔄 **Gapless Playback** – Smooth transitions between songs with zero interruption.
-- 🧠 **Smart Playlists** – Auto-generated lists like *Recently Played*, *Most Played*, and *History*.
-- 📈 **Native Scrobbling** – Seamlessly sync your listening history with **Last.fm** and **ListenBrainz**.
-- 🎧 **Bluetooth & Headset Controls** – Manage playback easily via connected devices.
-- 🚗 **Android Auto Integration** – Full hands-free experience on the road.
-- 🎨 **Material You Design** – Dynamic theming for a modern and personal interface.
-- 📂 **Folder Browsing** – Play songs directly from any folder.
-- ⏰ **Sleep Timer** – Automatically stop playback after a set time.
-- 🧩 **Widgets** – Lock screen and home screen controls for quick access.
-- 🔖 **Tag Editor** – Edit song metadata such as title, artist, and album info.
-- 🔉 **ReplayGain Support** – Maintain consistent volume across all tracks.
-- 🖼️ **Automatic Artist Images** – Download artist artwork for a polished library look.
-- 🚫 **Library Filtering** – Easily exclude or include folders with blacklist/whitelist options.
+Un file è un **parlato** se:
+- sta in una sottocartella `Parlati`, `Stacchi`, `Voci`, `DJ`, `Speech` o `Jingle`;
+- oppure il suo nome comincia con `dj-`, `stacco-`, `parlato-`, `voce-` o `jingle-`;
+- oppure ha genere `Speech` o `Parlato`.
 
-## 📸 Screenshots
+Tutto il resto è un brano. Se sincronizzi la cartella con Syncthing, i file nuovi entrano da soli.
 
-<div align="center">
-<table>
-<tr>
-<td align="center" width="25%"><img src="assets/screenshots/Home.jpg" alt="Home" width="180"/></td>
-<td align="center" width="25%"><img src="assets/screenshots/Player_Expressive.jpg" alt="Expressive Player" width="180"/></td>
-<td align="center" width="25%"><img src="assets/screenshots/Player_Gradient.jpg" alt="Gradient Player" width="180"/></td>
-<td align="center" width="25%"><img src="assets/screenshots/Favorites.jpg" alt="Favorites" width="180"/></td>
-</tr>
-<tr>
-<td align="center" width="25%"><img src="assets/screenshots/Lyrics_Full.jpg" alt="Immersive Lyrics" width="180"/></td>
-<td align="center" width="25%"><img src="assets/screenshots/Lyrics_Player.jpg" alt="Player Lyrics" width="180"/></td>
-<td align="center" width="25%"><img src="assets/screenshots/Lyrics_Editor.jpg" alt="Lyrics Editor" width="180"/></td>
-<td align="center" width="25%"><img src="assets/screenshots/Tag_Editor.jpg" alt="Tag Editor" width="180"/></td>
-</tr>
-<tr>
-<td align="center" width="25%"><img src="assets/screenshots/EQ.jpg" alt="EQ" width="180"/></td>
-<td align="center" width="25%"><img src="assets/screenshots/AutoEq.jpg" alt="AutoEq" width="180"/></td>
-<td align="center" width="25%"><img src="assets/screenshots/Sound_Settings.jpg" alt="Sound Settings" width="180"/></td>
-<td align="center" width="25%"><img src="assets/screenshots/Info.jpg" alt="Info Sheet" width="180"/></td>
-</tr>
-</table>
-</div>
+## Rete
 
-## 🤝 Contributing
+Tutto spento all'inizio. Ogni voce dice a chi va la richiesta prima di accendersi: testi (lrclib.net, lyrics-api.boidu.dev), copertine e foto
+(Deezer, MusicBrainz, Cover Art Archive), profili per cuffie (GitHub), le radio web che aggiungi. Syncthing si interroga solo
+sul telefono stesso. I permessi sono spiegati in [PERMISSIONS.md](PERMISSIONS.md).
 
-Booming Music is open-source — contributions are **always welcome!**
-Check the [Contributing Guide](CONTRIBUTING.md) for details.
+## Compilare
 
-If you enjoy the app or want to support its development, give the repo a ⭐ — it really helps!
-You can also:
-- Open issues
-- Submit pull requests
-- Suggest new ideas
+Serve un JDK 25 e l'SDK Android 37. `bash ./gradlew :app:assembleRelease`. La chiave di firma si legge da
+`~/.config/ortix-musica/signing.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`); senza, l'APK esce non firmato.
 
-**Translations:** Managed on [Hosted Weblate](https://hosted.weblate.org/projects/booming-music/).
+`app/libs/taglib-1.0.6-ortix1.aar` è già nel sorgente; `utils/taglib.sh CARTELLA` lo ricrea da Kyant0/taglib 1.0.6 e TagLib 2.2.1
+(servono NDK 30.0.16248370 e CMake 4.1.2).
 
-[![Translation Status](https://hosted.weblate.org/widget/booming-music/horizontal-auto.svg)](https://hosted.weblate.org/projects/booming-music/)
+Test: `bash ./gradlew :app:testDebugUnitTest`. Gli strumenti per le prove su emulatore sono in [prove/](prove).
 
-## 💖 Support Development
+## English
 
-Booming Music is an open-source project developed and maintained with passion in my spare time.
-If you enjoy the app and the free features it offers, please consider supporting me to help cover
-development costs and dedicate more time to new features.
+Ortix Musica is a fork of [BoomingMusic](https://github.com/mardous/BoomingMusic) 1.4.3 by Christians Martínez Alvarado (mardous). It adds a
+radio mode that shuffles a local folder without repeats, manual web radio addresses, Syncthing status, relative-path m3u playlists, and a
+confirmation before any music file is changed or deleted. No Google services, no tracking, and no network use until you turn it on. It is not
+the official version: please do not report its problems to the original author.
 
-Your support is greatly appreciated and keeps me motivated to continue improving Booming Music!
+## Licenza
 
-<div align="center">
+[GPL-3.0](LICENSE.txt), come l'originale. Senza alcuna garanzia.
 
-<a href="https://ko-fi.com/christiaam" target="_blank">
-<img src="https://storage.ko-fi.com/cdn/brandasset/v2/support_me_on_kofi_red.png" alt="Support me on Ko-fi" style="border: 0px; height: 40px;" />
-</a>
+Copyright © 2025-2026 Christians Martínez Alvarado, per BoomingMusic. Le modifiche di Ortix Musica sono del 2026, con la stessa licenza.
+Il codice nuovo sta in `it.ortix.musica`, quello originale in `com.mardous.booming`.
 
-</div>
+## Ortix (0.3.0, ORTIX-95)
 
-## 🔗 Useful Links
+Con Ortix 0.5.0 la schermata Syncthing mostra lo stato della cartella della musica senza chiave, e da lì si chiede di condividerla o di smettere. La conferma è in Ortix. Nessun permesso nuovo; il client (`it/ortix/centro/CentroOrtix.kt`) parla solo con un Ortix firmato con il certificato ufficiale. Icone per brano e widget usano ancora la chiave. Prove nel repo di Ortix, `docs/prove-ortix-95/`.
 
-- 🔐 **[Requested Permissions](https://github.com/mardous/BoomingMusic/wiki/Advanced-Info#-permissions)**  
-  What the app needs and why
+## Storico degli ascolti (0.4.0, ORTIX-101)
 
-- 🚘 **[Android Auto Setup](https://github.com/mardous/BoomingMusic/wiki/Advanced-Info#-android-auto-setup)**  
-  How to enable and troubleshoot
+Un brano conta dopo metà della durata, al massimo 4 minuti e almeno 30 secondi di musica suonata davvero; servono artista e titolo. Parlati e
+radio web no. Con la cronologia spenta nelle Impostazioni non si registra niente.
 
-- 🎧 **[Supported Formats](https://github.com/mardous/BoomingMusic/wiki/Advanced-Info#-supported-formats)**  
-  Compatible audio formats
-
-- ❓ **[FAQ](https://github.com/mardous/BoomingMusic/wiki/FAQ)**  
-  Common questions
-
-## 🙌 Credits
-
-Build upon the work of: [Retro Music Player](https://github.com/RetroMusicPlayer/RetroMusicPlayer). Also thanks to:
-
-- [Gramophone](https://github.com/FoedusProgramme/Gramophone)
-- [AutoEq](https://github.com/jaakkopasanen/AutoEq)
-- [LRCLib](https://lrclib.net/)
-- [Better Lyrics](https://better-lyrics.boidu.dev/)
-- [Lyrically API](https://lyrics.paxsenix.org/) (by [Alex](https://github.com/Paxsenix0))
-
-## ⚖️ License
-
-```
-GNU General Public License - Version 3
-
-Copyright (C) 2025-2026 Christians Martínez Alvarado
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.
-```
-
----
-
-<p align="center"><a href="#readme">⬆️ Back to top</a></p>
+Il codice sta in `it/ortix/musica/ascolti`. Formato degli eventi, unione fra dispositivi, accesso alle cartelle e soglia vengono da
+[Ortix Scrobbler](https://github.com/alanbimbati/ortix-scrobbler), fork di [Pano Scrobbler](https://github.com/kawaiiDango/pano-scrobbler) di
+kawaiiDango, GPL-3.0-or-later.

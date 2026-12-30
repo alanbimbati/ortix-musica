@@ -124,6 +124,15 @@ class HomeFragment : AbsMainActivityFragment(), IScrollHelper {
                         onSearchClick = {
                             findNavController().navigate(R.id.nav_search)
                         },
+                        onRadioClick = {
+                            findNavController().navigate(R.id.nav_radio)
+                        },
+                        onSyncClick = {
+                            findNavController().navigate(R.id.nav_syncthing)
+                        },
+                        onListensClick = {
+                            findNavController().navigate(R.id.nav_ascolti)
+                        },
                         onSettingsClick = {
                             findNavController().navigate(R.id.nav_settings)
                         },

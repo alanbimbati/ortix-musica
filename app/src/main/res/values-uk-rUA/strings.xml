@@ -856,7 +856,6 @@
     <string name="lastfm_login_username">Ім’я користувача</string>
     <string name="lastfm_login_password">Пароль</string>
     <string name="lastfm_login_toggle_password_visibility">Перемкнути видимість пароля</string>
-    <string name="listenbrainz_token_label">Токен користувача</string>
     <string name="error_lastfm_auth">Термін дії сеансу закінчився або облікові дані недійсні. Увійдіть знову.</string>
     <string name="error_lastfm_credentials">Ваші облікові дані недійсні. Перевірте їх і спробуйте ще раз.</string>
     <string name="error_lastfm_params">Неправильні параметри. Це може бути пов’язано з помилкою з нашого боку.</string>
@@ -864,8 +863,6 @@
     <string name="error_lastfm_rate_limit">Забагато запитів. Зачекайте трохи, перш ніж знову скробблити.</string>
     <string name="error_lastfm_generic">Сталася неочікувана помилка в роботі Last.fm. Спробуйте ще раз.</string>
     <string name="error_network_timeout">Час очікування з\'єднання вичерпано. Перевірте мережу та спробуйте ще раз.</string>
-    <string name="error_listenbrainz_generic">Сталася помилка в ListenBrainz.</string>
-    <string name="error_listenbrainz_invalid_token">Недійсний токен ListenBrainz.</string>
     <string name="sleep_timer_x_secs">%d с</string>
     <string name="github">GitHub</string>
     <string name="telegram_community">Спільнота Telegram</string>
@@ -892,13 +889,6 @@
     <string name="lastfm_now_playing_summary">Показувати трек, який ви слухаєте зараз, у своєму профілі Last.fm у режимі реального часу.</string>
     <string name="lastfm_biography_title">Завантажити біографії виконавців та альбомів</string>
     <string name="lastfm_biography_summary">Отримувати біографії виконавців та опис альбомів із Last.fm.</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
-    <string name="listenbrainz_login_title">Увійти до ListenBrainz</string>
-    <string name="listenbrainz_login_summary">Авторизуватися за допомогою вашого токена користувача, щоб увімкнути скробблінг та оновлення статусу прослуховування. Ви можете знайти свій токен у налаштуваннях профілю ListenBrainz.</string>
-    <string name="listenbrainz_scrobbling_title">Увімкнути скробблінг ListenBrainz</string>
-    <string name="listenbrainz_scrobbling_summary">Автоматично додавати прослухані треки до вашої історії прослуховувань у ListenBrainz.</string>
-    <string name="listenbrainz_now_playing_title">Оновити «Зараз грає» на ListenBrainz</string>
-    <string name="listenbrainz_now_playing_summary">Показувати трек, який ви зараз слухаєте, у своєму профілі ListenBrainz у режимі реального часу.</string>
     <string name="use_lrclib_provider_title">Використовувати провайдера LRCLib</string>
     <string name="use_lrclib_provider_summary">База текстів пісень, що наповнюється спільнотою.</string>
     <string name="use_betterlyrics_provider_title">Використовувати провайдера BetterLyrics</string>
@@ -995,7 +985,6 @@
     <string name="restore_from_backup">Відновити з резервної копії</string>
     <string name="restart_app_message">Застосунок перезапуститься для завершення процесу.</string>
     <string name="network_features_summary">Дозволяє скроблінг, а також завантаження обкладинок альбомів і текстів пісень.</string>
-    <string name="listenbrainz_toggle_token_visibility">Перемкнути видимість токенів</string>
     <string name="invalid_search_params">Не вдалося опрацювати параметри пошуку.</string>
     <string name="backup_restore_title">Резервне копіювання та відновлення</string>
     <string name="backup_restore_summary">Керування резервним копіюванням та відновленням даних застосунку.</string>

@@ -17,7 +17,6 @@
 
 package com.mardous.booming.data.remote.lastfm
 
-import com.mardous.booming.BuildConfig
 import com.mardous.booming.data.remote.lastfm.model.LastFmAlbum
 import com.mardous.booming.data.remote.lastfm.model.LastFmArtist
 import com.mardous.booming.data.remote.lastfm.model.LastFmError
@@ -158,7 +157,7 @@ class LastFmService(private val client: HttpClient) {
     companion object {
         private const val LASTFM_API_URL = "https://ws.audioscrobbler.com/2.0/"
 
-        private const val API_KEY = BuildConfig.LASTFM_API_KEY
-        private const val API_SECRET = BuildConfig.LASTFM_SECRET
+        private const val API_KEY = ""
+        private const val API_SECRET = ""
     }
 }

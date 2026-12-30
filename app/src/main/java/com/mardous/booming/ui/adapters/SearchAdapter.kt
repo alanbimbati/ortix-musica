@@ -17,6 +17,8 @@
 
 package com.mardous.booming.ui.adapters
 
+import com.mardous.booming.data.mapper.toSongs
+import it.ortix.musica.ui.SyncBadges
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
@@ -98,6 +100,7 @@ class SearchAdapter(
                 val album = dataSet[position] as Album
                 holder.title?.text = album.name.displayArtistName()
                 holder.text?.text = album.albumInfo()
+                SyncBadges.songs(holder.text, holder.itemView) { album.songs }
                 holder.image?.let {
                     it.transitionName = album.id.toString()
                     it.albumImage(album)
@@ -108,6 +111,7 @@ class SearchAdapter(
                 val artist = dataSet[position] as Artist
                 holder.title?.text = artist.displayName()
                 holder.text?.text = artist.artistInfo(holder.itemView.context)
+                SyncBadges.songs(holder.text, holder.itemView) { artist.songs }
                 holder.image?.let {
                     it.transitionName = if (artist.isAlbumArtist) artist.name else artist.id.toString()
                     it.artistImage(artist)
@@ -121,6 +125,7 @@ class SearchAdapter(
                 holder.menu?.isGone = isChecked
                 holder.title?.text = song.title
                 holder.text?.text = song.songInfo()
+                SyncBadges.song(holder.text, holder.itemView, song)
                 holder.image?.songImage(song)
             }
 
@@ -128,6 +133,7 @@ class SearchAdapter(
                 val playlist = dataSet[position] as PlaylistWithSongs
                 holder.title?.text = playlist.playlistEntity.playlistName
                 holder.text?.text = playlist.songCount.asNumberOfSongs(holder.itemView.context)
+                SyncBadges.songs(holder.text, holder.itemView) { playlist.songs.toSongs() }
                 holder.image?.playlistImage(playlist)
             }
 

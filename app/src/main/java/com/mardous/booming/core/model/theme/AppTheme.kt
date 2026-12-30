@@ -19,8 +19,6 @@ package com.mardous.booming.core.model.theme
 
 import android.content.Context
 import androidx.annotation.StyleRes
-import androidx.appcompat.view.ContextThemeWrapper
-import androidx.core.content.ContextCompat
 import com.google.android.material.color.DynamicColors
 import com.mardous.booming.R
 import com.mardous.booming.util.GeneralTheme
@@ -61,15 +59,8 @@ class AppTheme private constructor(
                         applyDynamicColors = true
                     )
                 }
-                if (context is ContextThemeWrapper) {
-                    return AppTheme(
-                        id = generalTheme,
-                        themeRes = themeMode.themeRes,
-                        applyDynamicColors = true,
-                        seedColor = ContextCompat.getColor(context, R.color.md_theme_primary)
-                    )
-                }
             }
+            // Colori Ortix esatti: rigenerarli da un colore di partenza li cambierebbe.
             return AppTheme(
                 id = generalTheme,
                 themeRes = themeMode.themeRes,

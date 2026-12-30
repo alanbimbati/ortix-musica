@@ -865,17 +865,7 @@
     <string name="connected_account_label">Verbundener Account:</string>
     <string name="login_action">Anmelden</string>
     <string name="logout_action">Abmelden</string>
-    <string name="listenbrainz_token_label">Benutzer-Token</string>
-    <string name="error_listenbrainz_generic">Ein ListenBrainz-Fehler ist aufgetreten.</string>
-    <string name="error_listenbrainz_invalid_token">Ungültiger ListenBrainz-Token.</string>
     <string name="sleep_timer_x_secs">%d Sekunden</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
-    <string name="listenbrainz_login_title">Bei ListenBrainz anmelden</string>
-    <string name="listenbrainz_scrobbling_title">ListenBrainz Scrobbling aktivieren</string>
-    <string name="listenbrainz_scrobbling_summary">Sende automatisch gespielte Tracks an deinen ListenBrainz Hörverlauf.</string>
-    <string name="listenbrainz_login_summary">Mit deinen Benutzer-Tiken authentifizieren, um Scrobbling zu ermöglichen und \"Now playing\" Updates zu erhalten. Deinen Token findest du in den Einstellungen deines ListenBrainz-Profils.</string>
-    <string name="listenbrainz_now_playing_title">Aktualisiere \"Now playing\" auf ListenBrainz</string>
-    <string name="listenbrainz_now_playing_summary">Zeigt in Echtzeit den aktuellen Titel auf deinem MusicBrainz-Profil.</string>
     <string name="auto_theme_name">Auto</string>
     <string name="use_lyrically_provider_title">Lyrically Anbieter nutzen</string>
     <string name="use_lyrically_provider_summary">Umfangreiche Lyrics-API mit Karaoke- und Mehr-Personen-Unterstützung.</string>
@@ -1006,7 +996,6 @@
     <string name="sync_autoeq_database">Synchronisiere AutoEq Datenbank</string>
     <string name="search_autoeq_placeholder">Suche Kopfhörer Modell</string>
     <string name="allow_lyrics_download_from">Download zulassen von:</string>
-    <string name="listenbrainz_toggle_token_visibility">Sichtbarkeit des Tokens umschalten</string>
     <string name="backup_restore_title">Backup und Wiederherstellung</string>
     <string name="backup_restore_summary">Verwalte App-Daten Backup und Wiederherstellung.</string>
     <string name="no_backup_folder_selected">Kein Backup-Ordner ausgewählt</string>

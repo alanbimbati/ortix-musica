@@ -144,54 +144,6 @@
     </PreferenceCategory>
 
     <PreferenceCategory
-        app:title="@string/headphones_header"
-        app:layout="@layout/preference_category_title">
-
-        <SwitchPreferenceCompat
-            app:icon="@drawable/ic_headphones_24dp"
-            app:title="@string/resume_on_connect_title"
-            app:summary="@string/resume_on_connect_summary"
-            app:defaultValue="false"
-            app:layout="@layout/list_item_view"
-            app:widgetLayout="@layout/preference_switch"
-            app:key="resume_on_connect"/>
-
-        <SwitchPreferenceCompat
-            app:iconSpaceReserved="true"
-            app:title="@string/pause_on_disconnect_title"
-            app:summary="@string/pause_on_disconnect_summary"
-            app:defaultValue="true"
-            app:layout="@layout/list_item_view"
-            app:widgetLayout="@layout/preference_switch"
-            app:key="pause_on_disconnect"/>
-
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        app:title="@string/bluetooth_header"
-        app:layout="@layout/preference_category_title">
-
-        <SwitchPreferenceCompat
-            app:icon="@drawable/ic_media_bluetooth_on_24dp"
-            app:title="@string/resume_on_bluetooth_connect_title"
-            app:summary="@string/resume_on_bluetooth_connect_summary"
-            app:defaultValue="false"
-            app:layout="@layout/list_item_view"
-            app:widgetLayout="@layout/preference_switch"
-            app:key="resume_on_bluetooth_connect"/>
-
-        <SwitchPreferenceCompat
-            app:iconSpaceReserved="true"
-            app:title="@string/pause_on_bluetooth_disconnect_title"
-            app:summary="@string/pause_on_bluetooth_disconnect_summary"
-            app:defaultValue="true"
-            app:layout="@layout/list_item_view"
-            app:widgetLayout="@layout/preference_switch"
-            app:key="pause_on_bluetooth_disconnect"/>
-
-    </PreferenceCategory>
-
-    <PreferenceCategory
         app:title="@string/audio_focus_header"
         app:layout="@layout/preference_category_title">
 

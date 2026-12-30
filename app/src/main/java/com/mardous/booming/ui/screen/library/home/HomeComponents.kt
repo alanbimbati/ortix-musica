@@ -17,6 +17,7 @@
 
 package com.mardous.booming.ui.screen.library.home
 
+import it.ortix.musica.ui.SyncBadge
 import android.content.res.Configuration
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateDpAsState
@@ -95,6 +96,7 @@ private val HORIZONTAL_GRID_HEIGHT = 154.dp
 @Composable
 fun HomeTopActions(
     onActionClick: (ContentType) -> Unit,
+    onRadioClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -120,6 +122,12 @@ fun HomeTopActions(
             onClick = { onActionClick(ContentType.History) },
             modifier = Modifier.weight(.33f)
         )
+        HomeActionButton(
+            text = stringResource(R.string.radio_title),
+            icon = painterResource(R.drawable.ic_radio_24dp),
+            onClick = onRadioClick,
+            modifier = Modifier.weight(.33f)
+        )
     }
 }
 
@@ -142,7 +150,7 @@ private fun HomeActionButton(
 
     Box(
         modifier = modifier
-            .padding(horizontal = 8.dp)
+            .padding(horizontal = 4.dp)
             .clickable(
                 onClick = onClick,
                 interactionSource = interactionSource,
@@ -376,13 +384,20 @@ private fun AlbumCarouselItem(
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
                                 )
-                                Text(
-                                    text = album.artistName,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = Color.White.copy(alpha = 0.8f),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    // Sopra una copertina conta la forma: il colore potrebbe non leggersi.
+                                    SyncBadge(album.songs, tint = Color.White)
+                                    Text(
+                                        text = album.artistName,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = Color.White.copy(alpha = 0.8f),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                             }
                             FilledIconButton(onClick = onPlayClick) {
                                 Icon(
@@ -648,12 +663,18 @@ private fun HorizontalGridItem(
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1
                 )
-                Text(
-                    text = song.displayArtistName(),
-                    style = MaterialTheme.typography.bodySmall,
-                    overflow = TextOverflow.Ellipsis,
-                    maxLines = 1
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    SyncBadge(remember(song.data) { listOf(song) })
+                    Text(
+                        text = song.displayArtistName(),
+                        style = MaterialTheme.typography.bodySmall,
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 1
+                    )
+                }
             }
         }
     }

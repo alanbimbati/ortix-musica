@@ -1,5 +1,7 @@
 package com.mardous.booming.core.appwidgets
 
+import it.ortix.musica.widget.SyncWidget
+import it.ortix.musica.sync.Headline
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
@@ -94,8 +96,8 @@ object WidgetUpdater {
         withContext(Dispatchers.IO) {
             publishTo(context, targets) { persisted ->
                 // Keep the last known timeline until the player reports a duration.
-                if (state.durationMs > 0L) state
-                else state.copy(positionMs = persisted.positionMs, durationMs = persisted.durationMs)
+                if (state.durationMs > 0L) state.copy(sync = persisted.sync)
+                else state.copy(positionMs = persisted.positionMs, durationMs = persisted.durationMs, sync = persisted.sync)
             }
         }
     }
@@ -104,6 +106,11 @@ object WidgetUpdater {
         publish(context, requires = WidgetData.Progress) {
             it.copy(positionMs = positionMs, durationMs = durationMs)
         }
+
+    /** Solo ad app aperta: nessun widget chiede mai qualcosa a Syncthing. Si salva anche senza widget, per quello che verrà aggiunto dopo. */
+    suspend fun pushSync(context: Context, sync: Headline) = withContext(Dispatchers.IO) {
+        publishTo(context, placed(context).filter { it.widget is SyncWidget }, always = true) { it.copy(sync = sync) }
+    }
 
     /** shuffle or repeat button must not wait for a snapshot */
     suspend fun pushModes(context: Context, shuffleMode: Boolean, repeatMode: Int) =
@@ -114,15 +121,16 @@ object WidgetUpdater {
         requires: WidgetData? = null,
         transform: suspend (PlaybackState) -> PlaybackState
     ) = withContext(Dispatchers.IO) {
-        publishTo(context, placed(context).filter { requires == null || requires in it.needs }, transform)
+        publishTo(context, placed(context).filter { requires == null || requires in it.needs }, transform = transform)
     }
 
     private suspend fun publishTo(
         context: Context,
         targets: List<Placed>,
+        always: Boolean = false,
         transform: suspend (PlaybackState) -> PlaybackState
     ) {
-        if (targets.isEmpty()) return
+        if (targets.isEmpty() && !always) return
         try {
             var changed = false
             PlaybackStateDefinition.getDataStore(context, "").updateData { persisted ->

@@ -39,13 +39,13 @@ sealed class NetworkFeature(
 
     sealed class Images(preferenceKey: String, isOnByDefault: Boolean) :
         NetworkFeature(preferenceKey, isOnByDefault) {
-        object Artists : Images(ALLOW_ONLINE_ARTIST_IMAGES_KEY, true)
+        object Artists : Images(ALLOW_ONLINE_ARTIST_IMAGES_KEY, false)
         object Albums : Images(ALLOW_ONLINE_ALBUM_COVERS_KEY, false)
     }
 
     sealed class Lyrics(preferenceKey: String, isOnByDefault: Boolean) :
         NetworkFeature(preferenceKey, isOnByDefault) {
-        object LRCLib : Lyrics(LRCLIB_ENABLED_KEY, true)
+        object LRCLib : Lyrics(LRCLIB_ENABLED_KEY, false)
         object BetterLyrics : Lyrics(BETTERLYRICS_ENABLED_KEY, false)
         object Lyrically : Lyrics(LYRICALLY_ENABLED_KEY, false) {
             override val isAvailableForCurrentPolicy: Boolean
@@ -57,15 +57,9 @@ sealed class NetworkFeature(
         NetworkFeature(preferenceKey, isOnByDefault) {
         object Scrobbling : Lastfm(LASTFM_SCROBBLING_ENABLED_KEY, false)
         object NowPlaying : Lastfm(LASTFM_NOW_PLAYING_ENABLED_KEY, false)
-        object Biographies : Lastfm(LASTFM_INFO_ENABLED_KEY, true)
+        object Biographies : Lastfm(LASTFM_INFO_ENABLED_KEY, false)
         override val isAvailableForCurrentPolicy: Boolean
             get() = boolResource(R.bool.enable_lastfm_integration)
-    }
-
-    sealed class ListenBrainz(preferenceKey: String, isOnByDefault: Boolean) :
-        NetworkFeature(preferenceKey, isOnByDefault) {
-        object Scrobbling : ListenBrainz(LISTENBRAINZ_SCROBBLING_ENABLED_KEY, false)
-        object NowPlaying : ListenBrainz(LISTENBRAINZ_NOW_PLAYING_ENABLED_KEY, false)
     }
 
     data object Updater : NetworkFeature(UPDATE_SEARCH_MODE_KEY, false) {
@@ -102,9 +96,10 @@ sealed class NetworkFeature(
         const val LASTFM_SCROBBLING_ENABLED_KEY = "lastfm_scrobbling_enabled"
         const val LASTFM_NOW_PLAYING_ENABLED_KEY = "lastfm_now_playing_enabled"
         const val LASTFM_INFO_ENABLED_KEY = "lastfm_info_enabled"
-        const val LISTENBRAINZ_SCROBBLING_ENABLED_KEY = "listenbrainz_scrobbling_enabled"
-        const val LISTENBRAINZ_NOW_PLAYING_ENABLED_KEY = "listenbrainz_now_playing_enabled"
         const val UPDATE_SEARCH_MODE_KEY = "update_search_mode"
+
+        /** L'interruttore generale: spento finché non lo accende chi usa l'app. */
+        fun isAllowed(): Boolean = get<SharedPreferences>().getBoolean(NETWORK_FEATURES_KEY, false)
 
         fun isOnline(ignoreWifiSetting: Boolean = false): Boolean {
             val context = get<Context>()

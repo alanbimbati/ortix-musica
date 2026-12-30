@@ -53,6 +53,7 @@
         <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme</item>
         <item name="popupMenuBackground">@drawable/popupmenu_background</item>
         <item name="popupMenuStyle">@style/MaterialPopupMenuStyle</item>
+        <item name="actionBarPopupTheme">@style/OrtixPopupTheme</item>
         <item name="popupWindowStyle">@style/MaterialPopupMenuStyle</item>
         <item name="materialButtonStyle">@style/Widget.Booming.Expressive.Button</item>
         <item name="materialButtonTonalStyle">@style/Widget.Booming.Expressive.Button.Tonal</item>
@@ -111,6 +112,7 @@
         <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme</item>
         <item name="popupMenuBackground">@drawable/popupmenu_background</item>
         <item name="popupMenuStyle">@style/MaterialPopupMenuStyle</item>
+        <item name="actionBarPopupTheme">@style/OrtixPopupTheme</item>
         <item name="popupWindowStyle">@style/MaterialPopupMenuStyle</item>
         <item name="materialButtonStyle">@style/Widget.Booming.Expressive.Button</item>
         <item name="materialButtonTonalStyle">@style/Widget.Booming.Expressive.Button.Tonal</item>
@@ -169,6 +171,7 @@
         <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme</item>
         <item name="popupMenuBackground">@drawable/popupmenu_background</item>
         <item name="popupMenuStyle">@style/MaterialPopupMenuStyle</item>
+        <item name="actionBarPopupTheme">@style/OrtixPopupTheme</item>
         <item name="popupWindowStyle">@style/MaterialPopupMenuStyle</item>
         <item name="materialButtonStyle">@style/Widget.Booming.Expressive.Button</item>
         <item name="materialButtonTonalStyle">@style/Widget.Booming.Expressive.Button.Tonal</item>
@@ -187,6 +190,9 @@
         <item name="android:popupBackground">@drawable/popupmenu_background</item>
     </style>
 
+    <!-- Di suo il menu della barra di selezione usa la tavolozza lilla di Material: vuoto, prende i colori dell'app. -->
+    <style name="OrtixPopupTheme" parent="" />
+
     <style name="AlertDialogTheme" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
         <item name="dialogCornerRadius">@dimen/m3_dialog_corner_size</item>
         <item name="colorBackgroundFloating">?colorSurfaceContainerHigh</item>
@@ -203,9 +209,7 @@
         <item name="bottomSheetStyle">@style/ModalBottomSheetStyle.EdgeToEdge</item>
     </style>
 
-    <style name="Theme.AppWidget" parent="Theme.Material3Expressive.DynamicColors.DayNight">
-        <item name="colorSurface">@android:color/white</item>
-    </style>
+    <style name="Theme.AppWidget" parent="Base.Theme.Booming.Adaptive"/>
 
     <style name="CustomFontThemeOverlay">
         <item name="fontFamily">@font/googlesansflex</item>
@@ -219,14 +223,14 @@
              - Notification icon badge tinting
              - Overview “now playing” icon tinting
          -->
-        <item name="colorPrimaryDark">#0C222F</item>
+        <item name="colorPrimaryDark">#0B2A06</item>
 
         <!-- colorSecondary is used in Android Auto for:
              - Spinner
              - progress bar
              - floating action button background (Play/Pause in media apps)
          -->
-        <item name="colorSecondary">#2D8CEF</item>
+        <item name="colorSecondary">#2E7D23</item>
     </style>
 
 </resources>

@@ -241,7 +241,6 @@
     <string name="images_title">Ôbrŏzy</string>
     <string name="lastfm_title">Last.fm</string>
     <string name="widget_action_repeat">Powtōrz</string>
-    <string name="listenbrainz_title">ListenBrainz</string>
     <string name="auto_theme_name">Auto</string>
     <string name="selected">Ôbrane</string>
     <string name="unlabeled">Niyôznaczōne</string>
@@ -305,7 +304,6 @@
     <string name="login_action">Zaloguj</string>
     <string name="connected_account_label">Połōnczōne konto:</string>
     <string name="action_hide_lyrics">Skryj tekst śpiywki</string>
-    <string name="listenbrainz_token_label">Token użytkownika</string>
     <string name="sleep_timer_x_mins">%d min</string>
     <string name="sleep_timer_x_secs">%d s</string>
     <string name="sleep_timer_15_mins">15 minut</string>

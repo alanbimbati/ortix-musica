@@ -17,6 +17,7 @@
 
 package com.mardous.booming.ui.screen.queue
 
+import it.ortix.musica.ui.SyncBadge
 import android.annotation.SuppressLint
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
@@ -115,6 +116,7 @@ fun QueueScreen(
     onDeleteSongClick: (Song) -> Unit,
     onShareClick: (Song) -> Unit,
     onDetailsClick: (Song) -> Unit,
+    onSyncClick: (Song) -> Unit,
     playerViewModel: PlayerViewModel = koinActivityViewModel()
 ) {
     val context = LocalContext.current
@@ -435,13 +437,19 @@ fun QueueScreen(
                                             maxLines = 1
                                         )
 
-                                        Text(
-                                            text = song.songInfo(),
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            color = contentColor.copy(alpha = 0.8f),
-                                            overflow = TextOverflow.Ellipsis,
-                                            maxLines = 1
-                                        )
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            SyncBadge(remember(song.data) { listOf(song) })
+                                            Text(
+                                                text = song.songInfo(),
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = contentColor.copy(alpha = 0.8f),
+                                                overflow = TextOverflow.Ellipsis,
+                                                maxLines = 1
+                                            )
+                                        }
                                     }
 
                                     Spacer(Modifier.width(8.dp))
@@ -493,6 +501,9 @@ fun QueueScreen(
                                         onDeleteFromDeviceClick = {
                                             onDeleteSongClick(song)
                                         },
+                                        onSyncClick = {
+                                            onSyncClick(song)
+                                        },
                                         onDetailsClick = {
                                             onDetailsClick(song)
                                         }
@@ -542,6 +553,7 @@ private fun QueueItemMenu(
     onAddToPlaylistClick: () -> Unit,
     onShareClick: () -> Unit,
     onDeleteFromDeviceClick: () -> Unit,
+    onSyncClick: () -> Unit,
     onDetailsClick: () -> Unit
 ) {
     OverflowMenu(
@@ -577,6 +589,11 @@ private fun QueueItemMenu(
                 icon = painterResource(R.drawable.ic_delete_24dp),
                 text = stringResource(R.string.action_delete_from_device),
                 onClick = onDeleteFromDeviceClick
+            ),
+            MenuItem.Button.DropDown(
+                icon = painterResource(R.drawable.ic_sync_24dp),
+                text = stringResource(R.string.sy_title),
+                onClick = onSyncClick
             ),
             MenuItem.Button.DropDown(
                 icon = painterResource(R.drawable.ic_info_24dp),

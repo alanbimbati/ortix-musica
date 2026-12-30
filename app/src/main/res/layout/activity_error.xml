@@ -70,7 +70,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
         android:contentDescription="@string/uncaught_error_github"
-        app:icon="@drawable/ic_github_circle_24dp"
+        app:icon="@drawable/ic_copy_24dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
