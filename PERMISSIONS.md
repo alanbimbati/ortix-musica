@@ -22,4 +22,7 @@ L'app dichiara anche i nomi dei pacchetti di Syncthing, per sapere se è install
 
 Lo storico degli ascolti non chiede permessi: la cartella la scegli tu con il selettore di Android, o la assegna Ortix con la tua conferma.
 
+**Ascolti delle altre app** (dalla 0.6.0, spenti all’inizio): se li accendi, Android chiede l’accesso alle notifiche, che serve a vedere che cosa
+stanno suonando le app che scegli. Le notifiche non vengono lette e niente va in rete; spegnendoli il servizio viene disattivato.
+
 Per modificare o eliminare un file musicale, da Android 11 in poi, Android chiede conferma ogni volta, dopo quella dell'app.
