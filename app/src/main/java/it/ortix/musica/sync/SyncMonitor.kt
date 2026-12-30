@@ -127,6 +127,19 @@ class SyncMonitor(
         try { s.song(file).also { results[path] = it; redraw.trySend(Unit) } } catch (_: IOException) { news.trySend(Unit); results[path] ?: blind(path) }
     }
 
+    /** Lo stato, letto adesso, di una cartella fuori dalla libreria. */
+    suspend fun folder(folder: MusicFolder): FolderSync = withContext(Dispatchers.IO) {
+        fun off(e: Exception) = FolderSync(folder, Syncthing.failed(folder.signals, e))
+        val s = source.takeIf { ready }
+        when {
+            s != null -> try { s.folder(folder) } catch (e: IOException) { off(e) }
+            _overview.value.link == LinkState.NO_KEY -> FolderSync(folder, Syncthing.check(folder.signals, folder.path, folder.files, null))
+            _overview.value.link == LinkState.WRONG_KEY -> off(WrongKey())
+            _overview.value.link == LinkState.NEW_CERTIFICATE -> off(NewCertificate())
+            else -> off(IOException())
+        }
+    }
+
     /** Da tenere attivo solo mentre l'app è sullo schermo. Finisce quando viene annullato, e allora non resta nessuna connessione. */
     suspend fun watch(): Unit = coroutineScope {
         // Dopo una pausa lunga una vecchia spunta non deve comparire nemmeno per un istante.

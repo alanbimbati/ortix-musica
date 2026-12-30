@@ -1,5 +1,6 @@
 package com.mardous.booming.ui.component.views
 
+import android.os.Build
 import android.content.Context
 import android.content.res.TypedArray
 import android.graphics.Color
@@ -54,10 +55,11 @@ class MusicSlider @JvmOverloads constructor(
 
     var valueFrom: Int
         set(valueFrom) {
-            seekBar?.min = valueFrom
+            // Ortix Musica: su Android 7.1 il minimo è sempre zero, e l'app non ne usa altri
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) seekBar?.min = valueFrom
             slider?.valueFrom = valueFrom.toFloat()
         }
-        get() = seekBar?.min ?: slider?.valueFrom?.toInt() ?: 0
+        get() = seekBar?.let { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) it.min else 0 } ?: slider?.valueFrom?.toInt() ?: 0
 
     var valueTo: Int
         set(valueTo) {

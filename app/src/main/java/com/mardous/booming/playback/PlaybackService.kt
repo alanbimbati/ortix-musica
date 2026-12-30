@@ -1104,6 +1104,8 @@ class PlaybackService :
     }
 
     private fun createNotificationChannel() {
+        // Ortix Musica: i canali sono di Android 8
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         var notificationChannel = nm.getNotificationChannel(CHANNEL_ID)
         if (notificationChannel == null) {
             notificationChannel = NotificationChannel(

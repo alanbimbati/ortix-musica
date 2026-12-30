@@ -80,7 +80,7 @@
     <string name="as_folder_refused">Android non ha dato accesso a quella cartella</string>
     <string name="as_device_name">Nome di questo dispositivo</string>
     <string name="as_save_name">Salva il nome</string>
-    <string name="as_import_help">Porta qui gli ascolti di Ortix Scrobbler: scegli la sua cartella (file ortix-….jsonl) o i file CSV o JSONL di «Scrobble su file». Prima vedi che cosa cambia. I file scelti vengono solo letti.</string>
+    <string name="as_import_help">Oppure scegli tu i file: quelli ortix-….jsonl, o i CSV e JSONL di «Scrobble su file». Prima vedi che cosa cambia. I file scelti vengono solo letti.</string>
     <string name="as_import_files">Scegli i file</string>
     <string name="as_import_folder">Scegli una cartella</string>
     <string name="as_reading">Lettura in corso…</string>
@@ -98,7 +98,7 @@
     <string name="as_export">Esporta lo storico</string>
     <string name="as_exported">Storico esportato</string>
     <string name="as_export_failed">Non riesco a scrivere il file</string>
-    <string name="as_limits">L’app registra solo ciò che suona lei. Gli ascolti fatti con altre app, i servizi online e il backup delle impostazioni non comprendono lo storico: per conservarlo usa la cartella o l’esportazione.</string>
+    <string name="as_limits">I servizi online non ci sono, e il backup delle impostazioni non comprende lo storico: per conservarlo usa la cartella o l’esportazione.</string>
     <plurals name="as_listens">
         <item quantity="one">%d ascolto</item>
         <item quantity="other">%d ascolti</item>
@@ -348,19 +348,32 @@
         <item quantity="many">%1$d brani su %2$d</item>
         <item quantity="other">%1$d brani su %2$d</item>
     </plurals>
-    <string name="ox_title">Ortix</string>
-    <string name="ox_updated">Aggiornata</string>
-    <string name="ox_syncing">In sincronizzazione</string>
-    <string name="ox_waiting">In attesa</string>
-    <string name="ox_shared">Condivisa, nessuna conferma adesso</string>
+    <string name="ox_updated">✓ Sincronizzata</string>
+    <string name="ox_syncing">Sincronizzazione in corso</string>
+    <string name="ox_waiting">Sincronizzazione in attesa</string>
+    <string name="ox_shared">Condivisa · in attesa</string>
     <string name="ox_off">Sincronizzazione spenta</string>
-    <string name="ox_problem">Problema</string>
+    <string name="ox_problem">Problema con la sincronizzazione</string>
     <string name="ox_not_shared">Non condivisa</string>
     <string name="ox_share">Condividi con Ortix</string>
     <string name="ox_revoke">Smetti di condividere</string>
-    <string name="ox_peer_updated">aggiornato</string>
+    <string name="ox_peer_updated">allineato adesso</string>
     <string name="ox_peer_off">non collegato</string>
-    <string name="ox_update_app">Aggiorna Ortix per condividere da qui</string>
+    <string name="ox_peer_on">collegato, non ancora allineato</string>
+    <string name="ox_sync">Sincronizzazione</string>
+    <string name="ox_no_folder">Nessuna cartella</string>
+    <string name="ox_not_linked">Non collegata</string>
+    <string name="ox_ignored">Esclusa dalla sincronizzazione</string>
+    <string name="ox_unknown">Stato non disponibile</string>
+    <string name="ox_silent">Ortix non risponde. Aprilo una volta e torna qui; se non basta, aggiornalo.</string>
+    <string name="ox_old">Aggiorna Ortix per vedere lo stato di più cartelle.</string>
+    <string name="ox_open_failed">Non sono riuscito ad aprire Ortix. Aprilo e riprova.</string>
+    <string name="ox_not_backup">Non è una copia di sicurezza: quello che elimini qui sparisce anche di là.</string>
+    <string name="ox_conflict">%1$s ↔ %2$s</string>
+    <plurals name="ox_conflicts">
+        <item quantity="one">%d conflitto</item>
+        <item quantity="other">%d conflitti</item>
+    </plurals>
     <string name="ox_missing_title">Installa Ortix, l’app di base</string>
     <string name="ox_missing">Ortix ha Syncthing già dentro: tiene uguale la musica sui tuoi dispositivi, e qui ne vedi lo stato senza chiavi. La musica si ascolta anche senza.</string>
     <string name="ox_get">Scarica Ortix</string>
@@ -388,4 +401,38 @@
     <string name="ox_library_summary">Filtri, ordinamento e copertine</string>
     <string name="ox_look_title">Altro aspetto</string>
     <string name="ox_look_summary">Carattere, barra e schede</string>
+
+    <!-- Ascolti delle altre app e passaggio da Ortix Scrobbler (0.6.0) -->
+    <string name="oa_tab">Altre app</string>
+    <string name="oa_service">Ortix Musica, ascolti delle altre app</string>
+    <string name="oa_switch">Registra anche ciò che suonano le altre app</string>
+    <string name="oa_help">Con la stessa regola: metà del brano o 4 minuti, una volta sola. Resta tutto nello storico, sul telefono: niente viene inviato.</string>
+    <string name="oa_history_off">La cronologia è spenta nelle Impostazioni: non si registra niente.</string>
+    <string name="oa_not_allowed">Manca l’accesso alle notifiche</string>
+    <string name="oa_allow">Dai l’accesso</string>
+    <string name="oa_restricted">Se Android dice che l’impostazione è limitata: apri le informazioni sull’app, tocca i tre puntini in alto, «Consenti impostazioni con restrizioni», poi torna qui.</string>
+    <string name="oa_app_info">Informazioni sull’app</string>
+    <string name="oa_listening">In ascolto</string>
+    <string name="oa_not_started">Android non ha ancora avviato l’ascolto</string>
+    <string name="oa_not_started_help">Di solito bastano pochi secondi. Se non parte, togli e ridai l’accesso; su alcuni telefoni va permesso l’avvio automatico dell’app.</string>
+    <string name="oa_only_chosen">Solo quelle scelte</string>
+    <string name="oa_all_but">Tutte tranne le escluse</string>
+    <string name="oa_list_chosen">App da registrare</string>
+    <string name="oa_list_all">App registrate: spegni quelle da escludere</string>
+    <string name="oa_none_chosen">Nessuna app scelta: per ora non si registra niente.</string>
+    <string name="oa_missing">Manca un’app? Falla suonare: compare qui da sola. Servono artista e titolo.</string>
+    <string name="oa_no_screen">Questo telefono non ha la schermata dell’accesso alle notifiche</string>
+    <string name="oa_ask_title">Ascoltare le altre app?</string>
+    <string name="oa_ask">Per sapere che cosa suona un’altra app, Android chiede l’accesso alle notifiche. È un permesso ampio: Ortix Musica usa solo artista, titolo, album e durata di ciò che suona, e non legge le notifiche. Poi scegli tu quali app registrare. Si spegne da qui quando vuoi.</string>
+    <string name="oa_go_on">Continua</string>
+    <string name="sc_title">Passa da Ortix Scrobbler</string>
+    <string name="sc_steps">1. In Scrobbler premi «Sincronizza ora» se usi la sua cartella.\n2. Qui scegli quella cartella, di solito Ortix/Scrobbler, e guarda l’anteprima.\n3. In «Altre app» accendi gli ascolti e scegli le app.\n4. Togli l’accesso a Scrobbler, così non si conta due volte.</string>
+    <string name="sc_choose">Scegli la cartella</string>
+    <string name="sc_again">Importa di nuovo</string>
+    <string name="sc_repeat">Si può ripetere: entra solo ciò che manca, e lo stesso ascolto visto da tutte e due conta una volta.</string>
+    <string name="sc_nothing_new">Niente di nuovo: c’è già tutto.</string>
+    <string name="sc_nothing_here">In questa cartella non c’è uno storico di Ortix Scrobbler.</string>
+    <string name="sc_active_title">Ortix Scrobbler è ancora acceso</string>
+    <string name="sc_active">Ora ci pensa Ortix Musica. Importa il suo storico da «Importa», poi togligli l’accesso alle notifiche: con tutti e due accesi ogni ascolto si annota due volte.</string>
+    <string name="sc_turn_off">Togli l’accesso a Scrobbler</string>
 </resources>

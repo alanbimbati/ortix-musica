@@ -32,7 +32,7 @@ class Ascolti private constructor(private val context: Context) {
     /** Com'è andata l'ultima volta che si è usata la cartella. [error] null se è andata bene. */
     data class FolderState(val at: Long = 0, val error: String? = null, val pending: Int = 0, val badLines: Int = 0)
 
-    private val prefs = context.getSharedPreferences("ortix_ascolti", Context.MODE_PRIVATE)
+    internal val prefs = context.getSharedPreferences("ortix_ascolti", Context.MODE_PRIVATE)
     private val worker = Executors.newSingleThreadScheduledExecutor { Thread(it, "ortix-ascolti") }
 
     /** Fuori dai backup: un identificativo ripristinato altrove vorrebbe dire due scrittori per lo stesso file. */
@@ -46,45 +46,73 @@ class Ascolti private constructor(private val context: Context) {
     @Volatile var state = FolderState()
         private set
 
-    private val tracker by lazy {
-        ListenTracker(
-            saved = prefs.getString(SAVED, null)?.let { runCatching { Json.decodeFromString<Listening>(it) }.getOrNull() },
-            wall = System::currentTimeMillis,
-            save = { l -> prefs.edit { if (l == null) remove(SAVED) else putString(SAVED, Json.encodeToString(Listening.serializer(), l)) } },
-            record = ::record,
-        )
+    private val player = Session(SAVED, null)
+
+    /**
+     * Chi suona: il lettore di Musica, o la sessione di un'altra app. Ognuna ha il suo conto e la sua sveglia.
+     * Tutto gira sul thread dell'archivio.
+     */
+    inner class Session internal constructor(private val savedKey: String, private val app: String?) {
+        private val tracker by lazy {
+            ListenTracker(
+                saved = prefs.getString(savedKey, null)?.let { runCatching { json.decodeFromString<Listening>(it) }.getOrNull() },
+                wall = System::currentTimeMillis,
+                save = { l -> prefs.edit { if (l == null) remove(savedKey) else putString(savedKey, json.encodeToString(Listening.serializer(), l)) } },
+                record = { record(it.copy(app = app)) },
+            )
+        }
+        private var timer: ScheduledFuture<*>? = null
+        private var closed = false
+
+        fun run(action: ListenTracker.(Long) -> Unit) {
+            val at = SystemClock.elapsedRealtime()
+            worker.execute {
+                if (closed) return@execute
+                safely { tracker.action(at) }
+                schedule()
+            }
+        }
+
+        private fun schedule() {
+            timer?.cancel(false)
+            val remaining = tracker.remaining() ?: return
+            // Ogni pochi secondi si salva a che punto si è: se il sistema chiude l'app si riparte da lì.
+            timer = worker.schedule({
+                safely { tracker.tick(SystemClock.elapsedRealtime()) }
+                schedule()
+            }, remaining.coerceIn(200, TICK), TimeUnit.MILLISECONDS)
+        }
+
+        /** Con [forget] un'app esclusa non lascia nemmeno l'ascolto a metà. */
+        fun close(forget: Boolean) {
+            val at = SystemClock.elapsedRealtime()
+            worker.execute {
+                if (closed) return@execute
+                closed = true
+                timer?.cancel(false)
+                if (forget) prefs.edit { remove(savedKey) } else safely { tracker.tick(at) }
+            }
+        }
     }
-    private var timer: ScheduledFuture<*>? = null
+
+    /** La sessione di un'altra app. Un ascolto a metà si riprende anche se il servizio era stato chiuso. */
+    fun session(app: String) = Session("$SAVED:$app", app)
 
     private fun record(listen: NewListen) {
         // Chi ha spento la cronologia non vuole che si tenga traccia.
         if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(ENABLE_HISTORY, true)) return
-        if (store.record(listen)) worker.execute(::syncNow)
+        if (store.record(listen)) {
+            // Chi ha lo storico aperto vede l'ascolto subito, anche senza una cartella.
+            _changes.value++
+            worker.execute(::syncNow)
+        }
     }
 
     // il lettore
 
-    private fun player(action: ListenTracker.(Long) -> Unit) {
-        val at = SystemClock.elapsedRealtime()
-        worker.execute {
-            safely { tracker.action(at) }
-            schedule()
-        }
-    }
-
-    fun onTrack(track: Track?, positionMs: Long, repeat: Boolean) = player { track(track, positionMs, repeat, it) }
-    fun onPlaying(playing: Boolean, positionMs: Long) = player { playing(playing, positionMs, it) }
-    fun onSeek(positionMs: Long) = player { seek(positionMs, it) }
-
-    private fun schedule() {
-        timer?.cancel(false)
-        val remaining = tracker.remaining() ?: return
-        // Ogni pochi secondi si salva a che punto si è: se il sistema chiude l'app si riparte da lì.
-        timer = worker.schedule({
-            safely { tracker.tick(SystemClock.elapsedRealtime()) }
-            schedule()
-        }, remaining.coerceIn(200, TICK), TimeUnit.MILLISECONDS)
-    }
+    fun onTrack(track: Track?, positionMs: Long, repeat: Boolean) = player.run { track(track, positionMs, repeat, it) }
+    fun onPlaying(playing: Boolean, positionMs: Long) = player.run { playing(playing, positionMs, it) }
+    fun onSeek(positionMs: Long) = player.run { seek(positionMs, it) }
 
     private fun safely(block: () -> Unit) {
         try {
@@ -168,6 +196,7 @@ class Ascolti private constructor(private val context: Context) {
         /** Dentro la cartella che Ortix assegna alla musica. */
         const val SUBFOLDER = "Ascolti"
         private const val SAVED = "in_corso"
+        private val json = Json { ignoreUnknownKeys = true }
         private const val TICK = 5_000L
         private const val TAG = "Ascolti"
 

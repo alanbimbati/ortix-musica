@@ -4,7 +4,7 @@ plugins { alias(libs.plugins.android.library) }
 android {
     namespace = "de.danoeh.antennapod.storage.preferences"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
-    defaultConfig { minSdk = 26 }
+    defaultConfig { minSdk = 25 }
     buildFeatures { buildConfig = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21

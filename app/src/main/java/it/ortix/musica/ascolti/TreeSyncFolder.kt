@@ -10,8 +10,8 @@ import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
 
-/** Una cartella data dal selettore di Android o da Ortix. [sub] è una sottocartella, creata se manca. */
-class TreeSyncFolder(private val resolver: ContentResolver, private val tree: Uri, private val sub: String? = null) : SyncFolder {
+/** Una cartella data dal selettore di Android o da Ortix. [sub] è una sottocartella, creata se manca, salvo con [readOnly]. */
+class TreeSyncFolder(private val resolver: ContentResolver, private val tree: Uri, private val sub: String? = null, private val readOnly: Boolean = false) : SyncFolder {
     private val rootId = DocumentsContract.getTreeDocumentId(tree)
     private var dirId: String? = null
     private val ids = mutableMapOf<String, String>()
@@ -47,6 +47,7 @@ class TreeSyncFolder(private val resolver: ContentResolver, private val tree: Ur
         dirId?.let { return it }
         val name = sub ?: return rootId
         val found = children(rootId).firstOrNull { it.dir && it.name == name }?.id
+            ?: (if (readOnly) throw IOException("La cartella $name non c'è") else null)
             ?: DocumentsContract.createDocument(resolver, uri(rootId), Document.MIME_TYPE_DIR, name)
                 ?.let { DocumentsContract.getDocumentId(it) }
             ?: throw IOException("Non riesco a creare la cartella $name")

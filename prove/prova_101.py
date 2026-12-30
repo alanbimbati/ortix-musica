@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prova la musica della 0.5.0 nell'emulatore: aggiornamento sopra la 0.3.1, storico, importazione, cartelle, suggerimento di Ortix.
+"""Prova la musica della 0.6.0 nell'emulatore: aggiornamento sopra la 0.5.0, storico, importazione, cartelle, suggerimento di Ortix.
 Serve l'emulatore acceso da zero (PULITO=-wipe-data prove/accendi.sh MUSICA) e adb root. Uso: prova_101.py VECCHIO.apk NUOVO.apk [fase...]"""
 import json
 import os
@@ -105,17 +105,19 @@ def aggiornamento():
     print("     prima apertura:", e.texts()[:12]); e.shot("a00-031")
     welcome()
     e.home()
-    e.tap("Album"); e.tap("Album finto 01-1"); time.sleep(1); e.tap("Alba 1-1*"); time.sleep(3); key("pause")
+    e.tap("Album"); e.tap("Album finto 01-1"); time.sleep(1); e.tap("Alba 1-1*"); time.sleep(34); key("pause")
     e.stop(); time.sleep(1)
     before = e.sh(f"cat {D}/shared_prefs/it.ortix.musica_preferences.xml | sort")
-    dbs = e.sh(f"ls {D}/databases")
+    dbs = e.sh(f"ls {D}/databases"); heard = plays()
     print(install(NEW), version())
-    check("aggiornata", "0.5.0" in version())
+    check("aggiornata", "0.6.0" in version())
     e.start(); time.sleep(4); e.stop()
     after = e.sh(f"cat {D}/shared_prefs/it.ortix.musica_preferences.xml | sort")
     lost = set(before.splitlines()) - set(after.splitlines())
     check("preferenze conservate", not lost, str(lost)[:300])
     check("database conservati", set(dbs.split()) <= set(e.sh(f"ls {D}/databases").split()))
+    check("storico conservato", heard == plays()[:len(heard)], str(len(heard)))
+    check("ascolti delle altre app spenti dopo l'aggiornamento", "ascolti.OtherApps" not in e.sh("dumpsys package it.ortix.musica | sed -n '/enabledComponents/,/^$/p'"))
     check("nessuno Scrobbler installato", "scrobbler" not in e.sh("pm list packages"))
 
 

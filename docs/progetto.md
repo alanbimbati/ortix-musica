@@ -225,3 +225,58 @@ regole di correzione e blocco automatiche, riepiloghi periodici, collage, widget
   Ortix e la scelta si fa lì. Per arrivarci con un tocco serve che Ortix accetti un percorso nella richiesta `condividi`.
 - Se Ortix manca lo si suggerisce nella pagina iniziale (con «Non ora»), nella schermata Syncthing e nello storico. Ortix non ha una pagina
   pubblica: il tasto spiega dove prenderlo. Quando ci sarà un indirizzo va in `ORTIX_PAGE`, in `ui/OrtixSuggestion.kt`.
+
+## Ascolti delle altre app e addio allo Scrobbler (0.6.0)
+
+Decisione di Alan, 30 dicembre 2026: «Sì, tutto in Musica e ritiro lo Scrobbler».
+
+### Criteri di accettazione
+- **Spento in partenza.** Finché non si accende, il servizio è disattivato nel manifesto: Android non lo avvia e non lo elenca nemmeno fra le app
+  con accesso alle notifiche. Spegnendolo torna così.
+- **Si sceglie quali app.** «Solo quelle scelte» (in partenza, nessuna) oppure «Tutte tranne le escluse». Un'app esclusa non lascia ascolti.
+- **Stessa regola** degli ascolti di Musica: metà durata o 4 minuti, tempo suonato davvero, una volta sola anche con pause, aggiornamenti dei dati
+  del brano e riavvio del servizio. Il brano riascoltato dall'inizio è un ascolto nuovo.
+- **Nessun doppione**: Musica ignora le proprie sessioni; se due sessioni annunciano lo stesso brano conta la prima.
+- **Le notifiche non si leggono.** Il servizio non ha codice che le riceva, e da Android 12 chiede al sistema di non consegnarne nessuna. Niente rete.
+- «Mantieni la cronologia» spenta vale anche per le altre app.
+- **Passaggio da Scrobbler** guidato, con anteprima, ripetibile: la seconda volta aggiunge solo ciò che manca. Lo stesso ascolto visto dalle due app
+  conta una volta. Se Scrobbler ha ancora l'accesso alle notifiche, Musica lo dice e porta alla schermata per toglierglielo.
+- **Podcast**: le impostazioni mostrano lo stato di sincronizzazione della loro cartella; il backup arriva davvero nella cartella data da Ortix.
+- **Android 7.1**: la stessa app si installa, suona e registra anche lì; su Android 8 e oltre non cambia niente.
+- L'aggiornamento dalla 0.5.0 conserva tutto.
+
+### Decisioni
+- Il codice delle sessioni viene da Ortix Scrobbler 1.2.1 (a sua volta Pano Scrobbler di kawaiiDango, GPL-3.0-or-later): quali app ignorare, le correzioni
+  per singola app, gli annunci. Non passano le parti di rete, le notifiche, le regole automatiche e il silenziamento.
+- L'elenco parte dalle app che dichiarano di suonare (servizio multimediale); le altre si aggiungono quando aprono una sessione multimediale. Non si chiede
+  a Android l'elenco di tutte le app: il manifesto rende visibili quelle con un'icona solo per poter scrivere il nome, invece del
+  pacchetto, di quelle sentite.
+- **Due sessioni, un ascolto.** Sullo stesso telefono due ascolti dello stesso brano iniziati a meno della soglia l'uno dall'altro non possono
+  essere tutti e due validi: il secondo si scarta. Vale fra app diverse e con Musica.
+- **Posizione inaffidabile.** Certe app dicono sempre zero. Un ritorno all'inizio conta come riascolto solo se prima l'app aveva detto una
+  posizione vera, o se il brano era già arrivato in fondo: meglio un ascolto in meno che uno doppio.
+- Lo storico dei file dello Scrobbler si importa e basta: le app possono anche condividere la cartella, il formato è lo stesso.
+
+### Android 7.1
+Le parti che mancavano: `java.time` e `Base64` (dalla libreria di compatibilità, già usata nello Scrobbler), il canale delle notifiche, le icone
+(quelle adattive sono di Android 8). Il resto è elencato dal controllo `NewApi` di Android Lint, che ora blocca la compilazione se ricompare.
+
+### Contratto 2 di Ortix (0.6.0)
+
+Intento: lo stato della sincronizzazione si legge e si scrive come nelle altre app Ortix, seguendo `CONTRATTO-ORTIX-2.md`
+(Ortix 0.9.0). Musica non avvia Syncthing e non condivide niente da sola: chiede, e si conferma in Ortix.
+
+Criteri:
+- `it/ortix/centro/CentroOrtix.kt` è la copia identica del client (SHA-256 `b86c24dc…033c2f`), non modificata.
+- Titoli brevi e testi dei dispositivi uguali a quelli del contratto; «✓ Sincronizzata» solo con il codice `aggiornata`.
+- Con il contratto 2 le altre cartelle che Ortix lascia vedere a Musica compaiono ognuna con il suo stato; «Non condivisa»
+  viene prima di ogni altro stato.
+- Ortix installato che non risponde: «Ortix non risponde. Aprilo una volta e torna qui; se non basta, aggiornalo.» con «Apri Ortix».
+  Ortix di prima della 0.9.0: «Aggiorna Ortix per vedere lo stato di più cartelle.» Una richiesta che non parte: «Non sono
+  riuscito ad aprire Ortix. Aprilo e riprova.» Senza Ortix l'app va come prima.
+- Conflitti contati, con l'elenco copia–originale; l'app non cancella niente.
+- Nessuna lettura del client sul thread principale, nessun permesso nuovo.
+
+Non fatto in questa versione: il tasto «Condividi» su una singola cartella di musica o album (`richiediCondivisioneCartella`):
+le cartelle condivise da Ortix si vedono, ma per condividerne una nuova si passa ancora da Ortix.
+

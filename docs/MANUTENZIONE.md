@@ -4,7 +4,7 @@
 
     prove/pesante.sh bash prove/costruisci.sh
 
-`pesante.sh` prende il blocco condiviso fra le app Ortix. Gli APK finiscono in `app/build/outputs/apk/release/`. Android minimo 8 (API 26), destinazione API 36.
+`pesante.sh` prende il blocco condiviso fra le app Ortix. Gli APK finiscono in `app/build/outputs/apk/release/`. Android minimo 7.1 (API 25, con `coreLibraryDesugaring`), destinazione API 36.
 Con due Syncthing veri e temporanei: aggiungere `ORTIX_SYNCTHING=1` davanti e, in fondo, `testDebugUnitTest --tests '*RealSyncthing*'`. Le prove in emulatore sono in `prove/`, solo con musica finta.
 
 **Firma.** La configurazione è in `~/.config/ortix-musica/signing.properties`, letta da Gradle da sola. Senza una copia di quella cartella l'app installata non si può più aggiornare.

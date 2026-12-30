@@ -175,7 +175,7 @@ class ListensTest {
         a.record(listen(1_000_000))
         b.record(listen(1_002_000)) // visto anche dal secondo: uno solo
         a.record(listen(2_000_000))
-        a.record(listen(2_040_000)) // stesso dispositivo: due, anche se vicini
+        a.record(listen(2_100_000)) // stesso dispositivo: due, appena la soglia lo permette
         b.record(listen(9_000_000, "Altro"))
         a.sync(dir); b.sync(dir); a.sync(dir); b.sync(dir)
         assertEquals(a.plays(), b.plays())

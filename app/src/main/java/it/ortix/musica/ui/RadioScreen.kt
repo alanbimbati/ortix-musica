@@ -81,7 +81,7 @@ internal fun Small(text: String) =
     Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
 /** Percorso da leggere: senza il nome tecnico della memoria interna. */
-internal fun shown(path: String) = path.removePrefix("/storage/emulated/0/").ifEmpty { "/" }
+internal fun shown(path: String) = path.replaceFirst(Regex("^/storage/emulated/\\d+(/|$)"), "").ifEmpty { "/" }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

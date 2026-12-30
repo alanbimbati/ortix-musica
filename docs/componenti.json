@@ -12,6 +12,6 @@
   {"nome": "TagLib, ricompilata in libtaglib.so con utils/taglib.sh", "versione": "2.2.1", "github": "taglib/taglib", "licenza": "LGPL-2.1 o MPL-1.1"},
   {"nome": "utfcpp (dentro TagLib)", "versione": "4.0.9", "github": "nemtrif/utfcpp", "licenza": "BSL-1.0"},
   {"nome": "Google Sans Flex (carattere)", "versione": "3.007", "github": "", "licenza": "OFL-1.1"},
-  {"nome": "Ortix Scrobbler (fork di Pano Scrobbler di kawaiiDango), formato e unione degli ascolti", "versione": "1.1.1", "github": "alanbimbati/ortix-scrobbler", "licenza": "GPL-3.0-or-later"},
+  {"nome": "Ortix Scrobbler (fork di Pano Scrobbler di kawaiiDango), formato e unione degli ascolti, ascolto delle altre app", "versione": "1.2.1", "github": "alanbimbati/ortix-scrobbler", "licenza": "GPL-3.0-or-later"},
   {"nome": "Ortix File, regole e icone di Syncthing", "versione": "0.3.0", "github": "", "licenza": "GPL-3.0-or-later"}
 ]

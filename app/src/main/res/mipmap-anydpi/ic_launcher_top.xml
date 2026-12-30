@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ortix Musica: per Android 7.1, che non ha le icone adattive. Stessi strati, sagoma tonda. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="48dp" android:height="48dp" android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="@color/ic_launcher_background"/>
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_launcher_top" android:width="68dp" android:height="68dp" android:gravity="center"/>
+</layer-list>

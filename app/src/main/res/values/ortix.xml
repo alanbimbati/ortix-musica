@@ -80,7 +80,7 @@
     <string name="as_folder_refused">Android did not grant access to that folder</string>
     <string name="as_device_name">Name of this device</string>
     <string name="as_save_name">Save name</string>
-    <string name="as_import_help">Bring in plays from Ortix Scrobbler: pick its folder (ortix-….jsonl files) or the CSV or JSONL files of “Scrobble to file”. You see what changes first. Chosen files are only read.</string>
+    <string name="as_import_help">Or pick the files yourself: ortix-….jsonl, or the CSV and JSONL files of “Scrobble to file”. You see what changes first. Chosen files are only read.</string>
     <string name="as_import_files">Choose files</string>
     <string name="as_import_folder">Choose a folder</string>
     <string name="as_reading">Reading…</string>
@@ -98,7 +98,7 @@
     <string name="as_export">Export history</string>
     <string name="as_exported">History exported</string>
     <string name="as_export_failed">Cannot write the file</string>
-    <string name="as_limits">The app only records what it plays itself. Plays from other apps and online services are not supported, and settings backup does not include the history: keep it with the folder or an export.</string>
+    <string name="as_limits">Online services are not supported, and settings backup does not include the history: keep it with the folder or an export.</string>
     <plurals name="as_listens">
         <item quantity="one">%d play</item>
         <item quantity="other">%d plays</item>
@@ -328,19 +328,32 @@
         <item quantity="one">%1$d song of %2$d</item>
         <item quantity="other">%1$d songs of %2$d</item>
     </plurals>
-    <string name="ox_title">Ortix</string>
-    <string name="ox_updated">Up to date</string>
+    <string name="ox_updated">✓ Synced</string>
     <string name="ox_syncing">Syncing</string>
-    <string name="ox_waiting">Waiting</string>
-    <string name="ox_shared">Shared, not confirmed right now</string>
-    <string name="ox_off">Synchronization off</string>
-    <string name="ox_problem">Problem</string>
+    <string name="ox_waiting">Sync waiting</string>
+    <string name="ox_shared">Shared · waiting</string>
+    <string name="ox_off">Sync is off</string>
+    <string name="ox_problem">Sync problem</string>
     <string name="ox_not_shared">Not shared</string>
     <string name="ox_share">Share with Ortix</string>
     <string name="ox_revoke">Stop sharing</string>
-    <string name="ox_peer_updated">up to date</string>
+    <string name="ox_peer_updated">in sync now</string>
     <string name="ox_peer_off">not connected</string>
-    <string name="ox_update_app">Update Ortix to share from here</string>
+    <string name="ox_peer_on">connected, not in sync yet</string>
+    <string name="ox_sync">Sync</string>
+    <string name="ox_no_folder">No folder</string>
+    <string name="ox_not_linked">Not connected</string>
+    <string name="ox_ignored">Excluded from sync</string>
+    <string name="ox_unknown">State not available</string>
+    <string name="ox_silent">Ortix is not answering. Open it once and come back; if that is not enough, update it.</string>
+    <string name="ox_old">Update Ortix to see the state of more folders.</string>
+    <string name="ox_open_failed">I could not open Ortix. Open it and try again.</string>
+    <string name="ox_not_backup">This is not a backup: what you delete here disappears there too.</string>
+    <string name="ox_conflict">%1$s ↔ %2$s</string>
+    <plurals name="ox_conflicts">
+        <item quantity="one">%d conflict</item>
+        <item quantity="other">%d conflicts</item>
+    </plurals>
     <string name="ox_missing_title">Install Ortix, the base app</string>
     <string name="ox_missing">Ortix has Syncthing built in: it keeps your music the same on your devices, and its status shows here with no keys. Music plays without it too.</string>
     <string name="ox_get">Get Ortix</string>
@@ -368,4 +381,38 @@
     <string name="ox_library_summary">Filters, sorting and covers</string>
     <string name="ox_look_title">More appearance</string>
     <string name="ox_look_summary">Font, bar and tabs</string>
+
+    <!-- Ascolti delle altre app e passaggio da Ortix Scrobbler (0.6.0) -->
+    <string name="oa_tab">Other apps</string>
+    <string name="oa_service">Ortix Musica, plays from other apps</string>
+    <string name="oa_switch">Also record what other apps play</string>
+    <string name="oa_help">Same rule: half the song or 4 minutes, only once. Everything stays in the history on your phone: nothing is sent.</string>
+    <string name="oa_history_off">History is turned off in Settings: nothing is recorded.</string>
+    <string name="oa_not_allowed">Notification access is missing</string>
+    <string name="oa_allow">Give access</string>
+    <string name="oa_restricted">If Android says the setting is restricted: open the app info, tap the three dots at the top, “Allow restricted settings”, then come back here.</string>
+    <string name="oa_app_info">App info</string>
+    <string name="oa_listening">Listening</string>
+    <string name="oa_not_started">Android has not started listening yet</string>
+    <string name="oa_not_started_help">It usually takes a few seconds. If it does not start, remove and give access again; some phones also need autostart allowed for the app.</string>
+    <string name="oa_only_chosen">Only chosen apps</string>
+    <string name="oa_all_but">All except excluded</string>
+    <string name="oa_list_chosen">Apps to record</string>
+    <string name="oa_list_all">Recorded apps: turn off the ones to exclude</string>
+    <string name="oa_none_chosen">No app chosen: nothing is recorded for now.</string>
+    <string name="oa_missing">Is an app missing? Play something in it and it shows up here. Artist and title are needed.</string>
+    <string name="oa_no_screen">This phone has no notification access screen</string>
+    <string name="oa_ask_title">Listen to other apps?</string>
+    <string name="oa_ask">To know what another app is playing, Android asks for notification access. It is a broad permission: Ortix Musica only uses artist, title, album and length of what is playing, and does not read notifications. You then choose which apps to record. You can turn it off here at any time.</string>
+    <string name="oa_go_on">Continue</string>
+    <string name="sc_title">Move from Ortix Scrobbler</string>
+    <string name="sc_steps">1. In Scrobbler sync its folder, if you use one.\n2. Pick that folder here, usually Ortix/Scrobbler, and check the preview.\n3. In “Other apps” turn on recording and choose the apps.\n4. Remove Scrobbler’s access, so nothing is counted twice.</string>
+    <string name="sc_choose">Choose the folder</string>
+    <string name="sc_again">Import again</string>
+    <string name="sc_repeat">You can repeat it: only what is missing gets in, and a play seen by both apps counts once.</string>
+    <string name="sc_nothing_new">Nothing new: it is all here already.</string>
+    <string name="sc_nothing_here">There is no Ortix Scrobbler history in this folder.</string>
+    <string name="sc_active_title">Ortix Scrobbler is still on</string>
+    <string name="sc_active">Ortix Musica does this now. Import its history from “Import”, then remove its notification access: with both on, every play is written twice.</string>
+    <string name="sc_turn_off">Remove Scrobbler’s access</string>
 </resources>

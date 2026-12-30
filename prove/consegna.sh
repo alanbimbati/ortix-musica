@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 V=$1; DEST=$2; COPERTINA=$3; DESCRIZIONE=$4
-PRECEDENTE=${PRECEDENTE:-0.3.1}
+PRECEDENTE=${PRECEDENTE:-0.5.0}
 APK=app/build/outputs/apk/release/OrtixMusica-$V-release-arm64-v8a.apk
 LIBRERIE=app/build/generated/aboutLibraries/release/res/raw/aboutlibraries.json
 BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
@@ -32,6 +32,11 @@ done
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 git archive --format=zip --prefix="OrtixMusica-$V/" -o "$T/sorgenti.zip" HEAD
 if unzip -l "$T/sorgenti.zip" | grep -iE "signing\.properties|\.jks|\.keystore|\.p12|\.pem$"; then echo "chiavi nei sorgenti"; exit 1; fi
+# Il nome del ramo non deve finire nei sorgenti né nella descrizione.
+CONTO=$(git rev-parse --abbrev-ref HEAD | cut -d/ -f1)
+mkdir "$T/controllo"; unzip -q "$T/sorgenti.zip" -d "$T/controllo"
+if [ "$CONTO" != HEAD ] && [ "$CONTO" != main ] && grep -rIl -- "$CONTO" "$T/controllo"; then echo "nome del ramo nei sorgenti"; exit 1; fi
+if grep -l -- "$CONTO" "$DESCRIZIONE"; then echo "nome del ramo nella descrizione"; exit 1; fi
 
 python3 - "$LIBRERIE" > "$T/dipendenze.tsv" <<'E'
 import json, sys
@@ -67,10 +72,16 @@ scaricamenti, sincronizzazione e backup sono codice di Ortix Musica
 non è approvata né sostenuta dal progetto AntennaPod, e per i suoi difetti
 non va disturbato quel progetto.
 
-STORICO DEGLI ASCOLTI
+STORICO DEGLI ASCOLTI E ASCOLTI DELLE ALTRE APP
 Il formato degli ascolti e le regole per unirli vengono da Ortix Scrobbler
-1.1.1, fork di Pano Scrobbler di kawaiiDango, GPL versione 3 o successiva.
+1.1.1; il codice che sente che cosa suonano le altre app (sessioni
+multimediali, annunci, correzioni per singola app) da Ortix Scrobbler 1.2.1
+(commit 12b95826), modificato: solo sul telefono, senza leggere le notifiche.
+File: app/src/main/java/it/ortix/musica/ascolti/OtherApps.kt e
+OtherAppsRules.kt. Ortix Scrobbler è un fork di Pano Scrobbler 4.48 di
+kawaiiDango (commit 46aad8fa), GPL versione 3 o successiva.
 https://github.com/kawaiiDango/pano-scrobbler
+https://github.com/alanbimbati/ortix-scrobbler
 
 SORGENTI FORNITI INSIEME ALL'APK
 - OrtixMusica-$V-sorgenti.zip: codice dell'app (commit $COMMIT) con i moduli

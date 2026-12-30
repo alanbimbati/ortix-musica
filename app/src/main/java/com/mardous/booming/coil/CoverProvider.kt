@@ -320,7 +320,8 @@ class CoverProvider : ContentProvider(), KoinComponent {
         val ht = HandlerThread("pfd_${System.currentTimeMillis()}")
         ht.start()
         var bytesRef: ByteArray? = bytes
-        val pfd = try {
+        // Ortix Musica: su Android 7.1 questo modo non c'è, si passa al terzo
+        val pfd = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) null else try {
             context.getSystemService<StorageManager>()?.openProxyFileDescriptor(
                 ParcelFileDescriptor.MODE_READ_ONLY,
                 object : ProxyFileDescriptorCallback() {

@@ -49,6 +49,7 @@ import de.danoeh.antennapod.storage.preferences.UserPreferences
 import it.ortix.centro.CentroOrtix
 import it.ortix.musica.ui.Section
 import it.ortix.musica.ui.Small
+import it.ortix.musica.ui.ortixApp
 import it.ortix.musica.ui.shown
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -158,7 +159,12 @@ fun PodcastSettings(margin: Int, onBack: () -> Unit) {
                 access?.uri != null -> Podcasts.tree = access.uri
                 !ask -> return@launch
                 activity != null && centro.richiediCartella(activity) -> { waitingOrtix = true; return@launch }
-                else -> context.showToast(R.string.pc_no_ortix)
+                else -> {
+                    // Certi telefoni non lasciano che un'app ne svegli un'altra: se Ortix c'è ma tace, lo si apre.
+                    val app = ortixApp(context)
+                    context.showToast(if (app == null) R.string.pc_no_ortix else R.string.pc_ortix_silent)
+                    app?.let { runCatching { context.startActivity(it) } }
+                }
             }
             waitingOrtix = false
             Podcasts.changed()
@@ -169,10 +175,10 @@ fun PodcastSettings(margin: Int, onBack: () -> Unit) {
         onPauseOrDispose { }
     }
 
-    CollapsibleAppBarScaffold(title = stringResource(R.string.pc_settings), onBackClick = onBack, miniPlayerMargin = margin) { padding ->
+    CollapsibleAppBarScaffold(title = stringResource(R.string.pc_settings_title), onBackClick = onBack, miniPlayerMargin = margin) { padding ->
         // Le voci leggono impostazioni che Compose non osserva: a ogni revisione si ridisegnano, senza perdere il posto.
         key(revision) {
-        val folder = Podcasts.directory?.let(::shown) ?: Podcasts.tree?.lastPathSegment
+        val folder = podcastFolderName()
         LazyColumn(Modifier.fillMaxSize().padding(padding), list, PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             item {
                 Section(stringResource(R.string.pc_network)) {
@@ -215,6 +221,7 @@ fun PodcastSettings(margin: Int, onBack: () -> Unit) {
                     if (Podcasts.lastBackup > 0) Small(stringResource(R.string.pc_last_backup, DateUtils.getRelativeTimeSpanString(Podcasts.lastBackup)))
                 }
             }
+            if (folder != null) item { PodcastFolderState(revision) }
             item {
                 Section(stringResource(R.string.pc_import)) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

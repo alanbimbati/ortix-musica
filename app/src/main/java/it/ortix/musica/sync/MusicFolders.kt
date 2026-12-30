@@ -90,6 +90,9 @@ object MusicFolders {
         }
     }
 
+    /** Una cartella che non viene dalla libreria, per esempio quella dei podcast: conta il segnale più vicino. */
+    fun single(path: String): MusicFolder = Syncthing.normal(path).let { MusicFolder(it, signals(syncRoot(it) ?: it), emptyList()) }
+
     private fun signals(root: String): Signals {
         val dir = File(root)
         val marker = File(dir, Signals.MARKER)

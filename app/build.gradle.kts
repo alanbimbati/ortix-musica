@@ -11,8 +11,8 @@ plugins {
 }
 
 // Ortix Musica ha una numerazione propria: parte da 0.1.0 e non segue quella di BoomingMusic.
-val ortixVersionName = "0.5.0"
-val ortixVersionCode = 8
+val ortixVersionName = "0.6.0"
+val ortixVersionCode = 9
 
 android {
     compileSdk {
@@ -23,7 +23,7 @@ android {
     namespace = "com.mardous.booming"
 
     defaultConfig {
-        minSdk = 26
+        minSdk = 25
         targetSdk = 36
 
         applicationId = "it.ortix.musica"
@@ -93,6 +93,8 @@ android {
     }
     lint {
         abortOnError = true
+        // Android minimo 7.1: una chiamata più recente senza controllo ferma anche la compilazione di rilascio.
+        fatal += "NewApi"
         warning += listOf("ImpliedQuantity", "Instantiatable", "MissingQuantity", "MissingTranslation")
     }
     testOptions {
@@ -103,6 +105,8 @@ android {
         }
     }
     compileOptions {
+        // java.time e java.util.Base64 mancano ad Android 7.1.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
     }
@@ -130,6 +134,7 @@ kotlin {
 }
 
 dependencies {
+    coreLibraryDesugaring(libs.desugar)
     implementation(libs.material.components)
     implementation(libs.androidx.core)
     implementation(libs.androidx.core.splashscreen)

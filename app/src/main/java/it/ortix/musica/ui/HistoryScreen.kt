@@ -52,8 +52,11 @@ import it.ortix.centro.CentroOrtix
 import it.ortix.musica.ascolti.Ascolti
 import it.ortix.musica.ascolti.ImportPreview
 import it.ortix.musica.ascolti.Importer
+import it.ortix.musica.ascolti.ListenStore
 import it.ortix.musica.ascolti.OrtixEvent
+import it.ortix.musica.ascolti.OtherAppsSettings
 import it.ortix.musica.ascolti.Play
+import it.ortix.musica.ascolti.ScrobblerFolder
 import it.ortix.musica.ascolti.TreeSyncFolder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -65,7 +68,7 @@ import java.util.Locale
 private const val MAX_IMPORT = 64 * 1024 * 1024
 private const val PAGE = 200
 
-private enum class Tab(val title: Int) { RECENT(R.string.as_recent), CHARTS(R.string.as_charts), FOLDER(R.string.as_folder), DATA(R.string.as_data) }
+private enum class Tab(val title: Int) { RECENT(R.string.as_recent), CHARTS(R.string.as_charts), OTHERS(R.string.oa_tab), FOLDER(R.string.as_folder), DATA(R.string.as_data) }
 
 private enum class Period(val title: Int, val days: Int) {
     WEEK(R.string.as_week, 7), MONTH(R.string.as_month, 30), YEAR(R.string.as_year, 365), ALL(R.string.as_all, 0)
@@ -111,10 +114,12 @@ fun HistoryScreen(margin: Int, onBack: () -> Unit) {
                     for (t in Tab.entries) FilterChip(tab == t, { tab = t }, { Text(stringResource(t.title)) })
                 }
             }
+            item { ScrobblerWarning() }
             val h = history ?: return@LazyColumn
             when (tab) {
                 Tab.RECENT -> recent(context, h, shown, { shown += PAGE }) { chosen = it }
                 Tab.CHARTS -> charts(h, period, { period = it }, kind, { kind = it })
+                Tab.OTHERS -> item { OtherAppsSection() }
                 Tab.FOLDER -> item { FolderSection(ascolti, h, changes) }
                 Tab.DATA -> item { DataSection(ascolti, h) }
             }
@@ -136,7 +141,9 @@ private fun LazyListScope.recent(context: Context, h: History, shown: Int, more:
             Text(loved + p.track, style = MaterialTheme.typography.titleSmall)
             Text(listOfNotNull(p.artist, p.album).joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
             val date = DateUtils.formatDateTime(context, p.ts, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_ALL)
-            Small(if (p.dev == h.deviceId) date else date + " · " + (h.devices[p.dev] ?: stringResource(R.string.as_imported)))
+            val from = if (p.dev == h.deviceId) null else h.devices[p.dev] ?: stringResource(R.string.as_imported)
+            val app = p.app?.takeIf { it != ListenStore.APP }?.let { remember(it) { OtherAppsSettings.label(context, it) } }
+            Small(listOfNotNull(date, app, from).joinToString(" · "))
         }
     }
     if (h.plays.size > shown) item { TextButton(more) { Text(stringResource(R.string.as_more)) } }
@@ -239,7 +246,8 @@ private fun PlayDialog(ascolti: Ascolti, play: Play, loved: Boolean, close: () -
 @Composable
 private fun FolderSection(ascolti: Ascolti, h: History, changes: Int) {
     val context = LocalContext.current
-    val ortix = rememberOrtix()
+    val answer = rememberOrtixAnswer()
+    val ortix = answer?.view
     val folder = remember(changes) { ascolti.folder }
     val state = remember(changes) { ascolti.state }
     var name by remember(h.deviceName) { mutableStateOf(h.deviceName) }
@@ -270,7 +278,7 @@ private fun FolderSection(ascolti: Ascolti, h: History, changes: Int) {
             if (ortix != null && !ortix.state.assegnata) {
                 Button({
                     val activity = generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }.filterIsInstance<android.app.Activity>().firstOrNull()
-                    if (activity == null || !CentroOrtix(context).richiediCartella(activity)) context.showToast(context.getString(R.string.ox_update_app))
+                    if (activity == null || !CentroOrtix(context).richiediCartella(activity)) context.showToast(context.getString(R.string.ox_open_failed))
                 }) { Text(stringResource(R.string.as_ask_ortix)) }
             }
             OutlinedButton({ pick.launch(null) }) { Text(stringResource(R.string.as_choose)) }
@@ -283,8 +291,9 @@ private fun FolderSection(ascolti: Ascolti, h: History, changes: Int) {
             Small(stringResource(R.string.as_no_ortix))
             GetOrtix()
         }
+        if (ortix == null && answer?.link == OrtixLink.SILENT) OrtixNotice(answer?.link)
         if (folder == Ascolti.Folder.ORTIX && ortix != null) {
-            Section(stringResource(R.string.ox_title)) {
+            Section(stringResource(R.string.ox_sync)) {
                 Small(stringResource(R.string.as_ortix_whole_folder))
                 Text(stringResource(ortix.look().third), style = MaterialTheme.typography.titleMedium)
                 OrtixActions(ortix)
@@ -328,6 +337,14 @@ private fun DataSection(ascolti: Ascolti, h: History) {
         }
     }
 
+    var saved by remember { mutableStateOf(ScrobblerFolder.saved(context)) }
+    fun readScrobbler(uri: Uri) = read {
+        val folder = ScrobblerFolder.find(context, uri)
+        folder.list().filter(ScrobblerFolder::useful).map { file -> { if (file.size > MAX_IMPORT) null else folder.read(file.name) } }
+    }
+    val pickScrobbler = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) { ScrobblerFolder.save(context, uri); saved = uri; readScrobbler(uri) }
+    }
     val pickFiles = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         if (uris.isNotEmpty()) read { uris.map { uri -> { readLimited(context, uri) } } }
     }
@@ -349,6 +366,14 @@ private fun DataSection(ascolti: Ascolti, h: History) {
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Section(stringResource(R.string.sc_title)) {
+            Text(stringResource(R.string.sc_steps))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                saved?.let { uri -> Button({ readScrobbler(uri) }, enabled = !busy) { Text(stringResource(R.string.sc_again)) } }
+                OutlinedButton({ pickScrobbler.launch(ScrobblerFolder.START) }, enabled = !busy) { Text(stringResource(R.string.sc_choose)) }
+            }
+            Small(stringResource(R.string.sc_repeat))
+        }
         Text(stringResource(R.string.as_import_help))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button({ pickFiles.launch(arrayOf("*/*")) }, enabled = !busy) { Text(stringResource(R.string.as_import_files)) }
@@ -374,6 +399,7 @@ private fun DataSection(ascolti: Ascolti, h: History) {
                     val from = preview.from
                     val to = preview.to
                     if (from != null && to != null) Text(stringResource(R.string.as_preview_range, day(context, from), day(context, to)))
+                    if (preview.events.isEmpty()) Text(stringResource(if (p.files == 0) R.string.sc_nothing_here else R.string.sc_nothing_new))
                     if (p.bad > 0) Text(stringResource(R.string.as_preview_bad, p.bad))
                     if (p.skipped > 0) Text(stringResource(R.string.as_preview_skipped, p.skipped))
                     Small(stringResource(R.string.as_preview_original))

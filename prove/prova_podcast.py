@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prova i podcast e le impostazioni della 0.5.0 nell'emulatore, con feed inventati e due Syncthing veri ma temporanei.
+"""Prova i podcast e le impostazioni della 0.6.0 nell'emulatore, con feed inventati e due Syncthing veri ma temporanei.
 Serve l'app già installata e avviata una volta (prova_101.py) e adb root. Uso: prova_podcast.py VECCHIO.apk NUOVO.apk [fase...]
 Fasi: pulita impostazioni iscrizione rete pausa notifica timer salti fondo syncthing storico"""
 import hashlib
@@ -184,7 +184,7 @@ def impostazioni():
         e.back(); time.sleep(0.6)
         check(f"e da «{p}» si torna ad Avanzate", "Altro aspetto" in e.texts())
     e.back(); time.sleep(0.8); scroll("Podcast"); e.tap("Podcast"); time.sleep(1.2); e.shot("b14-podcast")
-    check("impostazioni dei podcast dalle Impostazioni", "Impostazioni dei podcast" in e.texts())
+    check("impostazioni dei podcast dalle Impostazioni", "Usa la rete per i podcast" in e.texts(), str(e.texts()[:6]))
     e.back(); time.sleep(0.8); check("e si torna alle Impostazioni", "Avanzate" in e.texts() or "Storico degli ascolti" in e.texts())
 
 
@@ -199,7 +199,16 @@ def iscrizione():
     podcast("Episodi"); e.shot("b21-episodi")
 
 
+def wifi():
+    """Dopo un avvio da zero l'emulatore può restare sulla sola rete mobile, che è sempre a consumo."""
+    if "AndroidWifi" in e.sh("cmd netpolicy list wifi-networks"): return
+    e.sh("svc wifi enable; cmd wifi connect-network AndroidWifi open")
+    ok = until(lambda: "AndroidWifi" in e.sh("cmd netpolicy list wifi-networks") and "WIFI" in e.sh("dumpsys connectivity | grep -E 'NetworkAgentInfo.*WIFI.*CONNECTED'"), 40)
+    print("     Wi-Fi dell'emulatore:", "collegato" if ok else "NON collegato")
+
+
 def metered(on):
+    wifi()
     ssid = re.search(r"^(\S+);", e.sh("cmd netpolicy list wifi-networks") + "\nAndroidWifi;", re.M)[1]
     e.sh(f"cmd netpolicy set metered-network {ssid} {'true' if on else 'false'}"); time.sleep(3)
 
@@ -232,6 +241,9 @@ def rete():
     episode("Episodio 2 di prova", "Scarica"); time.sleep(4); metered(True); time.sleep(3)
     a = parts(); time.sleep(4); b = parts()
     check("tolto il Wi-Fi a metà, si ferma e tiene il pezzo", ".part" in a and a == b and not downloaded(2), b[-200:])
+    if ".part" not in a:
+        print("     DIAG reti:", e.sh("cmd netpolicy list wifi-networks; dumpsys connectivity | grep -E 'NetworkAgentInfo.*(WIFI|CELLULAR)' | cut -c1-400 | head -4").strip()[:1500])
+        print("     DIAG lavori:", e.sh("dumpsys jobscheduler | grep -E 'JOB #.*it.ortix.musica' -A12 | grep -iE 'JOB #|Required constraints|Satisfied constraints|Unsatisfied|Network type|ready=' | head -24").strip()[:2000])
     podcast("Episodi"); check("e torna in attesa", "in attesa del Wi-Fi" in row("Episodio 2 di prova"), row("Episodio 2 di prova"))
     metered(False); flag("lento", False)
     check("tornato il Wi-Fi, riprende e il file è identico", until(lambda: downloaded(2), 60) and same(2), parts()[-200:])

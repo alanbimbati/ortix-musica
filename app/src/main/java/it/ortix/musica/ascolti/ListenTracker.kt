@@ -23,6 +23,8 @@ data class Listening(
     val playedMs: Long = 0,
     val positionMs: Long = 0,
     val recorded: Boolean = false,
+    /** ora dell'ultimo salvataggio: serve per le altre app, che continuano a suonare anche se noi siamo chiusi */
+    val savedAt: Long = 0,
 )
 
 /**
@@ -40,6 +42,9 @@ class ListenTracker(
     private var current: Listening? = null
     private var playing = false
     private var since = 0L
+
+    /** La posizione più avanti che un'altra app ha dichiarato per questo brano: se è sempre zero, lo zero non vuol dire niente. */
+    private var farthest = 0L
 
     /** Il lettore passa a [track]: null se non c'è niente, o non è un brano da contare. */
     fun track(track: Track?, positionMs: Long, repeat: Boolean, at: Long) {
@@ -78,6 +83,61 @@ class ListenTracker(
         persist()
     }
 
+    // Le sessioni delle altre app: niente avvisi di ripetizione, dati che arrivano a pezzi, posizioni a volte inventate.
+
+    /** L'altra app dichiara [track]. [positionMs] null se non lo dice. Null se non c'è niente da contare, anche solo per un momento. */
+    fun follow(track: Track?, positionMs: Long?, at: Long) {
+        count(at)
+        val live = current
+        when {
+            track == null -> {
+                if (live == null) return
+                saved = live.copy(savedAt = wall())
+                current = null
+            }
+            live != null && live.track.mediaId == track.mediaId && !restarted(live, positionMs) ->
+                current = live.copy(track = if (live.recorded) live.track else track, positionMs = positionMs ?: live.positionMs)
+            else -> {
+                val before = saved?.takeIf { live == null && it.track.mediaId == track.mediaId && resumed(it, positionMs) }
+                saved = null
+                farthest = 0
+                current = before?.copy(positionMs = positionMs ?: before.positionMs) ?: Listening(track, wall(), positionMs = positionMs ?: 0)
+            }
+        }
+        farthest = maxOf(farthest, positionMs ?: 0)
+        persist()
+    }
+
+    /** L'altra app suona o si ferma. */
+    fun followPlaying(isPlaying: Boolean, positionMs: Long?, at: Long) {
+        count(at)
+        val now = current
+        if (now != null) {
+            if (isPlaying && restarted(now, positionMs)) {
+                current = Listening(now.track, wall(), positionMs = positionMs ?: 0)
+                farthest = 0
+            } else {
+                val started = isPlaying && !playing && now.playedMs == 0L
+                current = now.copy(positionMs = positionMs ?: now.positionMs, startTs = if (started) wall() else now.startTs)
+            }
+            farthest = maxOf(farthest, positionMs ?: 0)
+        }
+        playing = isPlaying
+        since = at
+        persist()
+    }
+
+    /** Un brano già contato è tornato all'inizio. */
+    private fun restarted(now: Listening, positionMs: Long?): Boolean =
+        now.recorded && positionMs != null && positionMs <= START &&
+                (farthest > START || now.track.durationMs > 0 && now.playedMs >= now.track.durationMs - SLACK)
+
+    /** È lo stesso ascolto salvato prima di un'interruzione nostra o dell'altra app. */
+    private fun resumed(old: Listening, positionMs: Long?): Boolean {
+        val gap = (wall() - old.savedAt).coerceAtLeast(0)
+        return if (positionMs != null && positionMs > START) positionMs <= old.positionMs + gap + SLACK else gap < SHORT_GAP
+    }
+
     fun tick(at: Long) {
         count(at)
         persist()
@@ -105,11 +165,12 @@ class ListenTracker(
             current = now.copy(recorded = true)
     }
 
-    private fun persist() = save(current)
+    private fun persist() = save(current?.copy(savedAt = wall()))
 
     companion object {
         private const val START = 5_000L
         private const val SLACK = 10_000L
+        private const val SHORT_GAP = 30_000L
 
         fun threshold(durationMs: Long): Long =
             if (durationMs <= 0) 30_000L

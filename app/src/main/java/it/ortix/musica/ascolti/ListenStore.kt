@@ -5,6 +5,7 @@ import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.util.UUID
+import kotlin.math.abs
 
 data class NewListen(
     val ts: Long,
@@ -13,6 +14,8 @@ data class NewListen(
     val album: String? = null,
     val albumArtist: String? = null,
     val durationMs: Long? = null,
+    /** l'altra app che suonava; null se è stata Musica */
+    val app: String? = null,
 )
 
 /** Che cosa cambierebbe un'importazione, prima di farla. */
@@ -133,20 +136,30 @@ class ListenStore(
         }
     }
 
-    /** Falso se quell'ascolto c'era già. */
+    /**
+     * Falso se quell'ascolto c'era già. Due ascolti dello stesso brano sullo stesso telefono, iniziati a meno della soglia l'uno
+     * dall'altro, non possono essere tutti e due validi: sono due sessioni che annunciano la stessa musica, e conta la prima.
+     */
     @Synchronized
     fun record(listen: NewListen): Boolean {
         val dev = deviceId()
         load()
         val id = OrtixEvent.scrobbleId(dev, listen.ts, listen.artist, listen.track)
         if (id in events) return false
+        val key = OrtixEvent.key(listen.artist, listen.track)
+        val same = events.values.any {
+            it.op == OrtixEvent.SCROBBLE && it.dev == dev &&
+                    abs(it.ts!! - listen.ts) < minOf(ListenTracker.threshold(it.durationMs ?: 0), ListenTracker.threshold(listen.durationMs ?: 0)) &&
+                    OrtixEvent.key(it.artist!!, it.track!!) == key
+        }
+        if (same) return false
         write(
             listOf(
                 OrtixEvent(
                     id = id, op = OrtixEvent.SCROBBLE, dev = dev, hlc = nextHlc(), ts = listen.ts,
                     artist = listen.artist, track = listen.track,
                     album = listen.album?.ifBlank { null }, albumArtist = listen.albumArtist?.ifBlank { null },
-                    durationMs = listen.durationMs?.takeIf { it > 0 }, app = APP,
+                    durationMs = listen.durationMs?.takeIf { it > 0 }, app = listen.app ?: APP,
                 )
             )
         )

@@ -96,7 +96,8 @@ fun SyncthingScreen(margin: Int, onBack: () -> Unit) {
     // Lo stato lo tiene aggiornato SyncMonitor, finché l'app è aperta: qui si guarda e basta.
     val overview by monitor.overview.collectAsStateWithLifecycle()
     val icons by SyncBadges.enabled.collectAsStateWithLifecycle()
-    val ortix = rememberOrtix()
+    val answer = rememberOrtixAnswer()
+    val ortix = answer?.view
     val ortixHere = rememberOrtixInstalled()
     var asking by remember { mutableStateOf(false) }
     var forgetting by remember { mutableStateOf(false) }
@@ -113,12 +114,17 @@ fun SyncthingScreen(margin: Int, onBack: () -> Unit) {
         ) {
             ortix?.let { view ->
                 item {
-                    Section(stringResource(R.string.ox_title)) {
+                    Section(stringResource(R.string.ox_sync)) {
                         val (icon, color, title) = view.look()
                         Line(icon, color, stringResource(title), MaterialTheme.typography.titleMedium)
                         OrtixActions(view)
+                        // Con un Ortix di prima della 0.9.0 si vede solo la cartella dell'app.
+                        OrtixNotice(answer?.link, several = true)
                     }
                 }
+            }
+            if (ortix == null && answer?.link == OrtixLink.SILENT) item {
+                Section(stringResource(R.string.ox_sync)) { OrtixNotice(answer?.link) }
             }
             if (!ortixHere) item {
                 Section(stringResource(R.string.ox_missing_title)) {
@@ -170,14 +176,14 @@ private fun Summary(o: Overview) {
 }
 
 @Composable
-private fun Line(icon: Int, color: Int, text: String, style: TextStyle) = Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+internal fun Line(icon: Int, color: Int, text: String, style: TextStyle) = Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
     Icon(painterResource(icon), null, tint = colorResource(color), modifier = Modifier.size(22.dp))
     Text(text, style = style, modifier = Modifier.weight(1f))
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FolderCard(s: FolderSync, hasKey: Boolean, at: Long?, ortixHere: Boolean) {
+internal fun FolderCard(s: FolderSync, hasKey: Boolean, at: Long?, ortixHere: Boolean) {
     val context = LocalContext.current
     val f = s.folder
     val v = s.view
@@ -223,7 +229,7 @@ private fun FolderCard(s: FolderSync, hasKey: Boolean, at: Long?, ortixHere: Boo
         v.details.forEach { Text(it.text(context), style = MaterialTheme.typography.bodyMedium) }
         v.warning?.let { Text(stringResource(it), style = MaterialTheme.typography.bodyMedium) }
         s.last?.let { (name, time) -> Small(stringResource(R.string.st_last_update, whenText(context, time), name.substringAfterLast('/'))) }
-        Small(stringResource(R.string.st_files, f.files.size))
+        if (f.files.isNotEmpty()) Small(stringResource(R.string.st_files, f.files.size))
         if (v.state == StState.UPDATED) Small(stringResource(R.string.st_confirm_limit))
         if (v.marker && !v.confirmed) {
             Small(stringResource(R.string.st_marker_here, f.signals.marker?.folderId?.let { " ($it)" }.orEmpty()))

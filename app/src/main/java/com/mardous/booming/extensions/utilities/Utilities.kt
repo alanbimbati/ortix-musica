@@ -29,10 +29,11 @@ private val arabicBlocks: Set<Character.UnicodeBlock> by lazy {
     mutableSetOf(
         Character.UnicodeBlock.ARABIC,
         Character.UnicodeBlock.ARABIC_SUPPLEMENT,
-        Character.UnicodeBlock.ARABIC_EXTENDED_A,
         Character.UnicodeBlock.ARABIC_PRESENTATION_FORMS_A,
         Character.UnicodeBlock.ARABIC_PRESENTATION_FORMS_B
     ).apply {
+        // Ortix Musica: questo blocco manca ad Android 7.1
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) add(Character.UnicodeBlock.ARABIC_EXTENDED_A)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
             add(Character.UnicodeBlock.ARABIC_EXTENDED_B)
         }
