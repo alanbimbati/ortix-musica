@@ -19,7 +19,8 @@ lavoro: [ko-fi.com/christiaam](https://ko-fi.com/christiaam). Nome e logo di Boo
 **Nuovo**
 - **Storico degli ascolti** (0.4.0), al posto di un'app a parte: recenti, classifiche per periodo, preferiti, correzioni, importazione ed
   esportazione. Funziona senza rete. Con una cartella sincronizzata (quella che Ortix assegna alla musica, o una scelta da te) lo storico è
-  uguale sugli altri dispositivi, nello stesso [formato](docs/ascolti-formato.md) di Ortix Scrobbler. Registra solo ciò che suona questa app.
+  uguale sugli altri dispositivi, nello stesso [formato](docs/ascolti-formato.md) di Ortix Scrobbler. Di suo registra ciò che suona questa app; dalla 0.6.0, se lo accendi, anche ciò che suonano le altre app che
+  scegli (serve l’accesso alle notifiche, che non vengono lette), e si importa lo storico di Ortix Scrobbler.
 - **Radio**: scegli una cartella e l'app la suona a caso, senza ripetere un brano finché non sono passati tutti. Alterna brani e parlati,
   se li riconosce, e i parlati non contano come ascolti.
 - **Radio web**: aggiungi a mano l'indirizzo di un flusso. L'app dice a quale server si collega prima di salvarlo.
