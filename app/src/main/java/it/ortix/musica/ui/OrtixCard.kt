@@ -123,7 +123,7 @@ fun OpenOrtix() {
     OutlinedButton({ ortixApp(context)?.let { runCatching { context.startActivity(it) } } }) { Text(stringResource(R.string.ox_open)) }
 }
 
-private fun Context.activity(): Activity? = generateSequence(this) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()
+internal fun Context.activity(): Activity? = generateSequence(this) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()
 
 /** Stato, condividi e smetti. La conferma è sempre in Ortix. */
 @OptIn(ExperimentalLayoutApi::class)

@@ -270,6 +270,16 @@ class ListenStore(
         failed?.let { throw it }
     }
 
+    /** Rilegge la cartella da capo: quanti eventi nati qui non ci sono davvero. È la prova che la copia è riuscita. */
+    @Synchronized
+    fun missing(folder: SyncFolder): Int {
+        load()
+        val there = folder.list().filter { OrtixEvent.isEventFile(it.name) }
+            .flatMapTo(HashSet()) { file -> parse(folder.read(file.name)).first.map { it.id } }
+        return own.listFiles().orEmpty().filter { OrtixEvent.isEventFile(it.name) }
+            .sumOf { file -> parse(file.readBytes()).first.count { it.id !in there } }
+    }
+
     /** Quanti eventi nati qui la cartella non ha ancora, per ciò che si è letto finora. */
     @Synchronized
     fun pending(): Int {

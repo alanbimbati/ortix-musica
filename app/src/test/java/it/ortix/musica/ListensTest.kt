@@ -158,6 +158,23 @@ class ListensTest {
         assertEquals(2, dir.listFiles()!!.single().readLines().size)
     }
 
+    @Test fun `la copia si dice riuscita solo rileggendola`() {
+        val a = store("telefono")
+        repeat(300) { a.record(listen(1_000_000L * it, "Brano $it")) }
+        val dir = shared()
+        assertEquals(301, a.missing(FileSyncFolder(dir)))
+        a.sync(FileSyncFolder(dir))
+        assertEquals(0, a.missing(FileSyncFolder(dir)))
+        // Una copia rovinata dopo la scrittura si riconosce, e il giro dopo la completa.
+        val copy = dir.listFiles()!!.first { it.length() > 1000 }
+        copy.writeBytes(copy.readBytes().copyOf(copy.length().toInt() / 2))
+        val lost = a.missing(FileSyncFolder(dir))
+        assertTrue(lost > 0)
+        a.sync(FileSyncFolder(dir))
+        assertEquals(0, a.missing(FileSyncFolder(dir)))
+        assertEquals(300, a.plays().size)
+    }
+
     @Test fun `la cartella che non c'è non perde niente`() {
         val a = store("telefono")
         a.record(listen(1000))

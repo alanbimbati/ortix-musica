@@ -64,7 +64,7 @@
     <string name="as_edit_help">Changes the history only, not the file tags.</string>
     <string name="as_folder_help">History is kept on the phone and works offline. To have it elsewhere too, pick a synced folder: the app only adds its own files there and never deletes anything.</string>
     <string name="as_folder_none">No folder: history stays here only</string>
-    <string name="as_folder_ortix">Ortix music folder, %1$s subfolder</string>
+    <string name="as_folder_ortix">Ortix folder: %1$s/%2$s</string>
     <string name="as_folder_chosen">Chosen folder: %1$s</string>
     <string name="as_folder_error">Folder not used: %1$s. Plays stay on the phone and are written when it is back.</string>
     <string name="as_folder_written">Folder read and written: %1$s</string>
@@ -76,7 +76,7 @@
     <string name="as_sync_now">Read again</string>
     <string name="as_stop">Stop using it</string>
     <string name="as_no_ortix">With Ortix installed you can use its folder and see whether it is up to date, with no keys.</string>
-    <string name="as_ortix_whole_folder">Status and sharing apply to the whole music folder, which contains the history.</string>
+    <string name="as_ortix_whole_folder">Status and sharing apply to the whole folder Ortix gave to Musica, podcasts included.</string>
     <string name="as_folder_refused">Android did not grant access to that folder</string>
     <string name="as_device_name">Name of this device</string>
     <string name="as_save_name">Save name</string>
@@ -360,7 +360,7 @@
     <string name="ox_not_now">Not now</string>
     <string name="ox_open">Open Ortix</string>
     <string name="ox_get_how">Ortix has no public page yet: get its APK file from where you got Ortix Musica, open it and confirm the installation. Then come back: the app recognises it by itself.</string>
-    <string name="st_help_ortix">It stays on this phone only. To share it tap “Open Ortix”, choose this folder and who to share it with. Each folder is separate: those you do not share stay here.</string>
+    <string name="st_help_ortix">It stays on this phone only. To share it tap “Share with Ortix” and choose with whom, in Ortix. This goes for every folder: the ones you do not share stay here.</string>
     <string name="ct_title">Your music folders</string>
     <string name="ct_help">Put music in the default folder and it shows up by itself. Music Android finds elsewhere shows up too; if a folder is missing, add it.</string>
     <string name="ct_default">%1$s · default</string>
@@ -415,4 +415,24 @@
     <string name="sc_active_title">Ortix Scrobbler is still on</string>
     <string name="sc_active">Ortix Musica does this now. Import its history from “Import”, then remove its notification access: with both on, every play is written twice.</string>
     <string name="sc_turn_off">Remove Scrobbler’s access</string>
+
+    <!-- Cartella predefinita in Ortix (0.7.0) -->
+    <string name="od_title">Keep Musica’s data in Ortix</string>
+    <string name="od_text">Play history and podcasts can live in %1$s: from there you find them on your other devices, or share them. Songs stay where they are.</string>
+    <string name="od_found_title">Data from another device is here</string>
+    <string name="od_found_text">It is in %1$s. If you use that folder, its plays and podcasts join the ones on this phone.</string>
+    <string name="od_use">Use this folder</string>
+    <string name="od_go">Continue in Ortix</string>
+    <string name="od_what">This folder gets your plays with the favourites of the history, and your podcast subscriptions and positions; podcast sync is turned on. A copy stays in this app. Whatever already has a folder you chose stays there.</string>
+    <string name="od_private">It also holds the feed addresses: some are private and give access to paid content, and whoever receives the folder can read them. Passwords are not included.</string>
+    <string name="od_next">Ortix opens now: confirm the folder there and, if you want, choose who to share it with.</string>
+    <string name="od_done">Musica’s data is in %1$s</string>
+    <plurals name="od_verified">
+        <item quantity="one">%1$d play and the podcasts, copied and read back.</item>
+        <item quantity="other">%1$d plays and the podcasts, copied and read back.</item>
+    </plurals>
+    <string name="od_not_verified">I could not read the whole copy back. Nothing is missing here: I will try again by myself.</string>
+    <string name="od_close">Close</string>
+    <string name="od_share_folder">Share the folder with Ortix</string>
+    <string name="od_album_mixed">This album shares its folder with other songs, which would be shared too. To do it anyway, share the folder from Folders.</string>
 </resources>

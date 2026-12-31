@@ -17,6 +17,9 @@
 
 package com.mardous.booming.ui.screen.library.albums
 
+import it.ortix.musica.ui.ortixApp
+import it.ortix.musica.ui.shareWithOrtix
+import it.ortix.musica.sync.OrtixFolder
 import android.graphics.Color
 import android.os.Bundle
 import android.view.Menu
@@ -333,6 +336,7 @@ class AlbumDetailFragment : AbsMainActivityFragment(R.layout.fragment_album_deta
         if (!isLandscape()) {
             menu.removeItem(R.id.action_search)
         }
+        menu.findItem(R.id.action_share_ortix)?.isVisible = ortixApp(requireContext()) != null
         menu.findItem(R.id.action_toggle_compact_song_view)
             ?.isChecked = Preferences.compactAlbumSongView
         menu.findItem(R.id.action_show_album_duration)
@@ -348,6 +352,12 @@ class AlbumDetailFragment : AbsMainActivityFragment(R.layout.fragment_album_deta
 
             R.id.action_search -> {
                 goToSearch()
+                true
+            }
+
+            R.id.action_share_ortix -> {
+                val paths = getAlbum().songs.map { it.data }
+                shareWithOrtix { OrtixFolder.ofAlbum(requireContext().applicationContext, paths) }
                 true
             }
 

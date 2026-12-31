@@ -118,6 +118,14 @@ object Sync {
         }
     }
 
+    /** Rilegge dalla cartella ciò che [now] ci ha scritto e lo confronta con lo stato dell'app. */
+    suspend fun verified(): Boolean = withContext(Dispatchers.IO) {
+        Podcasts.lock.withLock {
+            val folder = folder() ?: throw NoFolder()
+            folder.read("stato-$device.json") == State.encode(known().values, device)
+        }
+    }
+
     /** Se la sincronizzazione è accesa. Gli errori restano: li mostra la schermata. */
     suspend fun ifEnabled(): Boolean = !Podcasts.sync || folder() == null || runCatching { now() }.isSuccess
 

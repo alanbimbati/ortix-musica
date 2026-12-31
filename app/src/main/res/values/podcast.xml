@@ -108,5 +108,5 @@
     <string name="pc_settings_title">Settings</string>
     <string name="pc_sync_state">Sync</string>
     <string name="pc_ortix_silent">I could not open Ortix. Open it and try again.</string>
-    <string name="pc_ortix_whole_folder">State and sharing cover the whole folder Ortix gave to Musica: podcasts, history and music.</string>
+    <string name="pc_ortix_whole_folder">State and sharing cover the whole folder Ortix gave to Musica, play history included.</string>
 </resources>

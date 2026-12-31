@@ -19,6 +19,7 @@ package com.mardous.booming.ui.screen.library.home
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Column
+import it.ortix.musica.ui.OrtixProposal
 import it.ortix.musica.ui.OrtixSuggestion
 import it.ortix.musica.ui.SyncIndicator
 import androidx.compose.foundation.layout.Box
@@ -187,6 +188,7 @@ fun HomeScreen(
         // Fuori dall'elenco: resta visibile anche scorrendo.
         SyncIndicator(onClick = onSyncClick)
         OrtixSuggestion()
+        OrtixProposal()
         Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
             when(val currentState = uiState) {
                 is HomeUiState.Loading -> {

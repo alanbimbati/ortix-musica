@@ -144,6 +144,8 @@ object Podcasts {
     var directory: String?
         get() = prefs.getString(DIRECTORY, null)
         set(value) = prefs.edit { putString(DIRECTORY, value); remove(TREE) }
+    /** La cartella l'ha data Ortix: quelle scelte a mano passano sempre dal selettore, con un altro fornitore. */
+    val fromOrtix: Boolean get() = directory != null || fromOrtix(tree)
     var lastSync: Long
         get() = prefs.getLong(LAST_SYNC, 0)
         set(value) = prefs.edit { putLong(LAST_SYNC, value) }

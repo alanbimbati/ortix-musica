@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prova la musica della 0.6.0 nell'emulatore: aggiornamento sopra la 0.5.0, storico, importazione, cartelle, suggerimento di Ortix.
+"""Prova la musica della 0.7.0 nell'emulatore: aggiornamento sopra la 0.6.0, storico, importazione, cartelle, suggerimento di Ortix.
 Serve l'emulatore acceso da zero (PULITO=-wipe-data prove/accendi.sh MUSICA) e adb root. Uso: prova_101.py VECCHIO.apk NUOVO.apk [fase...]"""
 import json
 import os
@@ -110,7 +110,7 @@ def aggiornamento():
     before = e.sh(f"cat {D}/shared_prefs/it.ortix.musica_preferences.xml | sort")
     dbs = e.sh(f"ls {D}/databases"); heard = plays()
     print(install(NEW), version())
-    check("aggiornata", "0.6.0" in version())
+    check("aggiornata", "0.7.0" in version())
     e.start(); time.sleep(4); e.stop()
     after = e.sh(f"cat {D}/shared_prefs/it.ortix.musica_preferences.xml | sort")
     lost = set(before.splitlines()) - set(after.splitlines())

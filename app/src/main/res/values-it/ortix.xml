@@ -64,7 +64,7 @@
     <string name="as_edit_help">Cambia solo lo storico, non le etichette del file.</string>
     <string name="as_folder_help">Lo storico sta sul telefono e funziona senza rete. Per averlo uguale altrove, scegli una cartella sincronizzata: l’app ci aggiunge solo i propri file e non cancella niente.</string>
     <string name="as_folder_none">Nessuna cartella: lo storico resta solo qui</string>
-    <string name="as_folder_ortix">Cartella della musica di Ortix, sottocartella %1$s</string>
+    <string name="as_folder_ortix">Cartella di Ortix: %1$s/%2$s</string>
     <string name="as_folder_chosen">Cartella scelta: %1$s</string>
     <string name="as_folder_error">Cartella non usata: %1$s. Gli ascolti restano sul telefono e partono appena torna.</string>
     <string name="as_folder_written">Cartella letta e scritta: %1$s</string>
@@ -76,7 +76,7 @@
     <string name="as_sync_now">Rileggi adesso</string>
     <string name="as_stop">Smetti di usarla</string>
     <string name="as_no_ortix">Con Ortix installato si può usare la sua cartella e vedere se è aggiornata, senza chiavi.</string>
-    <string name="as_ortix_whole_folder">Stato e condivisione riguardano tutta la cartella della musica, di cui lo storico fa parte.</string>
+    <string name="as_ortix_whole_folder">Stato e condivisione riguardano tutta la cartella che Ortix ha dato a Musica, podcast compresi.</string>
     <string name="as_folder_refused">Android non ha dato accesso a quella cartella</string>
     <string name="as_device_name">Nome di questo dispositivo</string>
     <string name="as_save_name">Salva il nome</string>
@@ -380,7 +380,7 @@
     <string name="ox_not_now">Non ora</string>
     <string name="ox_open">Apri Ortix</string>
     <string name="ox_get_how">Ortix non ha ancora una pagina pubblica: prendi il suo file APK da dove hai preso Ortix Musica, aprilo e conferma l’installazione. Poi torna qui: lo riconosce da sola.</string>
-    <string name="st_help_ortix">Resta solo su questo telefono. Per condividerla tocca «Apri Ortix», scegli questa cartella e con chi condividerla. Vale per ogni cartella: quelle che non condividi restano qui.</string>
+    <string name="st_help_ortix">Resta solo su questo telefono. Per condividerla tocca «Condividi con Ortix» e scegli con chi, in Ortix. Vale per ogni cartella: quelle che non condividi restano qui.</string>
     <string name="ct_title">Le tue cartelle di musica</string>
     <string name="ct_help">Metti la musica nella cartella predefinita e compare da sola. Si vede anche quella che Android trova altrove; se una cartella manca, aggiungila.</string>
     <string name="ct_default">%1$s · predefinita</string>
@@ -435,4 +435,25 @@
     <string name="sc_active_title">Ortix Scrobbler è ancora acceso</string>
     <string name="sc_active">Ora ci pensa Ortix Musica. Importa il suo storico da «Importa», poi togligli l’accesso alle notifiche: con tutti e due accesi ogni ascolto si annota due volte.</string>
     <string name="sc_turn_off">Togli l’accesso a Scrobbler</string>
+
+    <!-- Cartella predefinita in Ortix (0.7.0) -->
+    <string name="od_title">Tieni i dati di Musica in Ortix</string>
+    <string name="od_text">Storico degli ascolti e podcast possono stare in %1$s: da lì li ritrovi sugli altri dispositivi, o li condividi. I brani restano dove sono.</string>
+    <string name="od_found_title">Ci sono i dati di un altro dispositivo</string>
+    <string name="od_found_text">Sono in %1$s. Se usi quella cartella, i suoi ascolti e podcast si uniscono a quelli di questo telefono.</string>
+    <string name="od_use">Usa questa cartella</string>
+    <string name="od_go">Continua in Ortix</string>
+    <string name="od_what">Qui vanno gli ascolti, con i preferiti dello storico, e le iscrizioni e le posizioni dei podcast, di cui si accende la sincronizzazione. Una copia resta in quest’app. Ciò che ha già una cartella scelta da te resta lì.</string>
+    <string name="od_private">Ci sono anche gli indirizzi dei feed: alcuni sono privati e danno accesso a contenuti a pagamento, e chi riceve la cartella li può leggere. Le password non ci sono.</string>
+    <string name="od_next">Ora si apre Ortix: conferma lì la cartella e, se vuoi, scegli con chi condividerla.</string>
+    <string name="od_done">I dati di Musica sono in %1$s</string>
+    <plurals name="od_verified">
+        <item quantity="one">%1$d ascolto e i podcast, copiati e riletti.</item>
+        <item quantity="many">%1$d ascolti e i podcast, copiati e riletti.</item>
+        <item quantity="other">%1$d ascolti e i podcast, copiati e riletti.</item>
+    </plurals>
+    <string name="od_not_verified">Non sono riuscito a rileggere tutta la copia. Qui non manca niente: riprovo da solo.</string>
+    <string name="od_close">Chiudi</string>
+    <string name="od_share_folder">Condividi la cartella con Ortix</string>
+    <string name="od_album_mixed">Questo album sta in una cartella con altri brani, che verrebbero condivisi anche loro. Se va bene, condividi la cartella da Cartelle.</string>
 </resources>

@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.json.Json
 import java.io.File
+import java.util.concurrent.Callable
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.TimeUnit
@@ -129,7 +130,21 @@ class Ascolti private constructor(private val context: Context) {
     /** Il nome da mostrare della cartella scelta a mano. */
     val chosenName: String? get() = prefs.getString("scelta", null)?.let { Uri.parse(it).lastPathSegment?.substringAfter(':') }
 
+    /** Vero se una volta si è scelto, anche di smettere: allora non si propone più niente. */
+    val decided: Boolean get() = prefs.contains("cartella")
+
     fun useOrtix() = change { putString("cartella", Folder.ORTIX.name) }
+
+    /**
+     * Passa alla cartella di Ortix, ci scrive lo storico e lo rilegge da lì. L'archivio privato non si tocca.
+     * @return quanti eventi non si ritrovano, null se la cartella non si è lasciata usare. Aspetta: non sul thread principale.
+     */
+    fun moveToOrtix(): Int? {
+        useOrtix()
+        return worker.submit(Callable {
+            runCatching { store.missing(open()) }.onFailure { Log.w(TAG, "Copia dello storico non riletta", it) }.getOrNull()
+        }).get()
+    }
 
     fun useChosen(tree: Uri) {
         context.contentResolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)

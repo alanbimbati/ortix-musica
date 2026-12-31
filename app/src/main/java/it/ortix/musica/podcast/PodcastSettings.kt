@@ -40,13 +40,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.mardous.booming.App
 import com.mardous.booming.R
 import com.mardous.booming.extensions.showToast
 import com.mardous.booming.ui.component.compose.CollapsibleAppBarScaffold
 import de.danoeh.antennapod.storage.preferences.UserPreferences
 import it.ortix.centro.CentroOrtix
+import it.ortix.musica.sync.OrtixFolder
+import it.ortix.musica.ui.AskOrtixFolder
+import it.ortix.musica.ui.OrtixDone
 import it.ortix.musica.ui.Section
 import it.ortix.musica.ui.Small
 import it.ortix.musica.ui.ortixApp
@@ -144,21 +146,19 @@ fun PodcastSettings(margin: Int, onBack: () -> Unit) {
         }
     }
 
-    var waitingOrtix by rememberSaveable { mutableStateOf(false) }
+    var asking by remember { mutableStateOf(false) }
 
-    /** La cartella che Ortix assegna a quest'app. Se manca la si chiede, e al ritorno si usa senza un altro tocco. */
-    fun useOrtix(ask: Boolean) {
+    /** La cartella che Ortix assegna a quest'app. Se manca la si chiede, e al ritorno si usa senza un altro tocco: vedi OrtixFolder. */
+    fun useOrtix() {
         scope.launch {
             val centro = CentroOrtix(context)
             val access = withContext(Dispatchers.IO) {
                 centro.stato().takeIf { it.disponibile && it.assegnata }?.let(centro::accesso)
             }
-            val activity = context as? Activity
             when {
                 access?.cartella != null -> Podcasts.directory = access.cartella!!.path
                 access?.uri != null -> Podcasts.tree = access.uri
-                !ask -> return@launch
-                activity != null && centro.richiediCartella(activity) -> { waitingOrtix = true; return@launch }
+                withContext(Dispatchers.IO) { centro.contratto() } > 0 -> { asking = true; return@launch }
                 else -> {
                     // Certi telefoni non lasciano che un'app ne svegli un'altra: se Ortix c'è ma tace, lo si apre.
                     val app = ortixApp(context)
@@ -166,14 +166,10 @@ fun PodcastSettings(margin: Int, onBack: () -> Unit) {
                     app?.let { runCatching { context.startActivity(it) } }
                 }
             }
-            waitingOrtix = false
             Podcasts.changed()
         }
     }
-    LifecycleResumeEffect(Unit) {
-        if (waitingOrtix) { waitingOrtix = false; useOrtix(ask = false) }
-        onPauseOrDispose { }
-    }
+    if (asking) AskOrtixFolder(remember { OrtixFolder.suggested(OrtixFolder.storage).path }, wanted = OrtixFolder.For.PODCASTS) { asking = false }
 
     CollapsibleAppBarScaffold(title = stringResource(R.string.pc_settings_title), onBackClick = onBack, miniPlayerMargin = margin) { padding ->
         // Le voci leggono impostazioni che Compose non osserva: a ogni revisione si ridisegnano, senza perdere il posto.
@@ -200,9 +196,10 @@ fun PodcastSettings(margin: Int, onBack: () -> Unit) {
             }
             item {
                 Section(stringResource(R.string.pc_folder)) {
+                    OrtixDone()
                     Text(folder?.let { "$it/${SyncFolder.ROOT}" } ?: stringResource(R.string.pc_no_folder))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button({ useOrtix(ask = true) }) { Text(stringResource(R.string.pc_use_ortix)) }
+                        Button({ useOrtix() }) { Text(stringResource(R.string.pc_use_ortix)) }
                         OutlinedButton({ pickTree.launch(null) }) { Text(stringResource(R.string.pc_choose_folder)) }
                     }
                     Toggle(R.string.pc_sync_switch, Podcasts.sync, enabled = folder != null) { on ->

@@ -183,7 +183,7 @@ internal fun Line(icon: Int, color: Int, text: String, style: TextStyle) = Row(v
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun FolderCard(s: FolderSync, hasKey: Boolean, at: Long?, ortixHere: Boolean) {
+internal fun FolderCard(s: FolderSync, hasKey: Boolean, at: Long?, ortixHere: Boolean, share: Boolean = true) {
     val context = LocalContext.current
     val f = s.folder
     val v = s.view
@@ -251,6 +251,7 @@ internal fun FolderCard(s: FolderSync, hasKey: Boolean, at: Long?, ortixHere: Bo
                 context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("", f.path))
                 context.showToast(context.getString(R.string.st_path_copied, f.path))
             }) { Text(stringResource(R.string.st_copy_path)) }
+            if (ortixHere && share) ShareFolder(f.path)
             if (ortixHere) TextButton({ ortixApp(context)?.let(context::startActivity) }) { Text(stringResource(R.string.ox_open)) }
             syncthingApp(context)?.let { app -> TextButton({ context.startActivity(app) }) { Text(stringResource(R.string.st_open_app)) } }
         }

@@ -280,3 +280,34 @@ Criteri:
 Non fatto in questa versione: il tasto «Condividi» su una singola cartella di musica o album (`richiediCondivisioneCartella`):
 le cartelle condivise da Ortix si vedono, ma per condividerne una nuova si passa ancora da Ortix.
 
+
+## Cartella predefinita in Ortix (0.7.0)
+
+Regola di Alan, 30 dicembre 2026: «Tutte le app devono avere la cartella di default su Ortix e la possibilità quindi di condividerla con
+qualcuno/altro device».
+
+Intento: storico degli ascolti (con i preferiti dello storico) e dati dei podcast stanno in `Ortix/Musica` dopo una sola conferma in Ortix, e da lì
+si condividono. I brani restano dove sono: pesano, e Android li indicizza già. Si condividono a parte, per cartella o album.
+
+### Criteri di accettazione
+- **Si propone, non si impone.** Con Ortix installato, e solo a chi non ha mai scelto una cartella né per lo storico né per i podcast e non ne ha una
+  assegnata, la pagina iniziale propone `Ortix/Musica`. «Non ora» la toglie e l'app continua come prima; la richiesta resta nello storico e nelle
+  impostazioni dei podcast.
+- **Chi ha già scelto resta com'è**: cartella scelta a mano, `Music` già assegnata da Ortix, storico fermato con «Smetti». Niente riquadro, niente
+  spostamenti.
+- **Prima di aprire Ortix si dice che cosa ci va**, compresi gli indirizzi dei podcast, che possono essere privati.
+- **Dopo la conferma non serve un altro tocco**: storico e podcast passano insieme alla cartella e la sincronizzazione dei podcast si accende. Vale anche
+  se Android chiude Musica mentre si è in Ortix. Se la conferma non arriva, non cambia niente.
+- **Copia verificata.** I dati privati restano sul telefono e sono sempre la fonte. Dopo la scrittura si rileggono i file dalla cartella e si confrontano;
+  «copiati e riletti» compare solo se tornano. Se qualcosa non torna lo si dice, e si riprova al giro dopo. Ripetere non duplica.
+- **Aggiornamento dalla 0.6.0 con dati in memoria privata**: dopo la conferma nella cartella c'è tutto, nell'app non manca e non raddoppia niente.
+- **Secondo telefono.** Ortix non assegna da solo la cartella di Musica arrivata da un altro dispositivo: la mette in `Ortix/Musica di <telefono>`. Musica
+  la trova, la propone al posto di quella vuota e, dopo la conferma, mostra ascolti e podcast dell'altro telefono uniti ai suoi.
+- **«Condividi»** compare per la cartella di Musica (storico e podcast) e, con Ortix 0.9.0 o successivo, su ogni cartella di musica e dentro ogni
+  cartella aperta dalla libreria. Musica chiede soltanto: con chi, si decide in Ortix.
+- Nessun permesso nuovo, nessuna lettura di Ortix sul thread principale.
+
+### Decisioni
+- `richiediCartella` riceve il percorso: per Musica la predefinita di Ortix è `Music`.
+- La cartella dell'app si condivide con `richiediCondivisione`, senza titolo proprio; `richiediCondivisioneCartella` serve per le cartelle di musica.
+- Le **playlist** non ci vanno in questa versione: contengono percorsi, diversi su ogni telefono, e unirle senza perdere modifiche chiede un formato suo.

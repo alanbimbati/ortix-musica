@@ -37,4 +37,8 @@
         android:id="@+id/action_show_album_duration"
         android:title="@string/show_total_duration"
         android:checkable="true"/>
+    <item
+        android:id="@+id/action_share_ortix"
+        android:title="@string/od_share_folder"
+        app:showAsAction="never"/>
 </menu>

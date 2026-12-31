@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 V=$1; DEST=$2; COPERTINA=$3; DESCRIZIONE=$4
-PRECEDENTE=${PRECEDENTE:-0.5.0}
+PRECEDENTE=${PRECEDENTE:-0.6.0}
 APK=app/build/outputs/apk/release/OrtixMusica-$V-release-arm64-v8a.apk
 LIBRERIE=app/build/generated/aboutLibraries/release/res/raw/aboutlibraries.json
 BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)

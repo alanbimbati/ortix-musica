@@ -223,6 +223,12 @@ class MainActivity : AbsSlidingMusicPanelActivity(), MediaController.Listener {
         if (navController.currentDestination?.id != R.id.nav_podcast) navController.navigate(R.id.nav_podcast)
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Di ritorno dalla conferma della cartella in Ortix.
+        it.ortix.musica.sync.OrtixFolder.resumed(this)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         openPodcasts(intent)

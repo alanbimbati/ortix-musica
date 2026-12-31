@@ -108,5 +108,5 @@
     <string name="pc_settings_title">Impostazioni</string>
     <string name="pc_sync_state">Sincronizzazione</string>
     <string name="pc_ortix_silent">Non sono riuscito ad aprire Ortix. Aprilo e riprova.</string>
-    <string name="pc_ortix_whole_folder">Stato e condivisione riguardano tutta la cartella che Ortix ha dato a Musica: podcast, storico e musica.</string>
+    <string name="pc_ortix_whole_folder">Stato e condivisione riguardano tutta la cartella che Ortix ha dato a Musica, storico compreso.</string>
 </resources>

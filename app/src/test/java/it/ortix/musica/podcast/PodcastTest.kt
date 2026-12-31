@@ -156,6 +156,16 @@ ${(1..count).joinToString("") {
     }
 
     @Test
+    fun `lo stato dei podcast nella cartella si rilegge e si confronta`() {
+        prepare()
+        io { Sync.now() }
+        assertTrue(io { Sync.verified() })
+        File(shared, "Podcast").listFiles()!!.single { it.name.startsWith("stato-") }.appendText(" ")
+        assertFalse(io { Sync.verified() })
+        checkPrepared()
+    }
+
+    @Test
     fun `due dispositivi arrivano allo stesso stato, con modifiche, conflitti e cancellazioni`() {
         prepare()
         io { Sync.now() }

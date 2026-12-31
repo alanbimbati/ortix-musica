@@ -48,7 +48,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mardous.booming.R
 import com.mardous.booming.extensions.showToast
 import com.mardous.booming.ui.component.compose.CollapsibleAppBarScaffold
-import it.ortix.centro.CentroOrtix
 import it.ortix.musica.ascolti.Ascolti
 import it.ortix.musica.ascolti.ImportPreview
 import it.ortix.musica.ascolti.Importer
@@ -58,6 +57,7 @@ import it.ortix.musica.ascolti.OtherAppsSettings
 import it.ortix.musica.ascolti.Play
 import it.ortix.musica.ascolti.ScrobblerFolder
 import it.ortix.musica.ascolti.TreeSyncFolder
+import it.ortix.musica.sync.OrtixFolder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -251,15 +251,18 @@ private fun FolderSection(ascolti: Ascolti, h: History, changes: Int) {
     val folder = remember(changes) { ascolti.folder }
     val state = remember(changes) { ascolti.state }
     var name by remember(h.deviceName) { mutableStateOf(h.deviceName) }
+    var asking by remember { mutableStateOf(false) }
+    if (asking) AskOrtixFolder(remember { OrtixFolder.suggested(OrtixFolder.storage).path }, wanted = OrtixFolder.For.HISTORY) { asking = false }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) runCatching { ascolti.useChosen(uri) }.onFailure { context.showToast(context.getString(R.string.as_folder_refused)) }
     }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        OrtixProposal(Modifier)
         Text(stringResource(R.string.as_folder_help))
         Text(
             when (folder) {
                 Ascolti.Folder.NONE -> stringResource(R.string.as_folder_none)
-                Ascolti.Folder.ORTIX -> stringResource(R.string.as_folder_ortix, Ascolti.SUBFOLDER)
+                Ascolti.Folder.ORTIX -> stringResource(R.string.as_folder_ortix, ortix?.state?.percorso?.let(::shown) ?: "Ortix", Ascolti.SUBFOLDER)
                 Ascolti.Folder.CHOSEN -> stringResource(R.string.as_folder_chosen, ascolti.chosenName.orEmpty())
             },
             style = MaterialTheme.typography.titleMedium,
@@ -276,10 +279,7 @@ private fun FolderSection(ascolti: Ascolti, h: History, changes: Int) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (ortix?.state?.assegnata == true && folder != Ascolti.Folder.ORTIX) Button({ ascolti.useOrtix() }) { Text(stringResource(R.string.as_use_ortix)) }
             if (ortix != null && !ortix.state.assegnata) {
-                Button({
-                    val activity = generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }.filterIsInstance<android.app.Activity>().firstOrNull()
-                    if (activity == null || !CentroOrtix(context).richiediCartella(activity)) context.showToast(context.getString(R.string.ox_open_failed))
-                }) { Text(stringResource(R.string.as_ask_ortix)) }
+                Button({ asking = true }) { Text(stringResource(R.string.as_ask_ortix)) }
             }
             OutlinedButton({ pick.launch(null) }) { Text(stringResource(R.string.as_choose)) }
             if (folder != Ascolti.Folder.NONE) {

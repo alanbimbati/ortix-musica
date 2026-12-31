@@ -69,7 +69,7 @@ internal fun PodcastFolderState(revision: Int) {
             var state by remember(path) { mutableStateOf<FolderSync?>(null) }
             // Il controllo generale si ripete quando Syncthing annuncia un cambiamento: qui si va dietro a quello.
             LaunchedEffect(path, revision, overview) { state = withContext(Dispatchers.IO) { monitor.folder(MusicFolders.single(path)) } }
-            state?.let { FolderCard(it, overview.link != LinkState.NO_KEY, overview.at.takeIf { overview.link == LinkState.OK }, rememberOrtixInstalled()) }
+            state?.let { FolderCard(it, overview.link != LinkState.NO_KEY, overview.at.takeIf { overview.link == LinkState.OK }, rememberOrtixInstalled(), share = false) }
         }
         else -> Section(stringResource(R.string.pc_sync_state)) { Small(stringResource(R.string.as_folder_no_state)) }
     }

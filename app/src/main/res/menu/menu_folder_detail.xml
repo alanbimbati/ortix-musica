@@ -23,4 +23,8 @@
                 android:title="@string/playlist_label"/>
         </menu>
     </item>
+    <item
+        android:id="@+id/action_share_ortix"
+        android:title="@string/od_share_folder"
+        app:showAsAction="never"/>
 </menu>

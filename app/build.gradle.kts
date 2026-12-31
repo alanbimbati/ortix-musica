@@ -11,8 +11,8 @@ plugins {
 }
 
 // Ortix Musica ha una numerazione propria: parte da 0.1.0 e non segue quella di BoomingMusic.
-val ortixVersionName = "0.6.0"
-val ortixVersionCode = 9
+val ortixVersionName = "0.7.0"
+val ortixVersionCode = 10
 
 android {
     compileSdk {

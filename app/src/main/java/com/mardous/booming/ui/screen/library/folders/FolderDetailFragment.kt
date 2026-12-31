@@ -17,6 +17,8 @@
 
 package com.mardous.booming.ui.screen.library.folders
 
+import it.ortix.musica.ui.ortixApp
+import it.ortix.musica.ui.shareWithOrtix
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
@@ -131,6 +133,7 @@ class FolderDetailFragment : AbsMainActivityFragment(R.layout.fragment_detail_li
     override fun onCreateMenu(menu: Menu, inflater: MenuInflater) {
         inflater.inflate(R.menu.menu_folder_detail, menu)
         SongSortMode.FolderSongs.createMenu(menu)
+        menu.findItem(R.id.action_share_ortix)?.isVisible = ortixApp(requireContext()) != null
     }
 
     override fun onMenuItemSelected(item: MenuItem): Boolean {
@@ -145,6 +148,11 @@ class FolderDetailFragment : AbsMainActivityFragment(R.layout.fragment_detail_li
                     R.id.nav_search,
                     searchArgs(folder.searchFilter(requireContext()))
                 )
+                true
+            }
+
+            item.itemId == R.id.action_share_ortix -> {
+                shareWithOrtix { folder.filePath }
                 true
             }
 
